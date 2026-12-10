@@ -1,351 +1,287 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Términos y Condiciones | Activa tu Edificio</title>
-<meta name="theme-color" content="#071a2d">
-
+<title>Términos y condiciones | Activa tu Edificio</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --navy:#071a2d;
-  --gold:#c99b4b;
-  --paper:#f6f3ed;
-  --ink:#102231;
-  --muted:#66727d;
-  --line:#e6dfd5;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  line-height:1.62;
-}
-.wrap{width:min(900px,calc(100% - 30px));margin:auto}
-.top{background:var(--navy);color:white;padding:25px 0}
-.brand{font-size:20px;font-weight:900}
-.brand small{
-  display:block;
-  color:#e0bd77;
-  font-size:11px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  margin-top:3px;
-}
-main{padding:48px 0 70px}
-.card{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:34px;
-  box-shadow:0 18px 55px rgba(7,26,45,.09);
-}
-h1{
-  font-size:42px;
-  line-height:1.05;
-  letter-spacing:-.04em;
-  margin:0 0 10px;
-}
-h2{font-size:21px;margin:30px 0 8px}
-p,li{color:#4f5d68}
-.meta{font-size:12px;color:#7a858e}
-.back{
-  display:inline-block;
-  margin-top:25px;
-  background:var(--navy);
-  color:white;
-  padding:11px 15px;
-  border-radius:10px;
-  text-decoration:none;
-  font-weight:850;
-}
-a{color:#805c25}
-ul{padding-left:20px}
-@media(max-width:620px){
-  .card{padding:22px}
-  h1{font-size:34px}
-}
+/* VOICE occasion: a confident real-estate website, calm and architectural
+   IDEA an architect's monograph: concrete planes, black ink, one safety-yellow signal = "activated"
+   PICTURE a full-width city skyline at dusk whose windows switch on, one by one
+   COLOUR white ground, black ink, concrete greys, safety yellow #ffe600 for lit windows and the main action
+   TYPE Hanken Grotesk 800 for titles, Hanken Grotesk 400/500 for text
+   LAYOUT title across the top with two doors, skyline full-bleed beneath; phone: title, skyline, doors stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141413);--ink:light-dark(#121212,#f1f0ec);--mute:light-dark(#55544f,#b4b2a9);--con:light-dark(#d8d8d4,#2a2a28);--con2:light-dark(#efefec,#1e1e1c);--line:light-dark(#d3d1c7,#3a3a37);--y:#ffe600;--yink:#1a1700;--card:light-dark(#ffffff,#1b1b1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,58px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.mute{color:var(--mute)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;margin-right:auto}
+.logo svg{width:28px;height:28px}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font:600 16px/1 "Hanken Grotesk",sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--con2)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--yink)}
+.btn.y:hover{background:#f2d900}
+.btn.k{background:var(--ink);color:var(--bg)}
+.hero{padding-top:clamp(36px,6vw,80px);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);margin-top:18px;max-width:34em}
+.doors{display:grid;gap:12px}
+.door{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1.5px solid var(--ink);border-radius:8px;text-decoration:none;background:var(--card)}
+.door:hover{background:var(--con2)}
+.door.main{background:var(--y);border-color:var(--y);color:var(--yink)}
+.door b{display:block;font-size:18px}
+.door span{font-size:14px;opacity:.85}
+.door .ar{margin-left:auto;font-size:22px}
+.fig{position:relative;height:clamp(260px,38vw,440px);margin-top:clamp(28px,4vw,48px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig{border-radius:10px;overflow:hidden}
+.cy{animation-duration:16s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.sunset{animation-name:k-sunset}
+.night{animation-name:k-night}
+.shade{animation-name:k-shade}
+.win{animation-name:k-win}
+.ltr{animation-name:k-ltr;animation-timing-function:linear}
+.ltrg{animation-name:k-ltrg}
+.dayw{animation-name:k-dayw}
+@keyframes k-dayw{0%,40%{opacity:1}45%,84%{opacity:0}90%,100%{opacity:1}}
+@keyframes k-ltr{0%,45.9%{opacity:0}46%{opacity:1}46.6%{opacity:.15}47.2%{opacity:1}47.8%{opacity:.4}48.4%,99%{opacity:1}100%{opacity:0}}
+@keyframes k-ltrg{0%,44%{opacity:0}45%,82%{opacity:1}88%,100%{opacity:0}}
+.sign{animation-name:k-sign}
+.beam{animation-name:k-beam}
+.sun{animation-name:k-sun}
+.car{animation-name:k-car;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes k-sunset{0%,26%{opacity:0}38%{opacity:1}50%{opacity:0}86%{opacity:0}92%{opacity:.55}100%{opacity:0}}
+@keyframes k-night{0%,36%{opacity:0}50%,82%{opacity:1}94%,100%{opacity:0}}
+@keyframes k-shade{0%,34%{opacity:0}50%,82%{opacity:.72}94%,100%{opacity:0}}
+@keyframes k-win{0%,40%{opacity:0}46%,84%{opacity:1}90%,100%{opacity:0}}
+@keyframes k-sign{0%,56%{opacity:0}60%,84%{opacity:1}88%,100%{opacity:0}}
+@keyframes k-beam{0%,42%{opacity:0}50%,82%{opacity:.45}90%,100%{opacity:0}}
+@keyframes k-sun{0%{transform:translateY(0);opacity:1}46%{transform:translateY(var(--sy));opacity:1}47%,88%{transform:translateY(var(--sy));opacity:0}92%{transform:translateY(calc(var(--sy) * .5));opacity:1}100%{transform:translateY(0);opacity:1}}
+@keyframes k-car{from{transform:translateX(-80px)}to{transform:translateX(var(--w))}}
+.tile .im svg,.op .pic svg,.phone .im svg{transform-origin:50% 85%;animation:kb 14s ease-in-out infinite alternate}
+.tile:nth-child(2n) .im svg,.op:nth-child(2n) .pic svg{animation-delay:-7s}
+.tw{animation:tw 4s ease-in-out infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 5s ease-in-out infinite}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1)}}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.post{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);transition:transform .25s ease,box-shadow .25s ease}
+.post:hover{transform:translateY(-6px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.pim{position:relative;aspect-ratio:16/9}
+.pim svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pbd{padding:18px;display:grid;gap:10px}
+.post details summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.post details p{margin-top:8px;font-size:15px;color:var(--mute)}
+.plane{offset-path:path("M90 50 Q190 10 236 128");animation:fly 4s ease-in-out infinite}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+.node{transform-box:fill-box;transform-origin:center;animation:node 2.4s ease-in-out infinite}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow 3.5s ease-in-out infinite alternate}
+.lens{animation:lens 6s ease-in-out infinite alternate}
+@keyframes fly{0%{offset-distance:0%;opacity:0}10%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes ping{0%{transform:scale(1);opacity:1}100%{transform:scale(3.4);opacity:0}}
+@keyframes node{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+@keyframes grow{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+@keyframes lens{from{transform:translate(-130px,30px)}to{transform:translate(0,0)}}
+@media(max-width:900px){.posts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.plane,.ping,.node,.grow,.lens{animation:none}.plane{offset-distance:100%}}
+.tile,.op{transition:transform .25s ease,box-shadow .25s ease}
+.tile:hover,.op:hover{transform:translateY(-6px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.stamp{transform-box:fill-box;transform-origin:center;opacity:0;animation:stamp 7s ease-out infinite}
+.smoke{transform-box:fill-box;transform-origin:center;opacity:0;animation:smoke 4s ease-out infinite}
+.walk{animation:walk 10s linear infinite}
+.trolley{animation:trolley 5s ease-in-out infinite alternate}
+.truck{animation:truck 7s ease-in-out infinite alternate}
+.lift{animation:lift 4s ease-in-out infinite alternate}
+.sweep{animation:sweep 5s ease-in-out infinite}
+.cloud{animation:cloud 9s ease-in-out infinite alternate}
+.glow{animation:glow 3s ease-in-out infinite}
+@keyframes stamp{0%,50%{opacity:0;transform:scale(2.4) rotate(-9deg)}56%{opacity:1;transform:scale(1) rotate(-9deg)}60%{transform:scale(1.08) rotate(-9deg)}64%,88%{opacity:1;transform:scale(1) rotate(-9deg)}95%,100%{opacity:0;transform:scale(1) rotate(-9deg)}}
+@keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.8}100%{opacity:0;transform:translate(16px,-56px) scale(1.8)}}
+@keyframes walk{from{transform:translateX(-30px)}to{transform:translateX(350px)}}
+@keyframes trolley{from{transform:translateX(0)}to{transform:translateX(74px)}}
+@keyframes truck{0%,12%{transform:translateX(150px)}88%,100%{transform:translateX(0)}}
+@keyframes lift{from{transform:translateY(0)}to{transform:translateY(-136px)}}
+@keyframes sweep{0%{transform:translateX(-70px);opacity:0}35%,65%{opacity:.4}100%{transform:translateX(90px);opacity:0}}
+@keyframes cloud{from{transform:translateX(0)}to{transform:translateX(112px)}}
+@keyframes glow{0%,100%{opacity:.2}50%{opacity:.55}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.cy,.car,.tw,.pulse,.tile .im svg,.op .pic svg,.phone .im svg,.stamp,.smoke,.walk,.trolley,.truck,.lift,.sweep,.cloud,.glow,.ants{animation:none}.gal{scroll-behavior:auto}.win,.ltr,.ltrg{opacity:1}.dayw{display:none}.stamp{opacity:1;transform:rotate(-9deg)}.walk{display:none}html{scroll-behavior:auto}.tile:hover,.op:hover{transform:none}}
+.strip{background:var(--ink);color:var(--bg)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.strip b{display:block;font-size:19px;margin-bottom:4px}
+.strip p{opacity:.78;font-size:15px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head p{max-width:36em}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 16px;border-radius:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Hanken Grotesk",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.op{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.op .pic{height:130px;background:var(--con);position:relative}
+.op .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.op .bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:30px;background:var(--con2);border:1px solid var(--line)}
+.tag.busca{background:var(--y);border-color:var(--y);color:var(--yink)}
+.op .meta{font-size:14px;color:var(--mute)}
+.op .go{margin-top:auto;padding-top:10px;font-weight:600;text-decoration:none}
+.op .go:hover{text-decoration:underline}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.con{background:var(--con2)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px}
+.plan.feat{border:2px solid var(--ink)}
+.price{font-size:clamp(32px,4vw,44px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.price small{font-size:16px;font-weight:500;color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:3px;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.5l3 3 7-7' fill='none' stroke='%231a1700' stroke-width='2.2'/%3E%3C/svg%3E")}
+.plan .btn{margin-top:auto}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brokers .card{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card);display:grid;gap:14px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.row:last-child{border:0;padding:0}
+.row{align-items:baseline}
+.row span{flex:1 1 45%}
+.row b{flex:1 1 55%;text-align:right;text-wrap:balance}
+.iwg{background:var(--ink);color:var(--bg)}
+.iwg .mute{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.brands{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.brands span{border:1px solid color-mix(in srgb,var(--bg) 35%,var(--ink));border-radius:6px;padding:8px 14px;font-weight:700}
+.iwg .btn{border-color:var(--bg);color:var(--bg)}
+.iwg .btn.y{border-color:var(--y);color:var(--yink)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{border-top:3px solid var(--ink);padding-top:16px}
+.step .ic{width:44px;height:44px;margin-bottom:10px}
+.step p{font-size:15px;color:var(--mute);margin-top:6px}
+.formwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.prog{display:flex;gap:8px}
+.prog i{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.prog i.on{background:var(--ink)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;min-height:46px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;align-items:center;gap:8px;font-weight:500;border:1.5px solid var(--line);border-radius:6px;padding:0 14px;min-height:44px;cursor:pointer}
+.seg input{width:18px;min-height:0;height:18px;accent-color:#121212}
+.seg label:has(input:checked){border-color:var(--ink);background:var(--con2)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.chk input{width:20px;min-height:0;height:20px;flex:none;margin-top:2px}
+.err{color:#c4291c;font-size:14px;font-weight:500;min-height:1em}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.done{text-align:center;padding:24px 8px;display:grid;gap:12px;justify-items:center}
+.wtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mute);font-weight:600}
+.wpath{background:var(--y);color:var(--yink);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}
+.wbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.wbar i{display:block;height:100%;width:4%;background:var(--ink);transition:width .35s ease}
+.wq{min-height:260px}.wq h3{font-size:clamp(20px,2.4vw,26px);line-height:1.2}
+.wq .hint,.hint{color:var(--mute);font-size:15px;margin-top:6px}
+.wq>div>input,.inu{margin-top:16px}
+.inu{display:flex;align-items:center;gap:10px}.inu span{font-weight:700;white-space:nowrap}.money input{font-size:20px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.opt{text-align:left;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:12px 14px;min-height:52px;font:600 16px "Hanken Grotesk",sans-serif;cursor:pointer;display:grid;gap:2px;align-content:center;transition:border-color .15s,background .15s,transform .15s}
+.opt small{font-weight:400;color:var(--mute);font-size:13px}
+.opt:hover{border-color:var(--ink);transform:translateY(-1px)}
+.opt[aria-pressed=true]{border-color:#121212;background:var(--y);color:var(--yink)}.opt[aria-pressed=true] small{color:var(--yink)}
+.anim{animation:wIn .3s ease}@keyframes wIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.sumry{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:2px 14px}.sumry div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.sumry div:last-child{border:0}.sumry b{text-align:right}
+.btn.wa{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.anim{animation:none}.wbar i{transition:none}}
+.chk a{color:var(--ink);font-weight:700;text-decoration:underline}
+.legal{max-width:560px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--card);color:var(--ink)}.legal::backdrop{background:rgba(0,0,0,.55)}.legal{max-height:86vh;overflow:auto;max-width:680px}.legal h2{font-size:24px;margin-bottom:4px;outline:none}.legal .upd{color:var(--mute);font-size:13px;margin-bottom:8px}.legal h3{font-size:17px;margin:18px 0 6px}.legal p,.legal li{font-size:15px;line-height:1.55;color:var(--ink)}.legal p+p{margin-top:8px}.legal ul{padding-left:20px;display:grid;gap:4px;margin-top:6px}.legal a{color:var(--ink);font-weight:700}.legal form{margin-top:20px;background:none;border:0;padding:0;display:block}
+.hide{display:none!important}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px;color:var(--mute);max-width:60em}
+.contact{background:var(--y);color:var(--yink)}
+.contact .split{align-items:center}
+.contact .btn{border-color:var(--yink);color:var(--yink)}
+.contact .btn.k{background:var(--yink);color:var(--y)}
+.contact p{font-size:18px;margin-top:10px}
+footer{padding:32px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+footer a{margin-right:16px}
+:root{--glass:light-dark(#c9d3d6,#2f383b);--tree:light-dark(#4f8a3a,#3c6b2c)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 14px;margin:-6px -2px 0;scrollbar-width:thin}.gal .tile{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start}.garr{display:flex;gap:8px;align-self:end}.gbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:700 18px "Hanken Grotesk",sans-serif;cursor:pointer}.gbtn:hover{background:var(--y);color:var(--yink)}.gbtn:disabled{opacity:.3;cursor:default;background:var(--bg);color:var(--ink)}.ants{animation:ants 1.2s linear infinite}@keyframes ants{to{stroke-dashoffset:-14}}
+.tile{display:flex;flex-direction:column;color:inherit;text-decoration:none;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line)}.tile .tgo{display:block;margin-top:auto;padding:0 14px 14px;font-style:normal;font-weight:700;font-size:14px;color:var(--ink)}.tile:hover .tgo{text-decoration:underline}.tile:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tile .im{aspect-ratio:16/11;position:relative;background:var(--con2)}
+.tile .im svg,.op .pic svg,.phone .im svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tile b{display:block;padding:12px 14px 2px;font-size:17px}
+.tile span{display:block;padding:0 14px 14px;font-size:14px;color:var(--mute)}
+.mkt{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.phone{width:min(100%,310px);margin:0 auto;border:10px solid var(--ink);border-radius:34px;background:var(--card);overflow:hidden}
+.phone .bar{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:14px}
+.phone .av{width:30px;height:30px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.phone .im{position:relative;aspect-ratio:320/220;background:var(--con2);overflow:hidden}
+.phone .im svg{animation:none!important}
+.phone .cap{padding:12px 14px;font-size:14px;display:grid;gap:6px}
+.phone .wa{display:flex;justify-content:center;align-items:center;min-height:42px;border-radius:6px;background:var(--y);color:var(--yink);font-weight:700}
+.rep{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.rep .r{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.rep .t{height:12px;border-radius:3px;background:var(--con)}
+.rep .t i{display:block;height:100%;border-radius:3px;background:var(--ink)}
+.rep .t i.y{background:var(--y)}
+.rep .r b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.gal .tile{flex-basis:calc((100% - 16px)/2.2)}}@media(max-width:560px){.gal .tile{flex-basis:78%}}
+@media(max-width:760px){.mkt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.rep .r{grid-template-columns:minmax(0,1fr) auto}.rep .t{grid-column:1/-1;order:3}}
+.draft{background:var(--con2);border-bottom:1px solid var(--line);text-align:center;font-size:13px;padding:7px 16px;color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}}
+@media(max-width:760px){.hero .top,.split,.formwrap,.plans{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero .top{display:flex;flex-direction:column;align-items:stretch}.fig{order:2;margin-top:8px}.steps{grid-template-columns:minmax(0,1fr)}.nav .btn{min-height:40px;padding:0 12px;font-size:14px}}
 </style>
+<style>.doc{max-width:760px;margin:0 auto;padding:40px max(5vw,16px) 64px}.doc h2{font-size:34px;margin-bottom:6px}.doc .upd{color:var(--mute);font-size:14px;margin-bottom:10px}.doc h3{font-size:19px;margin:24px 0 8px}.doc p,.doc li{font-size:16px;line-height:1.6}.doc p+p{margin-top:10px}.doc ul{padding-left:22px;display:grid;gap:6px;margin-top:8px}.doc a{font-weight:700}</style>
 </head>
-
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <div class="brand">
-      Activa tu Edificio
-      <small>Oportunidades inmobiliarias · México</small>
-    </div>
-  </div>
-</header>
-
-<main>
-<div class="wrap">
-<article class="card">
-
-<h1>Términos y Condiciones</h1>
-<p class="meta">Última actualización: noviembre de 2026</p>
-
-<p>
-Los presentes Términos y Condiciones regulan el acceso y uso del sitio
-<strong>Activa tu Edificio</strong>, así como el envío, evaluación, seguimiento
-y canalización de oportunidades inmobiliarias a través de este canal.
-</p>
-
-<h2>1. Operador del sitio</h2>
-
-<p>
-<strong>Activa tu Edificio</strong> es un canal operado por
-<strong>Cuponation, S.A. de C.V.</strong>, con domicilio en Blvd. Manuel J.
-Clouthier 304, Jardines del Campestre, C.P. 37128, León de los Aldama,
-Guanajuato, México.
-</p>
-
-<p>
-El canal tiene como finalidad identificar, recibir, analizar y canalizar
-oportunidades relacionadas con inmuebles que puedan ser de interés para
-operadores, empresas, inversionistas, brokers, desarrolladores, aliados
-inmobiliarios y otros participantes del sector.
-</p>
-
-<h2>2. Relación con IWG y terceros</h2>
-
-<p>
-Activa tu Edificio podrá identificar y canalizar oportunidades inmobiliarias
-que potencialmente resulten de interés para <strong>IWG</strong>, sus marcas,
-entidades relacionadas, equipos de expansión o representantes, así como para
-otros aliados inmobiliarios y comerciales.
-</p>
-
-<p>
-La utilización del sitio, el envío de información o cualquier comunicación
-con Activa tu Edificio <strong>no implica que IWG haya aprobado, aceptado o
-seleccionado un inmueble</strong>, ni constituye una oferta, compromiso,
-contrato, promesa de contratación o garantía de celebración de una operación.
-</p>
-
-<p>
-Activa tu Edificio es operado por Cuponation, S.A. de C.V. y no debe
-interpretarse, por sí mismo, como un sitio corporativo oficial de IWG.
-Cualquier relación contractual con IWG o con cualquier tercero deberá
-formalizarse mediante los documentos y aprobaciones correspondientes.
-</p>
-
-<h2>3. Evaluación de inmuebles</h2>
-
-<p>
-La recepción de información sobre un inmueble únicamente inicia un proceso
-preliminar de análisis.
-</p>
-
-<p>
-Activa tu Edificio, Cuponation, IWG o cualquiera de los terceros que reciban
-una oportunidad podrán solicitar información adicional, realizar análisis,
-visitas, estudios financieros, comerciales, técnicos o legales y determinar
-libremente si desean continuar o no con una oportunidad.
-</p>
-
-<p>
-Cualquiera de las partes podrá dejar de evaluar una oportunidad en cualquier
-momento antes de que exista un acuerdo contractual definitivo firmado por
-las partes correspondientes.
-</p>
-
-<h2>4. No garantía de resultados</h2>
-
-<p>
-Activa tu Edificio no garantiza que un inmueble será seleccionado, rentado,
-vendido, operado, adquirido o contratado.
-</p>
-
-<p>
-Tampoco garantiza plazos de cierre, niveles de ocupación, ingresos, rentas,
-rendimientos, valorización, recuperación de inversiones ni ningún otro
-resultado económico.
-</p>
-
-<p>
-Cualquier proyección, simulación, presentación, estimación financiera o
-información comercial que pudiera compartirse tendrá carácter preliminar e
-ilustrativo, salvo que expresamente se establezca lo contrario en un contrato
-definitivo firmado por las partes.
-</p>
-
-<h2>5. Información proporcionada por el usuario</h2>
-
-<p>
-La persona que envía información declara que los datos proporcionados son,
-a su leal saber y entender, correctos y que cuenta con autorización suficiente
-para compartir información relacionada con el inmueble.
-</p>
-
-<p>
-El usuario será responsable de la exactitud de información como superficie,
-ubicación, disponibilidad, propiedad, condiciones comerciales, fotografías,
-planos, documentación y cualquier otro material proporcionado.
-</p>
-
-<p>
-Activa tu Edificio podrá descartar o suspender el análisis de una oportunidad
-cuando la información resulte incompleta, inconsistente, incorrecta o no pueda
-ser razonablemente verificada.
-</p>
-
-<h2>6. Fotografías, planos y documentos</h2>
-
-<p>
-Al proporcionar fotografías, planos, presentaciones, documentos u otros
-materiales relacionados con un inmueble, el usuario declara contar con el
-derecho o autorización necesaria para compartirlos.
-</p>
-
-<p>
-El usuario autoriza su utilización exclusivamente para fines relacionados
-con la evaluación, análisis, presentación, seguimiento o canalización de la
-oportunidad inmobiliaria a posibles interesados, asesores, aliados o
-participantes del proceso.
-</p>
-
-<h2>7. Aliados inmobiliarios y comerciales</h2>
-
-<p>
-Activa tu Edificio podrá colaborar con brokers, agencias inmobiliarias,
-asesores, desarrolladores, operadores, inversionistas, propietarios,
-proveedores y otros aliados comerciales, dentro o fuera de IWG, cuando ello
-pueda contribuir a evaluar, estructurar, comercializar, rentar, vender,
-operar o desarrollar una oportunidad inmobiliaria.
-</p>
-
-<p>
-Cuando una oportunidad sea canalizada a un tercero independiente, cualquier
-eventual relación de corretaje, comercialización, asesoría, renta, compraventa
-u otra operación que se acuerde directamente con dicho tercero estará sujeta
-a sus propios términos, contratos y responsabilidades.
-</p>
-
-<h2>8. Tratamiento de datos personales</h2>
-
-<p>
-Los datos personales proporcionados a través del sitio o sus canales serán
-tratados conforme al
-<a href="/aviso-privacidad.html" target="_blank" rel="noopener">
-Aviso de Privacidad
-</a>
-de Activa tu Edificio.
-</p>
-
-<p>
-El Aviso de Privacidad describe las finalidades del tratamiento, las posibles
-transferencias de información, los derechos de las personas titulares y los
-mecanismos de contacto correspondientes.
-</p>
-
-<h2>9. Comunicaciones</h2>
-
-<p>
-Al proporcionar información de contacto, el usuario acepta recibir
-comunicaciones relacionadas con la oportunidad inmobiliaria mediante los
-datos proporcionados, incluyendo teléfono, correo electrónico, mensajería
-instantánea u otros medios razonablemente relacionados con el seguimiento
-de la solicitud.
-</p>
-
-<h2>10. Uso de nombres y marcas</h2>
-
-<p>
-Los nombres, logotipos y marcas de terceros mencionados en este sitio,
-incluyendo IWG, Regus, Spaces, HQ, Signature, Open Office y otras marcas
-relacionadas, pertenecen a sus respectivos titulares.
-</p>
-
-<p>
-Su referencia dentro de Activa tu Edificio tiene fines relacionados con la
-identificación y evaluación de posibles oportunidades inmobiliarias y no
-transfiere al usuario ningún derecho sobre dichas marcas.
-</p>
-
-<h2>11. Limitación de responsabilidad</h2>
-
-<p>
-En la máxima medida permitida por la legislación aplicable, Cuponation,
-Activa tu Edificio y las personas que participen en la operación del canal
-no serán responsables por pérdidas indirectas, expectativas de negocio,
-lucro cesante, oportunidades no concretadas o decisiones tomadas por terceros
-derivadas exclusivamente de la evaluación o no evaluación de un inmueble.
-</p>
-
-<p>
-Nada de lo establecido en estos Términos pretende excluir o limitar
-responsabilidades que legalmente no puedan ser excluidas o limitadas.
-</p>
-
-<h2>12. Terceros</h2>
-
-<p>
-Activa tu Edificio no controla ni garantiza las actuaciones, servicios,
-decisiones o cumplimiento de terceros independientes a los que eventualmente
-pueda canalizarse una oportunidad.
-</p>
-
-<p>
-Cada tercero será responsable de sus propias obligaciones, comunicaciones,
-negociaciones y contratos.
-</p>
-
-<h2>13. Ausencia de obligación contractual</h2>
-
-<p>
-El envío de un formulario, la recepción de documentos, una llamada, una
-visita, una presentación, una evaluación financiera o cualquier otra
-interacción preliminar <strong>no crea por sí misma una relación contractual
-ni obliga a ninguna de las partes a celebrar una operación.</strong>
-</p>
-
-<p>
-Solo existirá una obligación contractual cuando las partes correspondientes
-celebren y firmen expresamente el acuerdo definitivo aplicable.
-</p>
-
-<h2>14. Modificaciones</h2>
-
-<p>
-Cuponation, S.A. de C.V. podrá modificar estos Términos y Condiciones para
-reflejar cambios en el funcionamiento de Activa tu Edificio, sus alianzas,
-procesos, servicios o requisitos legales.
-</p>
-
-<p>
-La versión vigente estará disponible permanentemente en esta página.
-</p>
-
-<h2>15. Legislación aplicable</h2>
-
-<p>
-Estos Términos y Condiciones se interpretarán conforme a las leyes aplicables
-de los Estados Unidos Mexicanos.
-</p>
-
-<p>
-Salvo que una disposición obligatoria establezca algo diferente, cualquier
-controversia relacionada con el uso de Activa tu Edificio será sometida a las
-autoridades competentes que correspondan conforme a la legislación aplicable.
-</p>
-
-<h2>16. Contacto</h2>
-
-<p>
-Para consultas relacionadas con Activa tu Edificio o estos Términos y
-Condiciones puede contactarse a:
-<strong>cuponationmex@gmail.com</strong>.
-</p>
-
-<a class="back" href="/">Volver a Activa tu Edificio</a>
-
-</article>
-</div>
+<header class="nav"><div class="wrap"><a class="logo" href="/">Activa tu Edificio</a><a class="btn" href="/">← Volver al sitio</a></div></header>
+<main class="doc"><h2 id="d-terminos-t">Términos y condiciones</h2>
+<p class="upd">Última actualización: 10 de diciembre de 2026</p>
+<h3>1. Quiénes somos</h3>
+<p>Este sitio y la marca Activa tu Edificio son operados por Bassam Asmar, persona física con domicilio en Blvd. José María Morelos 807, Col. Los Murales, C.P. 37219, León de los Aldama, Guanajuato, México. Contacto: WhatsApp 81 3864 3612. Al usar el sitio aceptas estos términos.</p>
+<h3>2. Qué ofrece el sitio</h3>
+<p>El sitio permite a propietarios, desarrolladores y asesores solicitar la revisión de un inmueble para: (a) su promoción en venta o renta con publicidad pagada por nosotros, o (b) en el caso de oficinas, su evaluación para el programa de expansión de IWG.</p>
+<h3>3. La solicitud no obliga a nadie</h3>
+<p>Enviar una solicitud no genera ninguna obligación para ti ni para nosotros. Revisamos cada inmueble y decidimos libremente si lo promovemos. No garantizamos que un inmueble se venda, rente o sea aceptado por IWG, ni en qué plazo o precio.</p>
+<h3>4. Venta y renta</h3>
+<ul><li>Publicar y promover tu inmueble no tiene costo para ti.</li><li>Solo promovemos un inmueble después de que firmes un permiso de publicación por escrito. Ese documento fija la comisión, cuándo se paga y el plazo de protección de los interesados que te presentemos.</li><li>La comisión se paga únicamente al cierre de la operación con un comprador o arrendatario presentado por nosotros, en los términos del permiso firmado.</li><li>No pedimos exclusiva: puedes seguir ofreciendo tu inmueble por tu cuenta o con otros.</li><li>Ante cualquier diferencia entre estos términos y el permiso de publicación firmado, prevalece el permiso firmado.</li></ul>
+<h3>5. Programa IWG</h3>
+<p>Activa tu Edificio es un canal independiente, autorizado para recibir y presentar oportunidades al programa de expansión de IWG. No es parte de IWG ni actúa en su nombre. La evaluación inicial no tiene costo para ti, y la decisión de aceptar un inmueble y las condiciones de cualquier acuerdo corresponden exclusivamente a IWG. Las oficinas se evalúan únicamente para este programa.</p>
+<h3>6. Tus responsabilidades</h3>
+<p>Al enviar una solicitud declaras que la información es verdadera y que tienes facultad para ofrecer el inmueble o que actúas con autorización de quien la tiene. Eres responsable de la información que nos proporcionas.</p>
+<h3>7. Contenido del sitio</h3>
+<p>Las ilustraciones, anuncios de muestra y tarjetas de “quién está buscando” marcadas como ejemplo son ilustrativas y no constituyen ofertas. Los artículos del blog son informativos y no son asesoría legal, fiscal ni financiera.</p>
+<h3>8. Marcas y propiedad intelectual</h3>
+<p>IWG, Regus, Spaces, HQ, Signature y Open Office son marcas de sus respectivos titulares y se mencionan con autorización. El diseño, textos e ilustraciones del sitio pertenecen a Activa tu Edificio y no pueden copiarse sin permiso.</p>
+<h3>9. Servicios de terceros</h3>
+<p>El sitio enlaza a servicios de terceros como WhatsApp. Su uso se rige por los términos de esos servicios y no somos responsables de su funcionamiento.</p>
+<h3>10. Responsabilidad</h3>
+<p>El sitio se ofrece “tal cual”. No somos responsables por interrupciones del sitio ni por decisiones que tomes solo con base en su contenido. Nada de esto limita los derechos que te otorga la ley.</p>
+<h3>11. Privacidad</h3>
+<p>El tratamiento de tus datos se rige por nuestro <a href="/aviso-privacidad.html">aviso de privacidad</a>.</p>
+<h3>12. Cambios, ley aplicable y jurisdicción</h3>
+<p>Podemos modificar estos términos; la versión vigente estará publicada en este sitio. Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Para cualquier controversia, las partes se someten a los tribunales competentes de León, Guanajuato, renunciando a cualquier otro fuero que pudiera corresponderles.</p>
 </main>
-
 </body>
 </html>

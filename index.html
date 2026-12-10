@@ -1,512 +1,702 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/png" href="/favicon.png">
-<title>Activa tu Edificio | IWG Expansión México</title>
-<meta name="description" content="¿Tienes un espacio de oficinas con potencial? Evalúa tu inmueble para oportunidades de expansión de IWG en México.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activa tu Edificio | Vende, renta o activa tu inmueble</title>
+<meta name="description" content="Vendemos o rentamos tu inmueble con publicidad pagada por nosotros y comisión solo al cierre. Oficinas: evaluación sin costo para el programa IWG. Todo México."><link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#071a2d;--navy2:#0c2e49;--gold:#c99b4b;--gold2:#e1bd77;--ink:#102231;--muted:#66727d;--paper:#f6f3ed;--line:#e7e0d6;--green:#0a7b57;--shadow:0 22px 60px rgba(7,26,45,.15)}
-*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.48}
-img,video{display:block;max-width:100%} button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
-.top{position:fixed;inset:0 0 auto;z-index:50;background:rgba(6,22,37,.93);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
-.topin{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px;color:white}.brand{display:flex;align-items:center;gap:12px;font-weight:900}.brand img{width:54px;height:54px;object-fit:contain;background:white;border-radius:12px;padding:2px}.brandtext{line-height:1.03;font-size:18px}.brandtext small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#d7c08f;margin-top:3px}.nav{display:flex;gap:20px;align-items:center;font-size:14px}.nav a{color:#dce6ec}.nav button{border:0;border-radius:999px;padding:11px 17px;background:var(--gold);color:#07131e;font-weight:900}
-.hero{min-height:760px;display:grid;align-items:center;padding:126px 0 76px;color:white;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(3,17,30,.96),rgba(3,17,30,.84) 43%,rgba(3,17,30,.22) 78%,rgba(3,17,30,.04)),url("/asset-3f64466d44.png") center/cover no-repeat}.hero:after{content:"";position:absolute;inset:auto 0 0;height:100px;background:linear-gradient(transparent,var(--paper))}.hero .wrap{position:relative;z-index:2}.hero-copy{max-width:710px}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.08);padding:8px 13px;font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}.pill i{width:7px;height:7px;border-radius:50%;background:var(--gold2)}h1{font-size:clamp(48px,7vw,82px);line-height:.96;letter-spacing:-.06em;margin:22px 0 18px}.gold{color:var(--gold2)}.hero p{font-size:clamp(18px,2vw,24px);color:#e7eef3;max-width:660px;margin:0 0 28px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:14px;min-height:54px;padding:0 22px;font-weight:900}.primary{background:var(--gold);color:#07131e;box-shadow:0 10px 28px rgba(201,155,75,.25)}.ghost{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.25);color:#fff}.micro{font-size:13px!important;color:#c4d0d7!important;margin-top:15px!important}
-section{padding:70px 0}.kicker{text-transform:uppercase;letter-spacing:.12em;color:#8c6628;font-size:12px;font-weight:900}.title{font-size:clamp(34px,4.3vw,54px);line-height:1.03;letter-spacing:-.045em;margin:9px 0 14px}.lead{max-width:760px;color:var(--muted);font-size:18px;margin:0}
-.criteria{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}.criterion{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;min-height:150px}.criterion .n{font-size:11px;color:var(--gold);font-weight:900;letter-spacing:.1em}.criterion h3{font-size:20px;margin:10px 0 6px}.criterion p{font-size:14px;color:var(--muted);margin:0}
-.split{display:grid;grid-template-columns:.92fr 1.08fr;gap:28px;align-items:center;margin-top:34px}.photo{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:#081b2c}.photo img{width:100%;height:500px;object-fit:cover}.benefits{display:grid;gap:12px;margin-top:22px}.benefit{background:white;border:1px solid var(--line);border-radius:16px;padding:17px 18px;display:flex;gap:12px}.benefit i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:#f3e7d2;color:#80591d;font-style:normal;font-weight:900}.benefit h3{font-size:16px;margin:0 0 3px}.benefit p{font-size:13px;color:var(--muted);margin:0}.disclaimer{font-size:11px;color:#7b858d;margin-top:13px}
-.band{background:var(--navy);color:white}.band .lead{color:#c7d3db}.process{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}.process article{border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.055);border-radius:18px;padding:22px}.process .n{color:var(--gold2);font-size:11px;font-weight:900;letter-spacing:.1em}.process h3{font-size:21px;margin:10px 0 5px}.process p{font-size:14px;color:#c8d4dc;margin:0}
-.brands{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:36px;align-items:center}.brands>img{border-radius:24px;box-shadow:var(--shadow);width:min(100%,460px);height:auto;object-fit:contain;justify-self:center}.chips{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}.chip{background:white;border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:14px;font-weight:850}
-.video-card{background:#061724;color:white;border-radius:26px;padding:22px;display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:34px;align-items:center;box-shadow:var(--shadow)}.video-card>img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#000;max-height:620px;margin:auto}.video-copy{padding:18px}.video-copy h2{font-size:42px;line-height:1.03;letter-spacing:-.045em;margin:10px 0 13px}.video-copy p{font-size:17px;color:#c9d6de;margin:0 0 18px}
-.brand-banner{padding:55px 0}.brand-banner img{width:100%;border-radius:26px;box-shadow:var(--shadow)}
-footer{background:#061724;color:#aebdc6;padding:34px 0 95px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}.foot strong{color:white}.foot small{max-width:760px;line-height:1.55}
-.mobilebar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}.mobilebar button{width:100%;border:0;border-radius:14px;padding:15px;background:var(--gold);color:#07131e;font-weight:900;box-shadow:0 14px 34px rgba(0,0,0,.24)}
-.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(3,14,24,.72);backdrop-filter:blur(8px);padding:18px}.modal.open{display:flex}.modalbox{width:min(800px,100%);max-height:94vh;overflow:auto;background:white;border-radius:26px;box-shadow:0 30px 90px rgba(0,0,0,.32)}.modalhead{display:flex;justify-content:space-between;gap:20px;padding:22px 25px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:4}.modalhead h2{margin:0;font-size:28px;letter-spacing:-.035em}.modalhead p{margin:4px 0 0;color:var(--muted);font-size:12px}.close{width:38px;height:38px;border:0;border-radius:50%;background:#f0ede7;font-size:20px}.progress{height:4px;background:#eeeae4}.progress span{display:block;width:50%;height:100%;background:var(--gold);transition:.25s}.formbody{padding:24px 25px 28px}.pane{display:none}.pane.active{display:block}.pane h3{font-size:20px;margin:0 0 17px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:7px;margin-bottom:14px}.field label{font-size:13px;font-weight:850}.field small{font-size:11px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid #d7dce1;border-radius:12px;background:white;padding:13px 14px;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#b7873a;box-shadow:0 0 0 3px rgba(201,155,75,.14)}textarea{min-height:92px;resize:vertical}.hint{font-size:11px;color:#68747e;margin-top:5px}.alert{display:none;background:#fff3df;border:1px solid #ebd1a3;color:#79521c;border-radius:10px;padding:10px 11px;font-size:12px;margin-top:7px}.alert.show{display:block}.formactions{display:flex;justify-content:space-between;gap:12px;margin-top:18px}.back{background:#f1eee8;color:#233440}.next,.submit{background:var(--navy);color:white}.consent{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--muted)}.consent input{width:17px;height:17px;margin-top:1px}.success{display:none;text-align:center;padding:42px 30px}.success.show{display:block}.success .tick{width:62px;height:62px;border-radius:50%;background:#e8f6f0;color:#0a7855;display:grid;place-items:center;margin:0 auto 14px;font-size:30px}.success h3{font-size:29px;margin:0 0 7px}.success p{color:var(--muted);max-width:520px;margin:0 auto 18px}.wa{display:inline-flex;background:#1fa855;color:white;border-radius:12px;padding:12px 16px;font-weight:850}
-@media(max-width:900px){.criteria{grid-template-columns:1fr 1fr}.split,.brands,.video-card{grid-template-columns:1fr}.process{grid-template-columns:1fr}.brands>img{width:min(100%,400px);height:auto;object-fit:contain;margin:8px auto 0}.video-card>img{height:auto;max-height:620px;aspect-ratio:9/16;object-fit:cover}.nav a{display:none}}
-@media(max-width:620px){
-  .wrap{width:min(100% - 24px,1180px)}
-  .topin{height:66px}
-  .brand img{width:44px;height:44px}
-  .brandtext{font-size:15px}
-  .nav button{display:none!important}
-  .hero{min-height:720px;padding:108px 0 58px;background:linear-gradient(180deg,rgba(3,17,30,.50),rgba(3,17,30,.92) 55%,rgba(3,17,30,.98)),url("/asset-3f64466d44.png") 60% center/cover no-repeat}
-  h1{font-size:49px}
-  .actions .btn{width:100%}
-  .criteria{grid-template-columns:1fr}
-  .photo img{height:390px}
-  .brands>img{width:min(100%,340px);height:auto!important;max-height:none;object-fit:contain;margin:12px auto 0;display:block;border-radius:18px}
-  .video-card{display:flex;flex-direction:column-reverse;gap:18px;padding:16px}
-  .video-card>img{width:min(100%,340px);height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;margin:0 auto;border-radius:18px}
-  .video-copy{padding:6px 4px 0}
-  .video-copy h2{font-size:34px}
-  .grid2{grid-template-columns:1fr}
-  .modal{padding:0}
-  .modalbox{height:100vh;max-height:100vh;border-radius:0}
-  .modalhead{padding:17px 18px}
-  .formbody{padding:19px 18px}
-  .mobilebar{display:none!important}
-  .mobilebar.show{display:block!important}
-  footer{padding-bottom:110px}
-}
-
-.socials{display:flex;gap:10px;margin-top:12px}
-.socials a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:white;transition:.2s}
-.socials a:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
-.socials svg{width:18px;height:18px;fill:currentColor}
-
-
-.address-wrap{position:relative}
-.address-suggestions{position:absolute;left:0;right:0;top:100%;z-index:30;background:#fff;border:1px solid #d7dce1;border-radius:12px;margin-top:6px;box-shadow:0 18px 42px rgba(7,26,45,.14);overflow:hidden;display:none}
-.address-suggestions.open{display:block}
-.address-option{padding:12px 14px;border-bottom:1px solid #eeeae4;cursor:pointer}
-.address-option:last-child{border-bottom:0}
-.address-option:hover,.address-option.active{background:#f7f3eb}
-.address-option strong{display:block;font-size:13px;color:#102231}
-.address-option small{display:block;font-size:11px;color:#6f7a83;margin-top:2px}
-.address-status{font-size:11px;color:#66727d;margin-top:6px}
-.address-status.ok{color:#0a7b57;font-weight:800}
-.address-status.warn{color:#9a6518;font-weight:800}
-
+/* VOICE occasion: a confident real-estate website, calm and architectural
+   IDEA an architect's monograph: concrete planes, black ink, one safety-yellow signal = "activated"
+   PICTURE a full-width city skyline at dusk whose windows switch on, one by one
+   COLOUR white ground, black ink, concrete greys, safety yellow #ffe600 for lit windows and the main action
+   TYPE Hanken Grotesk 800 for titles, Hanken Grotesk 400/500 for text
+   LAYOUT title across the top with two doors, skyline full-bleed beneath; phone: title, skyline, doors stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141413);--ink:light-dark(#121212,#f1f0ec);--mute:light-dark(#55544f,#b4b2a9);--con:light-dark(#d8d8d4,#2a2a28);--con2:light-dark(#efefec,#1e1e1c);--line:light-dark(#d3d1c7,#3a3a37);--y:#ffe600;--yink:#1a1700;--card:light-dark(#ffffff,#1b1b1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,58px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.mute{color:var(--mute)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;margin-right:auto}
+.logo svg{width:28px;height:28px}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font:600 16px/1 "Hanken Grotesk",sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--con2)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--yink)}
+.btn.y:hover{background:#f2d900}
+.btn.k{background:var(--ink);color:var(--bg)}
+.hero{padding-top:clamp(36px,6vw,80px);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);margin-top:18px;max-width:34em}
+.doors{display:grid;gap:12px}
+.door{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1.5px solid var(--ink);border-radius:8px;text-decoration:none;background:var(--card)}
+.door:hover{background:var(--con2)}
+.door.main{background:var(--y);border-color:var(--y);color:var(--yink)}
+.door b{display:block;font-size:18px}
+.door span{font-size:14px;opacity:.85}
+.door .ar{margin-left:auto;font-size:22px}
+.fig{position:relative;height:clamp(260px,38vw,440px);margin-top:clamp(28px,4vw,48px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig{border-radius:10px;overflow:hidden}
+.cy{animation-duration:16s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.sunset{animation-name:k-sunset}
+.night{animation-name:k-night}
+.shade{animation-name:k-shade}
+.win{animation-name:k-win}
+.ltr{animation-name:k-ltr;animation-timing-function:linear}
+.ltrg{animation-name:k-ltrg}
+.dayw{animation-name:k-dayw}
+@keyframes k-dayw{0%,40%{opacity:1}45%,84%{opacity:0}90%,100%{opacity:1}}
+@keyframes k-ltr{0%,45.9%{opacity:0}46%{opacity:1}46.6%{opacity:.15}47.2%{opacity:1}47.8%{opacity:.4}48.4%,99%{opacity:1}100%{opacity:0}}
+@keyframes k-ltrg{0%,44%{opacity:0}45%,82%{opacity:1}88%,100%{opacity:0}}
+.sign{animation-name:k-sign}
+.beam{animation-name:k-beam}
+.sun{animation-name:k-sun}
+.car{animation-name:k-car;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes k-sunset{0%,26%{opacity:0}38%{opacity:1}50%{opacity:0}86%{opacity:0}92%{opacity:.55}100%{opacity:0}}
+@keyframes k-night{0%,36%{opacity:0}50%,82%{opacity:1}94%,100%{opacity:0}}
+@keyframes k-shade{0%,34%{opacity:0}50%,82%{opacity:.72}94%,100%{opacity:0}}
+@keyframes k-win{0%,40%{opacity:0}46%,84%{opacity:1}90%,100%{opacity:0}}
+@keyframes k-sign{0%,56%{opacity:0}60%,84%{opacity:1}88%,100%{opacity:0}}
+@keyframes k-beam{0%,42%{opacity:0}50%,82%{opacity:.45}90%,100%{opacity:0}}
+@keyframes k-sun{0%{transform:translateY(0);opacity:1}46%{transform:translateY(var(--sy));opacity:1}47%,88%{transform:translateY(var(--sy));opacity:0}92%{transform:translateY(calc(var(--sy) * .5));opacity:1}100%{transform:translateY(0);opacity:1}}
+@keyframes k-car{from{transform:translateX(-80px)}to{transform:translateX(var(--w))}}
+.tile .im svg,.op .pic svg,.phone .im svg{transform-origin:50% 85%;animation:kb 14s ease-in-out infinite alternate}
+.tile:nth-child(2n) .im svg,.op:nth-child(2n) .pic svg{animation-delay:-7s}
+.tw{animation:tw 4s ease-in-out infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 5s ease-in-out infinite}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1)}}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.post{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);transition:transform .25s ease,box-shadow .25s ease}
+.post:hover{transform:translateY(-6px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.pim{position:relative;aspect-ratio:16/9}
+.pim svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pbd{padding:18px;display:grid;gap:10px}
+.post details summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.post details p{margin-top:8px;font-size:15px;color:var(--mute)}
+.plane{offset-path:path("M90 50 Q190 10 236 128");animation:fly 4s ease-in-out infinite}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+.node{transform-box:fill-box;transform-origin:center;animation:node 2.4s ease-in-out infinite}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow 3.5s ease-in-out infinite alternate}
+.lens{animation:lens 6s ease-in-out infinite alternate}
+@keyframes fly{0%{offset-distance:0%;opacity:0}10%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes ping{0%{transform:scale(1);opacity:1}100%{transform:scale(3.4);opacity:0}}
+@keyframes node{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+@keyframes grow{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+@keyframes lens{from{transform:translate(-130px,30px)}to{transform:translate(0,0)}}
+@media(max-width:900px){.posts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.plane,.ping,.node,.grow,.lens{animation:none}.plane{offset-distance:100%}}
+.tile,.op{transition:transform .25s ease,box-shadow .25s ease}
+.tile:hover,.op:hover{transform:translateY(-6px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.stamp{transform-box:fill-box;transform-origin:center;opacity:0;animation:stamp 7s ease-out infinite}
+.smoke{transform-box:fill-box;transform-origin:center;opacity:0;animation:smoke 4s ease-out infinite}
+.walk{animation:walk 10s linear infinite}
+.trolley{animation:trolley 5s ease-in-out infinite alternate}
+.truck{animation:truck 7s ease-in-out infinite alternate}
+.lift{animation:lift 4s ease-in-out infinite alternate}
+.sweep{animation:sweep 5s ease-in-out infinite}
+.cloud{animation:cloud 9s ease-in-out infinite alternate}
+.glow{animation:glow 3s ease-in-out infinite}
+@keyframes stamp{0%,50%{opacity:0;transform:scale(2.4) rotate(-9deg)}56%{opacity:1;transform:scale(1) rotate(-9deg)}60%{transform:scale(1.08) rotate(-9deg)}64%,88%{opacity:1;transform:scale(1) rotate(-9deg)}95%,100%{opacity:0;transform:scale(1) rotate(-9deg)}}
+@keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.8}100%{opacity:0;transform:translate(16px,-56px) scale(1.8)}}
+@keyframes walk{from{transform:translateX(-30px)}to{transform:translateX(350px)}}
+@keyframes trolley{from{transform:translateX(0)}to{transform:translateX(74px)}}
+@keyframes truck{0%,12%{transform:translateX(150px)}88%,100%{transform:translateX(0)}}
+@keyframes lift{from{transform:translateY(0)}to{transform:translateY(-136px)}}
+@keyframes sweep{0%{transform:translateX(-70px);opacity:0}35%,65%{opacity:.4}100%{transform:translateX(90px);opacity:0}}
+@keyframes cloud{from{transform:translateX(0)}to{transform:translateX(112px)}}
+@keyframes glow{0%,100%{opacity:.2}50%{opacity:.55}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.cy,.car,.tw,.pulse,.tile .im svg,.op .pic svg,.phone .im svg,.stamp,.smoke,.walk,.trolley,.truck,.lift,.sweep,.cloud,.glow,.ants{animation:none}.gal{scroll-behavior:auto}.win,.ltr,.ltrg{opacity:1}.dayw{display:none}.stamp{opacity:1;transform:rotate(-9deg)}.walk{display:none}html{scroll-behavior:auto}.tile:hover,.op:hover{transform:none}}
+.strip{background:var(--ink);color:var(--bg)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.strip b{display:block;font-size:19px;margin-bottom:4px}
+.strip p{opacity:.78;font-size:15px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head p{max-width:36em}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 16px;border-radius:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Hanken Grotesk",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.op{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.op .pic{height:130px;background:var(--con);position:relative}
+.op .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.op .bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:30px;background:var(--con2);border:1px solid var(--line)}
+.tag.busca{background:var(--y);border-color:var(--y);color:var(--yink)}
+.op .meta{font-size:14px;color:var(--mute)}
+.op .go{margin-top:auto;padding-top:10px;font-weight:600;text-decoration:none}
+.op .go:hover{text-decoration:underline}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.con{background:var(--con2)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px}
+.plan.feat{border:2px solid var(--ink)}
+.price{font-size:clamp(32px,4vw,44px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.price small{font-size:16px;font-weight:500;color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:3px;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.5l3 3 7-7' fill='none' stroke='%231a1700' stroke-width='2.2'/%3E%3C/svg%3E")}
+.plan .btn{margin-top:auto}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brokers .card{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card);display:grid;gap:14px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.row:last-child{border:0;padding:0}
+.row{align-items:baseline}
+.row span{flex:1 1 45%}
+.row b{flex:1 1 55%;text-align:right;text-wrap:balance}
+.iwg{background:var(--ink);color:var(--bg)}
+.iwg .mute{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.brands{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.brands span{border:1px solid color-mix(in srgb,var(--bg) 35%,var(--ink));border-radius:6px;padding:8px 14px;font-weight:700}
+.iwg .btn{border-color:var(--bg);color:var(--bg)}
+.iwg .btn.y{border-color:var(--y);color:var(--yink)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{border-top:3px solid var(--ink);padding-top:16px}
+.step .ic{width:44px;height:44px;margin-bottom:10px}
+.step p{font-size:15px;color:var(--mute);margin-top:6px}
+.formwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.prog{display:flex;gap:8px}
+.prog i{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.prog i.on{background:var(--ink)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;min-height:46px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;align-items:center;gap:8px;font-weight:500;border:1.5px solid var(--line);border-radius:6px;padding:0 14px;min-height:44px;cursor:pointer}
+.seg input{width:18px;min-height:0;height:18px;accent-color:#121212}
+.seg label:has(input:checked){border-color:var(--ink);background:var(--con2)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.chk input{width:20px;min-height:0;height:20px;flex:none;margin-top:2px}
+.err{color:#c4291c;font-size:14px;font-weight:500;min-height:1em}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.done{text-align:center;padding:24px 8px;display:grid;gap:12px;justify-items:center}
+.wtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mute);font-weight:600}
+.wpath{background:var(--y);color:var(--yink);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}
+.wbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.wbar i{display:block;height:100%;width:4%;background:var(--ink);transition:width .35s ease}
+.wq{min-height:260px}.wq h3{font-size:clamp(20px,2.4vw,26px);line-height:1.2}
+.wq .hint,.hint{color:var(--mute);font-size:15px;margin-top:6px}
+.wq>div>input,.inu{margin-top:16px}
+.inu{display:flex;align-items:center;gap:10px}.inu span{font-weight:700;white-space:nowrap}.money input{font-size:20px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.opt{text-align:left;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:12px 14px;min-height:52px;font:600 16px "Hanken Grotesk",sans-serif;cursor:pointer;display:grid;gap:2px;align-content:center;transition:border-color .15s,background .15s,transform .15s}
+.opt small{font-weight:400;color:var(--mute);font-size:13px}
+.opt:hover{border-color:var(--ink);transform:translateY(-1px)}
+.opt[aria-pressed=true]{border-color:#121212;background:var(--y);color:var(--yink)}.opt[aria-pressed=true] small{color:var(--yink)}
+.anim{animation:wIn .3s ease}@keyframes wIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.sumry{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:2px 14px}.sumry div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.sumry div:last-child{border:0}.sumry b{text-align:right}
+.btn.wa{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.anim{animation:none}.wbar i{transition:none}}
+.chk a{color:var(--ink);font-weight:700;text-decoration:underline}
+.legal{max-width:560px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--card);color:var(--ink)}.legal::backdrop{background:rgba(0,0,0,.55)}.legal{max-height:86vh;overflow:auto;max-width:680px}.legal h2{font-size:24px;margin-bottom:4px;outline:none}.legal .upd{color:var(--mute);font-size:13px;margin-bottom:8px}.legal h3{font-size:17px;margin:18px 0 6px}.legal p,.legal li{font-size:15px;line-height:1.55;color:var(--ink)}.legal p+p{margin-top:8px}.legal ul{padding-left:20px;display:grid;gap:4px;margin-top:6px}.legal a{color:var(--ink);font-weight:700}.legal form{margin-top:20px;background:none;border:0;padding:0;display:block}
+.hide{display:none!important}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px;color:var(--mute);max-width:60em}
+.contact{background:var(--y);color:var(--yink)}
+.contact .split{align-items:center}
+.contact .btn{border-color:var(--yink);color:var(--yink)}
+.contact .btn.k{background:var(--yink);color:var(--y)}
+.contact p{font-size:18px;margin-top:10px}
+footer{padding:32px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+footer a{margin-right:16px}
+:root{--glass:light-dark(#c9d3d6,#2f383b);--tree:light-dark(#4f8a3a,#3c6b2c)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 14px;margin:-6px -2px 0;scrollbar-width:thin}.gal .tile{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start}.garr{display:flex;gap:8px;align-self:end}.gbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:700 18px "Hanken Grotesk",sans-serif;cursor:pointer}.gbtn:hover{background:var(--y);color:var(--yink)}.gbtn:disabled{opacity:.3;cursor:default;background:var(--bg);color:var(--ink)}.ants{animation:ants 1.2s linear infinite}@keyframes ants{to{stroke-dashoffset:-14}}
+.tile{display:flex;flex-direction:column;color:inherit;text-decoration:none;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line)}.tile .tgo{display:block;margin-top:auto;padding:0 14px 14px;font-style:normal;font-weight:700;font-size:14px;color:var(--ink)}.tile:hover .tgo{text-decoration:underline}.tile:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tile .im{aspect-ratio:16/11;position:relative;background:var(--con2)}
+.tile .im svg,.op .pic svg,.phone .im svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tile b{display:block;padding:12px 14px 2px;font-size:17px}
+.tile span{display:block;padding:0 14px 14px;font-size:14px;color:var(--mute)}
+.mkt{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.phone{width:min(100%,310px);margin:0 auto;border:10px solid var(--ink);border-radius:34px;background:var(--card);overflow:hidden}
+.phone .bar{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:14px}
+.phone .av{width:30px;height:30px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.phone .im{position:relative;aspect-ratio:320/220;background:var(--con2);overflow:hidden}
+.phone .im svg{animation:none!important}
+.phone .cap{padding:12px 14px;font-size:14px;display:grid;gap:6px}
+.phone .wa{display:flex;justify-content:center;align-items:center;min-height:42px;border-radius:6px;background:var(--y);color:var(--yink);font-weight:700}
+.rep{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.rep .r{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.rep .t{height:12px;border-radius:3px;background:var(--con)}
+.rep .t i{display:block;height:100%;border-radius:3px;background:var(--ink)}
+.rep .t i.y{background:var(--y)}
+.rep .r b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.gal .tile{flex-basis:calc((100% - 16px)/2.2)}}@media(max-width:560px){.gal .tile{flex-basis:78%}}
+@media(max-width:760px){.mkt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.rep .r{grid-template-columns:minmax(0,1fr) auto}.rep .t{grid-column:1/-1;order:3}}
+.draft{background:var(--con2);border-bottom:1px solid var(--line);text-align:center;font-size:13px;padding:7px 16px;color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}}
+@media(max-width:760px){.hero .top,.split,.formwrap,.plans{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero .top{display:flex;flex-direction:column;align-items:stretch}.fig{order:2;margin-top:8px}.steps{grid-template-columns:minmax(0,1fr)}.nav .btn{min-height:40px;padding:0 12px;font-size:14px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap topin">
-<a href="#" class="brand"><img src="/asset-3a3cc42a34.png" alt="Logo Activa tu Edificio"><div class="brandtext">Activa tu Edificio<small>Expansión inmobiliaria</small></div></a>
-<nav class="nav"><a href="#buscamos">Qué buscamos</a><a href="#modelo">Cómo funciona</a><button class="openform">Evaluar mi inmueble</button></nav>
+
+
+<nav class="nav"><div class="wrap">
+<a class="logo" href="#inicio"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="10" height="20" fill="currentColor"/><rect x="15" y="2" width="10" height="24" fill="currentColor"/><rect x="18" y="6" width="4" height="4" fill="#ffe600"/><rect x="6" y="10" width="4" height="4" fill="#ffe600"/></svg>Activa tu Edificio</a>
+<div class="links"><a href="#blog">Blog</a><a href="#oportunidades">Quién busca</a><a href="#planes">Dueños y desarrolladores</a><a href="#sin-exclusiva">Sin exclusiva</a><a href="#iwg">Programa IWG</a><a href="#faq">Preguntas</a></div>
+<a class="btn y" href="#registro">Solicitar revisión</a>
+</div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+<div class="top">
+<div>
+<h1>Le encontramos el mejor destino a tu inmueble.</h1>
+<p class="lead mute">Revisamos tu inmueble y le buscamos el camino que más te conviene. Si es un edificio de oficinas, lo evaluamos para el programa IWG. Si es casa, departamento, local, nave o preventa, lo vendemos o rentamos con publicidad pagada por nosotros y solo pagas si se cierra. Sin exclusiva y sin pagos por adelantado, en todo México.</p>
+</div>
+<div class="doors">
+<a class="door main" href="#registro"><div><b>Solicitar revisión de mi inmueble</b><span>Casa, departamento, local, nave, terreno o preventa</span></div><span class="ar" aria-hidden="true">→</span></a>
+<a class="door" href="#registro" data-t="oficinas"><div><b>Tengo un edificio de oficinas</b><span>Evaluación sin costo para el programa IWG</span></div><span class="ar" aria-hidden="true">→</span></a>
+</div>
+</div>
+<div class="fig" aria-hidden="true"><svg id="city"></svg></div>
 </div></header>
 
-<main>
-<section class="hero"><div class="wrap"><div class="hero-copy">
-<div class="pill"><i></i> IWG · Expansión México</div>
-<h1>¿Tienes un espacio de oficinas <span class="gold">con potencial</span>?</h1>
-<p><strong>Descubre cómo superar la renta tradicional.</strong> Evalúa si tu inmueble puede convertirse en una nueva ubicación para una de las marcas globales de IWG.</p>
-<div class="actions"><button class="btn primary openform">Evaluar mi inmueble</button></div>
-<p class="micro">Evaluación inicial sin costo · Desde 300 m² · Propietarios · Desarrolladores · Brokers · México</p>
-</div></div></section>
-
-<section id="buscamos"><div class="wrap">
-<div class="kicker">El inmueble que buscamos</div><h2 class="title">Buscamos ubicaciones con potencial.</h2><p class="lead">En menos de 2 minutos puedes solicitar una evaluación inicial de tu inmueble.</p>
-<div class="criteria">
-<div class="criterion"><div class="n">01 · ESCALA</div><h3>Desde 300 m²</h3><p>Evaluamos oportunidades desde 300 m²; los espacios de mayor metraje pueden tener prioridad.</p></div>
-<div class="criterion"><div class="n">02 · UBICACIÓN</div><h3>En México</h3><p>Evaluamos oportunidades en todo México.</p></div>
-<div class="criterion"><div class="n">03 · PERFIL</div><h3>Propietario o broker</h3><p>Dueños, desarrolladores y asesores con acceso directo al inmueble.</p></div>
-<div class="criterion"><div class="n">04 · ACTIVO</div><h3>Oficinas y centros</h3><p>Edificios, pisos, business centers, coworkings y activos convertibles.</p></div>
-</div>
-
-<div class="split">
-<div class="photo"><img src="/asset-928e69454b.png" alt="Edificio corporativo"></div>
-<div><div class="kicker">Por qué evaluarlo</div><h2 class="title">Más que metros cuadrados.</h2><p class="lead">Analizamos si tu inmueble puede aprovechar mejor su potencial frente a una renta tradicional.</p>
-<div class="benefits">
-<div class="benefit"><i>↗</i><div><h3>Potencial de mayor ingreso</h3><p>El análisis compara el desempeño esperado del modelo con las condiciones del inmueble.</p></div></div>
-<div class="benefit"><i>◎</i><div><h3>Operación de oficinas flexibles</h3><p>El activo se evalúa para una posible operación bajo una de las marcas del grupo.</p></div></div>
-<div class="benefit"><i>◆</i><div><h3>Mejor aprovechamiento</h3><p>Diseño, inventario, ocupación y operación se estructuran alrededor del potencial real del espacio.</p></div></div>
-</div><div class="disclaimer">Las proyecciones dependen de ubicación, inversión, demanda, ocupación, condiciones del inmueble y términos de cada proyecto. No constituyen una garantía de ingresos.</div><button class="btn primary openform" style="margin-top:18px">Evaluar mi inmueble</button>
-</div></div>
+<section class="strip band"><div class="wrap">
+<div><b>Marketing por resultados</b><p>Invertimos en tu inmueble como si fuera nuestro: fotos, video, ficha profesional y anuncios. Si no hay resultado, no pagas.</p></div>
+<div><b>Publicidad pagada por nosotros</b><p>Anuncios en portales y redes dirigidos a compradores e inquilinos de la región. Tú no pones dinero.</p></div>
+<div><b>Solo nos das permiso</b><p>Autorizas que publiquemos tu inmueble en nuestras redes. Sin costo y sin compromisos.</p></div>
 </div></section>
 
-<section class="band" id="modelo"><div class="wrap">
-<div class="kicker">Cómo funciona</div><h2 class="title">Primero el inmueble. Después, los números.</h2><p class="lead">Compartes la información del inmueble. Nosotros hacemos una primera revisión y, si vemos potencial, te contactamos para avanzar.</p>
-<div class="process">
-<article><div class="n">PASO 01</div><h3>Comparte la ubicación</h3><p>Dirección exacta, metraje, tipo de inmueble y datos básicos del activo.</p></article>
-<article><div class="n">PASO 02</div><h3>Evaluamos el potencial</h3><p>Revisamos ubicación, escala y características generales del inmueble.</p></article>
-<article><div class="n">PASO 03</div><h3>Modelamos la oportunidad</h3><p>Si vemos potencial, te contactamos para solicitar lo necesario y coordinar los siguientes pasos.</p></article>
-</div></div></section>
-
-<section><div class="wrap brands">
-<div><div class="kicker">Una red global de marcas</div><h2 class="title">Un inmueble. Diferentes conceptos.</h2><p class="lead">El formato adecuado depende de la ubicación, demanda, metraje y perfil del activo.</p><div class="chips"><span class="chip">Regus</span><span class="chip">Spaces</span><span class="chip">HQ</span><span class="chip">Signature</span><span class="chip">Open Office</span></div><button class="btn primary openform">Evaluar mi inmueble</button></div>
-<img src="/asset-5becbfc72a.png" alt="Regus, Spaces, HQ, Signature y Open Office">
+<section class="band" id="inmuebles"><div class="wrap">
+<div class="head"><div><h2>Qué inmuebles revisamos</h2><p class="mute" style="margin-top:10px">En todo México. Para venta, renta, alianzas con marcas o el programa IWG.</p></div><div class="garr"><button type="button" class="gbtn" id="gprev" aria-label="Anteriores">←</button><button type="button" class="gbtn" id="gnext" aria-label="Siguientes">→</button></div></div>
+<div class="gal" id="gal">
+<a class="tile" href="#registro" data-t="torre"><div class="im" data-ill="torre"></div><b>Torres y preventas</b><span>Desarrollos con varias unidades</span><em class="tgo">Solicitar revisión →</em></a>
+<a class="tile" href="#registro" data-t="depto"><div class="im" data-ill="depto"></div><b>Departamentos</b><span>Venta y renta de unidades</span><em class="tgo">Solicitar revisión →</em></a>
+<a class="tile" href="#registro" data-t="casa"><div class="im" data-ill="casa"></div><b>Casas</b><span>Residencias y casas en fraccionamientos</span><em class="tgo">Solicitar revisión →</em></a>
+<a class="tile" href="#registro" data-t="local"><div class="im" data-ill="local"></div><b>Locales comerciales</b><span>A pie de calle y en plazas</span><em class="tgo">Solicitar revisión →</em></a>
+<a class="tile" href="#registro" data-t="local"><div class="im" data-ill="franq"></div><b>Franquicias y cadenas</b><span>Presentamos tu local a marcas que buscan crecer</span><em class="tgo">Solicitar revisión →</em></a>
+<a class="tile" href="#registro" data-t="nave"><div class="im" data-ill="nave"></div><b>Naves y bodegas</b><span>Industrial y logística</span><em class="tgo">Solicitar revisión →</em></a>
+<a class="tile" href="#registro" data-t="terreno"><div class="im" data-ill="terreno"></div><b>Terrenos</b><span>Habitacional, comercial e industrial</span><em class="tgo">Solicitar revisión →</em></a>
+<a class="tile" href="#registro" data-t="oficinas"><div class="im" data-ill="oficina"></div><b>Oficinas</b><span>Solo para el programa IWG</span><em class="tgo">Evaluar para IWG →</em></a>
+</div>
 </div></section>
 
-<section><div class="wrap video-card">
-<img src="/iwg-expansion-mexico.png" alt="IWG Expansión México">
-<div class="video-copy"><div class="kicker">IWG · Expansión México</div><h2>Tu edificio puede ser la próxima ubicación.</h2><p>Si tienes un espacio desde 300 m², envíanos el inmueble. Lo revisaremos y, si vemos potencial, nuestro equipo te contactará.</p><button class="btn primary openform">Evaluar mi inmueble</button></div>
+<section class="band con" id="marketing"><div class="wrap mkt">
+<div class="phone" aria-label="Ejemplo de anuncio en redes sociales">
+<div class="bar"><span class="av"><svg width="18" height="18" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="10" height="20" fill="#fff"/><rect x="15" y="2" width="10" height="24" fill="#fff"/><rect x="18" y="6" width="4" height="4" fill="#ffe600"/></svg></span><div><b>Departamento en venta</b><br><span class="mute" style="font-size:12px">Publicidad · México</span></div></div>
+<div class="im" data-ill="depto"></div>
+<div class="cap"><b>2 recámaras · 2 baños · 96 m² · Zona residencial</b><span class="mute">Amenidades, 2 cajones y entrega inmediata.</span><span class="wa">Enviar mensaje por WhatsApp</span></div>
+</div>
+<div>
+<h2>Así trabajamos tu inmueble</h2>
+<p class="mute" style="margin-top:14px;font-size:18px">Tú solo nos das permiso de publicar tu inmueble. Nosotros producimos las fotos, el video y los anuncios en nuestras redes, y los dirigimos a quien de verdad compra o renta en tu zona.</p>
+<div class="rep" style="margin-top:22px">
+<div class="row"><span>Tu parte</span><b>Darnos permiso de publicar</b></div>
+<div class="row"><span>Costo para ti</span><b>$0</b></div>
+<div class="row"><span>Fotos, video y anuncios</span><b>Por nuestra cuenta</b></div>
+<div class="row"><span>Comisión</span><b>Solo si cierras con un comprador nuestro</b></div>
+</div>
+</div>
 </div></section>
 
-<section class="brand-banner"><div class="wrap"><img src="/asset-cfee1bb62d.png" alt="Activa el potencial de tu inmueble"></div></section>
-</main>
-
-<section style="background:#f6f3ed;padding:42px 20px;text-align:center;border-top:1px solid #e7e0d6;">
-  <div style="max-width:700px;margin:0 auto;">
-    <div style="font-size:12px;font-weight:800;letter-spacing:2px;color:#c99b4b;margin-bottom:10px;">ALIADO INMOBILIARIO</div>
-    <h3 style="margin:0 0 8px;font-size:24px;color:#071a2d;">Mejores Locales Comerciales</h3>
-    <p style="margin:0;color:#66727d;font-size:15px;">Especialistas en comercialización de inmuebles para renta y venta.</p>
-  </div>
-</section>
-  <footer><div class="wrap foot"><div><strong>Activa tu Edificio</strong><br>Oportunidades inmobiliarias · México
-<div class="socials">
-<a href="https://www.instagram.com/activatuedificio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Activa tu Edificio" title="Instagram">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm10.5 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
-</a>
-<a href="https://www.facebook.com/profile.php?id=61594015210078&locale=es_LA" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Activa tu Edificio" title="Facebook">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.6 1.6-1.6h1.7V4.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3v3h2.8v8h3.4z"/></svg>
-</a>
+<section class="band" id="blog"><div class="wrap">
+<div class="head"><div><h2>Así encontramos compradores</h2><p class="mute" style="margin-top:10px">Tu comprador no siempre está en tu ciudad. Investigamos dónde está y usamos inteligencia artificial para llegar a él.</p></div></div>
+<div class="posts">
+<article class="post">
+<div class="pim"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#cfe3ec"/><path d="M0 120 C40 100 70 128 110 112 S180 90 220 108 S290 120 320 104 V180 H0Z" fill="#d8d8d4"/><path d="M0 40 C30 30 60 46 90 36 S140 20 170 34 L170 70 C130 74 90 62 60 70 S20 66 0 72Z" fill="#c2c0b8"/><text x="70" y="56" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="700" fill="#121212">Canadá</text><text x="78" y="96" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="700" fill="#121212">EE.UU.</text><circle cx="236" cy="132" r="7" fill="#ffe600" stroke="#121212" stroke-width="2.5"/><circle class="ping" cx="236" cy="132" r="7" fill="none" stroke="#121212" stroke-width="2"/><text x="236" y="160" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="700" fill="#121212">México</text><path id="arc1" d="M90 50 Q190 10 236 128" fill="none" stroke="#121212" stroke-width="2" stroke-dasharray="5 6"/><path d="M96 92 Q180 70 232 128" fill="none" stroke="#121212" stroke-width="2" stroke-dasharray="5 6" opacity=".5"/><g class="plane"><path d="M-9 -3 L9 0 L-9 3 L-6 0Z" fill="#121212"/></g></svg></div>
+<div class="pbd">
+<span class="tag">Compradores en el extranjero</span>
+<h3>Tu comprador puede estar en Canadá</h3>
+<p class="mute">Millones de mexicanos viven en Estados Unidos o Canadá y compran casa en México para invertir o regresar. También llegan ejecutivos extranjeros a trabajar a las ciudades industriales del país. Por eso no solo anunciamos en tu ciudad.</p>
+<details><summary>Leer artículo</summary>
+<p>Cuando revisamos tu inmueble, primero pensamos quién lo compraría. A veces es una familia de la misma ciudad. Otras veces es alguien que trabaja en Chicago, Houston o Toronto y quiere su casa en México, o un gerente que llega a trabajar a una planta en Querétaro, Monterrey o el Bajío y necesita dónde vivir.</p>
+<p>Con esa respuesta, dirigimos los anuncios a esas ciudades y países, en español y en inglés, con fotos y video pensados para quien no puede venir a ver el inmueble de inmediato. Así tu inmueble llega a compradores que ningún letrero en la calle alcanzaría.</p>
+</details>
 </div>
-<div style="margin-top:10px;">
-  <a href="/aviso-privacidad.html" target="_blank" rel="noopener" style="color:#e1bd77;font-weight:800">Aviso de privacidad</a>
-  <span style="color:#8fa0ad;margin:0 8px;">·</span>
-  <a href="/terminos-condiciones.html" target="_blank" rel="noopener" style="color:#e1bd77;font-weight:800">Términos y condiciones</a>
-</div></div><small>Canal de generación y evaluación inicial de oportunidades inmobiliarias. Las marcas IWG, Regus, Spaces, HQ, Signature y Open Office se mencionan en relación con oportunidades de expansión del grupo. La información enviada se utiliza para evaluar el inmueble y dar seguimiento a la oportunidad.</small></div></footer>
-<div class="mobilebar"><button class="openform">Evaluar mi inmueble</button></div>
-
-<div class="modal" id="modal"><div class="modalbox">
-<div class="modalhead"><div><h2>Evalúa tu inmueble</h2><p id="steplabel">Paso 1 de 2 · Información del inmueble</p></div><button class="close" id="closebtn">×</button></div>
-<div class="progress"><span id="bar"></span></div>
-<div class="formbody" id="formbody"><form id="leadform">
-<div class="pane active" data-step="1"><h3>Cuéntanos del inmueble</h3>
-<div class="field"><label>Dirección exacta *</label>
-<div class="address-wrap">
-<input id="address" required autocomplete="off" placeholder="Ej. Blvd. Campestre 250, León">
-<div id="addressSuggestions" class="address-suggestions"></div>
+</article>
+<article class="post">
+<div class="pim"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#121212"/><g stroke="#ffe600" stroke-width="1.5" opacity=".55"><line x1="160" y1="90" x2="60" y2="40"/><line x1="160" y1="90" x2="58" y2="140"/><line x1="160" y1="90" x2="262" y2="38"/><line x1="160" y1="90" x2="268" y2="138"/><line x1="160" y1="90" x2="160" y2="20"/><line x1="160" y1="90" x2="160" y2="160"/><line x1="60" y1="40" x2="160" y2="20"/><line x1="262" y1="38" x2="160" y2="20"/><line x1="58" y1="140" x2="160" y2="160"/><line x1="268" y1="138" x2="160" y2="160"/></g><g fill="#ffe600"><circle class="node" cx="60" cy="40" r="7"/><circle class="node" style="animation-delay:.4s" cx="58" cy="140" r="7"/><circle class="node" style="animation-delay:.8s" cx="262" cy="38" r="7"/><circle class="node" style="animation-delay:1.2s" cx="268" cy="138" r="7"/><circle class="node" style="animation-delay:1.6s" cx="160" cy="20" r="6"/><circle class="node" style="animation-delay:2s" cx="160" cy="160" r="6"/></g><rect x="126" y="62" width="68" height="56" rx="8" fill="#ffe600"/><text x="160" y="98" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="22" font-weight="800" fill="#1a1700">IA</text></svg></div>
+<div class="pbd">
+<span class="tag">Inteligencia artificial</span>
+<h3>Usamos la IA para llegar al comprador correcto</h3>
+<p class="mute">La inteligencia artificial nos ayuda a encontrar quién busca un inmueble como el tuyo, a escribir anuncios que funcionan y a responder rápido a cada interesado.</p>
+<details><summary>Leer artículo</summary>
+<p>Un buen anuncio mostrado a la persona equivocada es dinero tirado. Usamos herramientas de inteligencia artificial para analizar qué tipo de comprador encaja con tu inmueble, en qué zonas y países está y qué le interesa ver.</p>
+<p>También la usamos para escribir y probar distintas versiones de cada anuncio, traducirlas al inglés y contestar las preguntas de los interesados a cualquier hora. Las decisiones importantes las toma siempre una persona de nuestro equipo; la IA nos ayuda a hacerlo más rápido y mejor.</p>
+</details>
 </div>
-<div id="addressStatus" class="address-status">Escribe la dirección completa. Puedes seleccionar una sugerencia o escribirla manualmente.</div>
+</article>
+<article class="post">
+<div class="pim"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#efefec"/><line x1="40" y1="150" x2="280" y2="150" stroke="#121212" stroke-width="3"/><g fill="#c2c0b8"><rect class="grow" x="56" y="110" width="30" height="40"/><rect class="grow" style="animation-delay:.2s" x="100" y="92" width="30" height="58"/><rect class="grow" style="animation-delay:.4s" x="144" y="100" width="30" height="50"/><rect class="grow" style="animation-delay:.6s" x="188" y="70" width="30" height="80"/></g><rect class="grow" style="animation-delay:.8s" x="232" y="46" width="30" height="104" fill="#ffe600"/><g class="lens"><circle cx="200" cy="62" r="30" fill="#fff" fill-opacity=".35" stroke="#121212" stroke-width="6"/><line x1="221" y1="83" x2="246" y2="108" stroke="#121212" stroke-width="9" stroke-linecap="round"/></g></svg></div>
+<div class="pbd">
+<span class="tag">Investigación</span>
+<h3>Antes de publicar, investigamos</h3>
+<p class="mute">Revisamos precios de la zona, qué se está vendiendo y quién está buscando. Por eso solo trabajamos con inmuebles que sabemos que podemos mover.</p>
+<details><summary>Leer artículo</summary>
+<p>Un inmueble con precio fuera de mercado puede pasar meses sin una sola visita seria. Antes de invertir en publicidad, comparamos tu inmueble con lo que se ofrece y se vende cerca, y vemos cuánta gente está buscando algo así.</p>
+<p>Si el precio está bien, arrancamos. Si no, te decimos con números qué precio le daría más posibilidades. Así nuestra publicidad trabaja sobre algo que de verdad se puede cerrar.</p>
+</details>
 </div>
-<div class="grid2"><div class="field"><label>m² disponibles *</label><input id="sqm" type="number" min="1" required placeholder="Ej. 1200"><small>Evaluamos oportunidades desde 300 m².</small></div><div class="field"><label>Tipo de inmueble *</label><select id="ptype" required><option value="">Selecciona</option><option>Edificio de oficinas</option><option>Piso(s) de oficinas</option><option>Business center</option><option>Coworking existente</option><option>Uso mixto / desarrollo</option><option>Otro</option></select></div></div>
-<div class="grid2"><div class="field"><label>Tu relación con el inmueble *</label><select id="relation" required><option value="">Selecciona</option><option>Propietario</option><option>Desarrollador</option><option>Broker / asesor inmobiliario</option><option>Operador de business center / coworking</option><option>Otro</option></select></div><div class="field"><label>Ocupación actual</label><select id="occupancy"><option value="">No lo sé / no aplica</option><option>Vacío</option><option>1%–25%</option><option>26%–50%</option><option>51%–75%</option><option>76%–100%</option></select></div></div>
-<div class="field"><label>Nombre del inmueble</label><input id="property" placeholder="Ej. Torre Central"></div><div class="formactions"><span></span><button type="button" class="btn next" id="nextbtn">Continuar</button></div></div>
+</article>
+</div>
+</div></section>
 
-<div class="pane" data-step="2"><h3>¿Con quién damos seguimiento?</h3>
-<div class="grid2"><div class="field"><label>Nombre *</label><input id="name" required></div><div class="field"><label>Teléfono *</label><input id="phone" required inputmode="tel" placeholder="+52..."></div></div>
-<div class="field"><label>Correo electrónico *</label><input id="email" type="email" required></div>
-<div class="field"><label>Comentarios</label><textarea id="notes" placeholder="Disponibilidad, estacionamientos, renta esperada, planos disponibles, etc."></textarea></div>
-<label class="consent"><input id="consent" type="checkbox" required><span>He leído y acepto el <a href="/aviso-privacidad.html" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:800">Aviso de Privacidad</a> y los <a href="/terminos-condiciones.html" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:800">Términos y Condiciones</a>, incluyendo el tratamiento y, en su caso, la transferencia de mis datos para evaluar, dar seguimiento y canalizar la oportunidad inmobiliaria.</span></label><div class="alert" id="cloudError">No pudimos guardar la solicitud. Intenta nuevamente.</div>
-<div class="formactions"><button type="button" class="btn back" id="backbtn">Atrás</button><button type="submit" class="btn submit" id="submitbtn">Evaluar mi inmueble</button></div></div>
-</form></div>
-<div class="success" id="success"><div class="tick">✓</div><h3>Recibimos tu inmueble.</h3><p>Recibimos la información. Haremos una primera revisión y te contactaremos si vemos potencial para avanzar.</p></div>
-</div></div>
+<section class="band" id="oportunidades"><div class="wrap">
+<div class="head">
+<div><h2>Quién está buscando inmuebles hoy</h2><p class="mute" style="margin-top:10px">Empresas y operadores que buscan espacio en este momento. Si tienes algo parecido, regístralo y te contactamos.</p></div>
+</div>
+<div class="ops" id="ops"></div>
+<p class="note">Salvo el programa IWG, las tarjetas son ejemplos para mostrar el formato.</p>
+</div></section>
+
+<section class="band con" id="planes"><div class="wrap">
+<div class="head"><div><h2>Sin mensualidades. Pagas solo si se cierra.</h2><p class="mute" style="margin-top:10px">Nosotros pagamos la publicidad de tu inmueble o proyecto. No pagas nada por anunciarlo: la comisión se cobra únicamente cuando se firma la venta o la renta con un comprador que te presentamos.</p></div></div>
+<div class="plans">
+<div class="plan feat">
+<h3>Venta y preventa</h3>
+<p class="mute">Casas, departamentos, naves, locales, terrenos y unidades de torres en preventa.</p>
+<div class="price">$0 <small>por anunciar</small></div>
+<p class="mute" style="font-size:15px">Comisión de mercado, solo al cierre de la venta. Sin pagos por adelantado.</p>
+<ul>
+<li>Ficha profesional con fotos y datos técnicos</li>
+<li>Publicidad en portales y redes, pagada por nosotros</li>
+<li>Te presentamos a los compradores interesados</li>
+<li>Registro por escrito de cada comprador presentado</li>
+<li>Sin costo y sin compromisos para ti</li>
+</ul>
+<a class="btn y" href="#registro" data-op="Venta">Solicitar revisión</a>
+</div>
+<div class="plan">
+<h3>Renta</h3>
+<p class="mute">Naves, bodegas, locales, casas y departamentos.</p>
+<div class="price">$0 <small>por anunciar</small></div>
+<p class="mute" style="font-size:15px">Comisión de mercado, solo al firmar el contrato de renta. Sin pagos por adelantado.</p>
+<ul>
+<li>Todo lo incluido en venta</li>
+<li>Sin costo si no se renta</li>
+</ul>
+<a class="btn k" href="#registro">Solicitar revisión</a>
+</div>
+</div>
+<p class="note">Sin exclusiva: puedes trabajar con quien quieras. Antes de promover firmamos un contrato de comisión sencillo; si el comprador no viene de nosotros, no nos debes nada.</p>
+</div></section>
+
+<section class="band brokers" id="sin-exclusiva"><div class="wrap split">
+<div>
+<h2>Sin exclusiva. Pagas solo si el comprador es nuestro.</h2>
+<p class="mute" style="margin-top:14px;font-size:18px">Puedes seguir trabajando con quien quieras. Nosotros ponemos la publicidad, atendemos a cada interesado y te avisamos por escrito de cada comprador que te presentamos.</p>
+<div class="actions" style="margin-top:22px"><a class="btn k" href="#registro">Solicitar revisión</a></div>
+</div>
+<div class="card">
+<div class="row"><span>Exclusiva</span><b>No se pide</b></div>
+<div class="row"><span>Fotos, video y anuncios</span><b>Los pagamos nosotros</b></div>
+<div class="row"><span>Cada comprador presentado</span><b>Registrado por escrito</b></div>
+<div class="row"><span>Tu compromiso</span><b>Ninguno</b></div>
+<div class="row"><span>Si otro trae al comprador</span><b>No nos debes nada</b></div>
+</div>
+</div></section>
+
+<section class="band iwg" id="iwg"><div class="wrap split">
+<div>
+<h2>Programa IWG: convierte tu edificio en oficinas flexibles</h2>
+<p class="mute" style="margin-top:14px;font-size:18px">IWG busca edificios y pisos de oficinas desde 300 m² en todo México para operar bajo sus marcas. La evaluación inicial no tiene costo y no te compromete a nada.</p>
+<div class="brands"><span>Regus</span><span>Spaces</span><span>HQ</span><span>Signature</span><span>Open Office</span></div>
+</div>
+<div style="display:grid;gap:14px">
+<div class="row" style="border-color:color-mix(in srgb,var(--bg) 25%,var(--ink))"><span>Tamaño</span><b>Desde 300 m²</b></div>
+<div class="row" style="border-color:color-mix(in srgb,var(--bg) 25%,var(--ink))"><span>Ubicación</span><b>Todo México</b></div>
+<div class="row" style="border-color:color-mix(in srgb,var(--bg) 25%,var(--ink))"><span>Tipo</span><b>Edificios, pisos, coworkings</b></div>
+<div class="row" style="border:0"><span>Evaluación</span><b>Sin costo</b></div>
+<a class="btn y" href="#registro" data-t="oficinas">Evaluar mi edificio para IWG</a>
+<p class="mute" style="font-size:14px">Las oficinas se evalúan únicamente para el programa IWG. Casas, locales, naves y otros inmuebles se revisan para venta o renta.</p>
+</div>
+</div></section>
+
+<section class="band" id="como"><div class="wrap">
+<div class="head"><h2>Cómo funciona</h2></div>
+<div class="steps">
+<div class="step"><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="5" width="28" height="34" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 15h16M14 22h16M14 29h9" stroke="currentColor" stroke-width="2.5"/></svg><h3>Solicitas revisión</h3><p>Dirección, metros y tipo de inmueble. Dos minutos.</p></div>
+<div class="step"><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M29 29l9 9" stroke="currentColor" stroke-width="3"/></svg><h3>Revisamos y decidimos</h3><p>Ubicación, precio, estado y papeles. Te decimos si entramos y cómo lo vamos a promover.</p></div>
+<div class="step"><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="10" width="32" height="24" rx="2" fill="#ffe600"/><path d="M12 18h20M12 25h12" stroke="#1a1700" stroke-width="2.5"/></svg><h3>Autorizas y publicamos</h3><p>Firmas el permiso de publicación y hacemos fotos, video y anuncios en nuestras redes.</p></div>
+<div class="step"><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 34h32" stroke="currentColor" stroke-width="2.5"/><rect x="10" y="22" width="6" height="12" fill="currentColor"/><rect x="19" y="15" width="6" height="19" fill="currentColor"/><rect x="28" y="8" width="6" height="26" fill="currentColor"/></svg><h3>Te presentamos compradores</h3><p>Cuando alguien quiere comprar o rentar, te lo presentamos por escrito.</p></div>
+</div>
+</div></section>
+
+<section class="band con" id="registro"><div class="wrap formwrap">
+<div>
+<h2>Cuéntanos de tu inmueble</h2>
+<p class="mute" style="margin-top:14px;font-size:18px">Unas preguntas rápidas, una por una, según el tipo de inmueble. Al final nos lo mandas por WhatsApp y te contestamos más rápido.</p>
+<p class="mute" style="margin-top:14px;font-size:15px">Las oficinas se evalúan únicamente para el programa IWG. Casas, departamentos, torres, locales, naves y terrenos, para venta o renta con nuestra publicidad.</p>
+<p class="mute" style="margin-top:10px;font-size:14px">Tus datos se usan solo para evaluar y presentar tu inmueble, según el <a href="#aviso" data-legal="d-aviso" style="color:var(--ink);font-weight:700">aviso de privacidad</a>.</p>
+</div>
+<form id="wiz" novalidate>
+<div class="wtop"><span id="wcount">Pregunta 1</span><span id="wpath" class="wpath hide"></span></div>
+<div class="wbar" aria-hidden="true"><i id="wfill"></i></div>
+<div id="wq" class="wq" aria-live="polite"></div>
+<p class="err" id="werr" role="alert"></p>
+<div class="actions wnav" id="wnav"><button type="button" class="btn" id="wback">Atrás</button><button type="submit" class="btn k" id="wnext">Siguiente</button></div>
+</form>
+</div></section>
+
+<section class="band faq" id="faq"><div class="wrap split" style="align-items:start">
+<h2>Preguntas frecuentes</h2>
+<div>
+<details><summary>¿Cuánto cobran y cuándo?</summary><p>Una comisión de mercado, solo al cierre. El monto queda por escrito en el permiso de publicación antes de empezar. No hay mensualidades ni pagos por anunciar. Si no se vende o renta con un comprador nuestro, no pagas nada.</p></details>
+<details><summary>¿Aceptan cualquier inmueble?</summary><p>No. Revisamos cada solicitud: ubicación, precio frente al mercado, estado del inmueble y que los papeles estén en regla. Trabajamos solo con los que sabemos que podemos vender o rentar, para que tu inmueble y nuestra publicidad valgan la pena.</p></details>
+<details><summary>¿Tengo que darles exclusiva?</summary><p>No. Puedes anunciar tu inmueble por tu cuenta o con otros asesores. Solo nos pagas si el comprador o inquilino que cierra es uno que nosotros te presentamos.</p></details>
+<details><summary>¿Cómo sé qué comprador es de ustedes?</summary><p>Antes de cada visita te mandamos por escrito el nombre del interesado y la fecha. Ese registro es la base de la comisión; si alguien no está registrado por nosotros, no es nuestro.</p></details>
+<details><summary>¿Y si tengo oficinas?</summary><p>Las oficinas se evalúan únicamente para el programa IWG: en el formulario eliges "Oficinas" y tu solicitud va directo a esa evaluación. No las promovemos para venta o renta por nuestra cuenta.</p></details>
+<details><summary>¿Activa tu Edificio es parte de IWG?</summary><p>No. Es un canal independiente, autorizado para recibir y presentar oportunidades al programa de expansión de IWG. Las marcas pertenecen a sus dueños.</p></details>
+<details><summary>¿En qué ciudades trabajan?</summary><p>En todo México. Revisamos inmuebles en cualquier ciudad del país, y el programa IWG también recibe edificios de oficinas en todo México.</p></details>
+<details><summary>¿Firmo algo?</summary><p>Solo un permiso para publicar tu inmueble en nuestras redes, sin exclusiva. Ahí también queda la comisión: si un comprador que te presentamos compra o renta en los siguientes 12 meses, se paga aunque se cierre directo.</p></details>
+</div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="wrap split">
+<div><h2>¿Prefieres hablarlo?</h2><p>Escríbenos por WhatsApp y te respondemos el mismo día hábil.</p></div>
+<div class="actions" style="justify-content:flex-start">
+<a class="btn k" href="https://wa.me/528138643612?text=Hola%2C%20quiero%20que%20revisen%20mi%20inmueble">WhatsApp 81 3864 3612</a>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<div><b style="color:var(--ink)">Activa tu Edificio</b><br>Blvd. José María Morelos 807, Los Murales, 37219 León, Gto.</div>
+<div><a href="/aviso-privacidad.html" data-legal="d-aviso">Aviso de privacidad</a><a href="/terminos-condiciones.html" data-legal="d-terminos">Términos y condiciones</a><br><span style="font-size:13px">IWG, Regus, Spaces, HQ, Signature y Open Office son marcas de sus dueños y se mencionan con autorización.</span></div>
+</div></footer>
+<dialog class="legal" id="d-aviso" aria-labelledby="d-aviso-t"><h2 id="d-aviso-t" tabindex="-1" autofocus>Aviso de privacidad integral</h2>
+<p class="upd">Última actualización: 10 de diciembre de 2026</p>
+<h3>1. Responsable</h3>
+<p>Bassam Asmar, persona física que opera el sitio y la marca Activa tu Edificio (en adelante, “el Responsable”), con domicilio en Blvd. José María Morelos 807, Col. Los Murales, C.P. 37219, León de los Aldama, Guanajuato, México, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y demás normativa aplicable.</p>
+<h3>2. Datos que recabamos</h3>
+<p>A través del formulario del sitio y de WhatsApp recabamos:</p>
+<ul><li>Identificación y contacto: nombre y número de WhatsApp.</li><li>Datos del inmueble: tipo, ubicación (ciudad y colonia), superficie, características, precio o renta esperados y tu relación con el inmueble (propietario, desarrollador, asesor u otro).</li><li>Datos de navegación: dirección IP, tipo de navegador y páginas visitadas, mediante cookies y tecnologías similares (ver punto 7).</li></ul>
+<p>No recabamos datos personales sensibles ni datos financieros o bancarios a través del sitio.</p>
+<h3>3. Finalidades</h3>
+<p><b>Finalidades necesarias</b> (sin ellas no podemos atender tu solicitud):</p>
+<ul><li>Evaluar tu inmueble y decidir si podemos promoverlo.</li><li>Contactarte por WhatsApp para dar seguimiento a tu solicitud.</li><li>En caso de que lo autorices por escrito, elaborar y publicar anuncios de tu inmueble y presentarte compradores o arrendatarios interesados.</li><li>Llevar el registro de los interesados que te presentamos, como base para la comisión acordada.</li><li>Si registras oficinas, evaluar tu inmueble para el programa de expansión de IWG.</li><li>Cumplir obligaciones legales y atender requerimientos de autoridades.</li></ul>
+<p><b>Finalidades adicionales</b> (no son necesarias para el servicio):</p>
+<ul><li>Enviarte por WhatsApp información sobre oportunidades y novedades inmobiliarias.</li><li>Medir y mejorar nuestro sitio y nuestras campañas de publicidad.</li></ul>
+<p>Si no deseas que usemos tus datos para las finalidades adicionales, puedes indicarlo en cualquier momento por WhatsApp al 81 3864 3612. Tu negativa no afectará la atención de tu solicitud.</p>
+<h3>4. Transferencias</h3>
+<ul><li><b>IWG y sus empresas afiliadas</b>: solo si registras oficinas, compartimos los datos de tu inmueble y tus datos de contacto con IWG para que evalúe tu inmueble para su programa de expansión. Al aceptar este aviso en la ruta de oficinas, consientes esta transferencia.</li><li><b>Autoridades competentes</b>: cuando la ley lo exija.</li></ul>
+<p>No vendemos ni compartimos tus datos con otros terceros para sus propios fines.</p>
+<h3>5. Proveedores de servicios</h3>
+<p>Usamos servicios de terceros que pueden tratar datos por cuenta nuestra, como WhatsApp (Meta) para la comunicación, y Meta y Google para publicidad y medición del sitio. Estos proveedores tratan los datos conforme a nuestras instrucciones y a sus propias políticas de privacidad.</p>
+<h3>6. Derechos ARCO y revocación del consentimiento</h3>
+<p>Tienes derecho a Acceder a tus datos, Rectificarlos, Cancelarlos u Oponerte a su uso (derechos ARCO), así como a revocar tu consentimiento y limitar el uso o divulgación de tus datos.</p>
+<p>Para ejercerlos, envía tu solicitud por WhatsApp al <b>81 3864 3612</b> con: tu nombre, el derecho que deseas ejercer, una descripción clara de los datos involucrados y una copia de tu identificación oficial (o la de tu representante, con el documento que acredite la representación).</p>
+<p>Te responderemos en un plazo máximo de 20 días hábiles contados desde que recibamos tu solicitud completa y, si procede, la haremos efectiva dentro de los 15 días hábiles siguientes. La revocación no tendrá efectos retroactivos ni sobre obligaciones ya contraídas, como el registro de interesados presentados.</p>
+<h3>7. Cookies y tecnologías similares</h3>
+<p>El sitio puede usar cookies propias y de terceros (como Meta y Google) para que funcione correctamente, medir visitas y mostrar anuncios relacionados. Puedes desactivarlas o borrarlas desde la configuración de tu navegador; algunas funciones del sitio podrían verse afectadas.</p>
+<h3>8. Conservación</h3>
+<p>Conservamos tus datos mientras sean necesarios para las finalidades descritas y durante los plazos que exijan las leyes aplicables o los acuerdos firmados contigo. Después los eliminamos de forma segura.</p>
+<h3>9. Cambios a este aviso</h3>
+<p>Podemos modificar este aviso. La versión vigente siempre estará publicada en este sitio con su fecha de actualización.</p>
+<h3>10. Autoridad</h3>
+<p>Si consideras que tu derecho a la protección de datos ha sido vulnerado, puedes acudir a la autoridad competente en materia de protección de datos personales.</p>
+<form method="dialog"><button class="btn k">Cerrar</button></form></dialog>
+<dialog class="legal" id="d-terminos" aria-labelledby="d-terminos-t"><h2 id="d-terminos-t" tabindex="-1" autofocus>Términos y condiciones</h2>
+<p class="upd">Última actualización: 10 de diciembre de 2026</p>
+<h3>1. Quiénes somos</h3>
+<p>Este sitio y la marca Activa tu Edificio son operados por Bassam Asmar, persona física con domicilio en Blvd. José María Morelos 807, Col. Los Murales, C.P. 37219, León de los Aldama, Guanajuato, México. Contacto: WhatsApp 81 3864 3612. Al usar el sitio aceptas estos términos.</p>
+<h3>2. Qué ofrece el sitio</h3>
+<p>El sitio permite a propietarios, desarrolladores y asesores solicitar la revisión de un inmueble para: (a) su promoción en venta o renta con publicidad pagada por nosotros, o (b) en el caso de oficinas, su evaluación para el programa de expansión de IWG.</p>
+<h3>3. La solicitud no obliga a nadie</h3>
+<p>Enviar una solicitud no genera ninguna obligación para ti ni para nosotros. Revisamos cada inmueble y decidimos libremente si lo promovemos. No garantizamos que un inmueble se venda, rente o sea aceptado por IWG, ni en qué plazo o precio.</p>
+<h3>4. Venta y renta</h3>
+<ul><li>Publicar y promover tu inmueble no tiene costo para ti.</li><li>Solo promovemos un inmueble después de que firmes un permiso de publicación por escrito. Ese documento fija la comisión, cuándo se paga y el plazo de protección de los interesados que te presentemos.</li><li>La comisión se paga únicamente al cierre de la operación con un comprador o arrendatario presentado por nosotros, en los términos del permiso firmado.</li><li>No pedimos exclusiva: puedes seguir ofreciendo tu inmueble por tu cuenta o con otros.</li><li>Ante cualquier diferencia entre estos términos y el permiso de publicación firmado, prevalece el permiso firmado.</li></ul>
+<h3>5. Programa IWG</h3>
+<p>Activa tu Edificio es un canal independiente, autorizado para recibir y presentar oportunidades al programa de expansión de IWG. No es parte de IWG ni actúa en su nombre. La evaluación inicial no tiene costo para ti, y la decisión de aceptar un inmueble y las condiciones de cualquier acuerdo corresponden exclusivamente a IWG. Las oficinas se evalúan únicamente para este programa.</p>
+<h3>6. Tus responsabilidades</h3>
+<p>Al enviar una solicitud declaras que la información es verdadera y que tienes facultad para ofrecer el inmueble o que actúas con autorización de quien la tiene. Eres responsable de la información que nos proporcionas.</p>
+<h3>7. Contenido del sitio</h3>
+<p>Las ilustraciones, anuncios de muestra y tarjetas de “quién está buscando” marcadas como ejemplo son ilustrativas y no constituyen ofertas. Los artículos del blog son informativos y no son asesoría legal, fiscal ni financiera.</p>
+<h3>8. Marcas y propiedad intelectual</h3>
+<p>IWG, Regus, Spaces, HQ, Signature y Open Office son marcas de sus respectivos titulares y se mencionan con autorización. El diseño, textos e ilustraciones del sitio pertenecen a Activa tu Edificio y no pueden copiarse sin permiso.</p>
+<h3>9. Servicios de terceros</h3>
+<p>El sitio enlaza a servicios de terceros como WhatsApp. Su uso se rige por los términos de esos servicios y no somos responsables de su funcionamiento.</p>
+<h3>10. Responsabilidad</h3>
+<p>El sitio se ofrece “tal cual”. No somos responsables por interrupciones del sitio ni por decisiones que tomes solo con base en su contenido. Nada de esto limita los derechos que te otorga la ley.</p>
+<h3>11. Privacidad</h3>
+<p>El tratamiento de tus datos se rige por nuestro <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a>.</p>
+<h3>12. Cambios, ley aplicable y jurisdicción</h3>
+<p>Podemos modificar estos términos; la versión vigente estará publicada en este sitio. Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Para cualquier controversia, las partes se someten a los tribunales competentes de León, Guanajuato, renunciando a cualquier otro fuero que pudiera corresponderles.</p>
+<form method="dialog"><button class="btn k">Cerrar</button></form></dialog>
 
 <script>
-const SUPABASE_URL = "https://rnujcgdffpkhfyvbpzeh.supabase.co";
-const SUPABASE_KEY = "sb_publishable_jb_EhYLWxVYGAZ-tsGOrew_nbSRh2re";
-const GEOAPIFY_KEY = "756898f4001d41e3b97062b52930ec5b";
-
-const modal=document.getElementById("modal");
-const panes=[...document.querySelectorAll(".pane")];
-const addressInput=document.getElementById("address");
-const suggestionBox=document.getElementById("addressSuggestions");
-const addressStatus=document.getElementById("addressStatus");
-let selectedPlace=null;
-let debounceTimer=null;
-let lastQuery="";
-let activeIndex=-1;
-
-function openForm(){
-  modal.classList.add("open");
-  document.body.style.overflow="hidden";
-  setTimeout(()=>addressInput.focus(),120);
-}
-function closeForm(){
-  modal.classList.remove("open");
-  document.body.style.overflow="";
-  suggestionBox.classList.remove("open");
-}
-document.querySelectorAll(".openform").forEach(x=>x.addEventListener("click",openForm));
-document.getElementById("closebtn").onclick=closeForm;
-modal.onclick=e=>{if(e.target===modal)closeForm()};
-
-function step(n){
-  panes.forEach((p,i)=>p.classList.toggle("active",i===n-1));
-  document.getElementById("bar").style.width=n===1?"50%":"100%";
-  document.getElementById("steplabel").textContent=n===1
-    ?"Paso 1 de 2 · Información del inmueble"
-    :"Paso 2 de 2 · Datos de contacto";
-}
-
-function esc(s=""){
-  return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]));
-}
-
-function clearAddressSelection(){
-  selectedPlace=null;
-  addressStatus.textContent="Escribe la dirección completa. Puedes seleccionar una sugerencia o escribirla manualmente.";
-  addressStatus.className="address-status";
-}
-
-function normalizeText(s=""){
-  return String(s)
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"")
-    .toLowerCase()
-    .trim();
-}
-
-function addressScore(r,q){
-  let score=0;
-
-  if(r.housenumber) score+=24;
-  if(r.street) score+=14;
-  if(r.city) score+=7;
-  if(r.state) score+=3;
-  if(r.postcode) score+=3;
-
-  if(r.result_type==="building") score+=10;
-  if(r.result_type==="street") score+=6;
-
-  if(["city","state","country","county"].includes(r.result_type)){
-    score-=30;
-  }
-
-  const formatted=normalizeText(r.formatted||"");
-  const tokens=normalizeText(q).split(/\s+/).filter(t=>t.length>2);
-
-  tokens.forEach(t=>{
-    if(formatted.includes(t)) score+=4;
-  });
-
-  const confidence=Number(r.rank?.confidence||0);
-  score+=confidence*6;
-
-  return score;
-}
-
-function addressPrimary(r){
-  const streetNumber=[r.street,r.housenumber].filter(Boolean).join(" ");
-  return streetNumber || r.address_line1 || r.formatted || "Dirección";
-}
-
-function addressSecondary(r){
-  const parts=[r.city,r.county,r.state,r.postcode,r.country].filter(Boolean);
-  return [...new Set(parts)].join(", ");
-}
-
-function renderSuggestions(results){
-  activeIndex=-1;
-
-  if(!results.length){
-    suggestionBox.innerHTML=`
-      <div class="address-option">
-        <small>No encontramos esa dirección. Prueba con calle, número y ciudad.</small>
-      </div>
-    `;
-    suggestionBox.classList.add("open");
-    return;
-  }
-
-  suggestionBox.innerHTML=results.map((r,i)=>`
-    <div class="address-option" data-i="${i}">
-      <strong>${esc(addressPrimary(r))}</strong>
-      <small>${esc(addressSecondary(r))}</small>
-    </div>
-  `).join("");
-
-  suggestionBox.classList.add("open");
-
-  [...suggestionBox.querySelectorAll(".address-option[data-i]")].forEach(el=>{
-    el.addEventListener("click",()=>chooseAddress(results[Number(el.dataset.i)]));
-  });
-}
-
-function chooseAddress(r){
-  selectedPlace=r;
-
-  addressInput.value=
-    r.formatted ||
-    [r.street,r.housenumber,r.city,r.state,r.country]
-      .filter(Boolean)
-      .join(", ");
-
-  suggestionBox.classList.remove("open");
-  addressStatus.textContent="✓ Dirección seleccionada correctamente.";
-  addressStatus.className="address-status ok";
-}
-
-async function searchAddress(q){
-  lastQuery=q;
-  addressStatus.textContent="Buscando dirección...";
-  addressStatus.className="address-status";
-
-  const params=new URLSearchParams({
-    text:q,
-    apiKey:GEOAPIFY_KEY,
-    format:"json",
-    filter:"countrycode:mx",
-    limit:"10",
-    lang:"es"
-  });
-
-  /*
-    Si aún no escriben un número, favorecemos calles.
-    Cuando ya hay número, dejamos que Geoapify busque la dirección completa.
-  */
-  if(!/\d/.test(q)){
-    params.set("type","street");
-  }
-
-  try{
-    const res=await fetch(
-      "https://api.geoapify.com/v1/geocode/autocomplete?"+params.toString()
-    );
-
-    if(!res.ok) throw new Error(await res.text());
-
-    const data=await res.json();
-
-    if(q!==lastQuery) return;
-
-    let results=Array.isArray(data.results) ? data.results : [];
-
-    results=results
-      .filter(r=>{
-        return (
-          r.street ||
-          r.housenumber ||
-          r.result_type==="street" ||
-          r.result_type==="building" ||
-          (r.address_line1 && r.city)
-        );
-      })
-      .sort((a,b)=>addressScore(b,q)-addressScore(a,q))
-      .slice(0,6);
-
-    renderSuggestions(results);
-
-    if(results.length){
-      addressStatus.textContent="Puedes seleccionar una sugerencia o continuar con la dirección escrita.";
-      addressStatus.className="address-status";
-    }else{
-      addressStatus.textContent="Escribe calle, número y ciudad. Ej. Blvd. Campestre 250, León.";
-      addressStatus.className="address-status warn";
-    }
-
-  }catch(err){
-    console.error("Geoapify:",err);
-    suggestionBox.classList.remove("open");
-    addressStatus.textContent="No pudimos consultar direcciones. Intenta nuevamente.";
-    addressStatus.className="address-status warn";
-  }
-}
-
-addressInput.addEventListener("input",()=>{
-  clearAddressSelection();
-  const q=addressInput.value.trim();
-  clearTimeout(debounceTimer);
-  if(q.length<3){
-    suggestionBox.classList.remove("open");
-    return;
-  }
-  debounceTimer=setTimeout(()=>searchAddress(q),350);
-});
-
-addressInput.addEventListener("keydown",e=>{
-  const opts=[...suggestionBox.querySelectorAll(".address-option[data-i]")];
-  if(!suggestionBox.classList.contains("open") || !opts.length) return;
-  if(e.key==="ArrowDown"){e.preventDefault();activeIndex=Math.min(activeIndex+1,opts.length-1);}
-  else if(e.key==="ArrowUp"){e.preventDefault();activeIndex=Math.max(activeIndex-1,0);}
-  else if(e.key==="Enter" && activeIndex>=0){e.preventDefault();opts[activeIndex].click();return;}
-  else if(e.key==="Escape"){suggestionBox.classList.remove("open");return;}
-  else return;
-  opts.forEach((x,i)=>x.classList.toggle("active",i===activeIndex));
-});
-
-document.addEventListener("click",e=>{
-  if(!e.target.closest(".address-wrap")) suggestionBox.classList.remove("open");
-});
-
-document.getElementById("nextbtn").onclick=()=>{
-  for(const id of["address","sqm","ptype","relation"]){
-    const el=document.getElementById(id);
-    if(!el.checkValidity()){el.reportValidity();return}
-  }
-  // La sugerencia de Geoapify es opcional; también se acepta la dirección escrita manualmente.
-  
-  step(2);
+{
+const ops=[
+{t:'busca',l:'Se busca',k:'IWG busca edificios de oficinas',m:'Desde 300 m² · Todo México · Regus, Spaces, HQ',c:'Evaluar mi inmueble',i:'oficina',op:'IWG'},
+{t:'busca',l:'Se busca',k:'Nave de 5,000 m² en Querétaro',m:'Para marzo · 10 m de altura · 4 andenes',c:'Ofrecer una nave',i:'nave'},
+{t:'busca',l:'Se busca',k:'Local de 150 a 250 m² en Guadalajara',m:'Cadena de cafeterías · renta a 5 años',c:'Ofrecer un local',i:'local'},
+{t:'busca',l:'Se busca',k:'Bodega de 1,200 m² en Monterrey',m:'Renta a 3 años · entrada inmediata',c:'Ofrecer una bodega',i:'nave'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SK='var(--con2)',B='var(--con)',K='var(--ink)',G='var(--glass)',Y='#ffe600',T='var(--tree)';
+const R=(x,y,w,h,f,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${ex}/>`;
+const sh=(x,y,w,h,o=.14)=>R(x,y,w,h,'#000',`opacity="${o}"`);
+const tree=(x,y,s=1)=>R(x-2*s,y-16*s,4*s,16*s,K)+`<circle cx="${x}" cy="${y-24*s}" r="${13*s}" fill="${T}"/><circle cx="${x+5*s}" cy="${y-29*s}" r="${5*s}" fill="#fff" opacity=".15"/>`;
+const ground=R(0,190,320,30,B)+R(0,190,320,3,K);
+const sun=`<circle class="pulse" cx="266" cy="44" r="20" fill="${Y}" opacity=".8"/>`;
+const win=(x0,x1,y0,y1,dx,dy,w,h,seed)=>{let r='';for(let y=y0;y<y1;y+=dy)for(let x=x0;x<x1;x+=dx){const on=((x*7+y*3+seed)%11)<3;r+=on?R(x,y,w,h,Y,`class="tw" style="animation-delay:-${((x*13+y*7)%40)/10}s"`):R(x,y,w,h,G)}return r};
+const TX=(x,y,t,s=15,f='#1a1700')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="${s}" font-weight="800" fill="${f}">${t}</text>`;
+const stamp=(t,x,y,d)=>`<g class="stamp" style="animation-delay:${d}s"><rect x="${x}" y="${y}" width="112" height="36" rx="4" fill="${Y}" stroke="#1a1700" stroke-width="3"/>${TX(x+56,y+25,t,19)}</g>`;
+const person=(c,d,yy=190)=>`<g class="walk" style="animation-delay:-${d}s"><circle cx="0" cy="${yy-31}" r="5" fill="${K}"/><rect x="-5" y="${yy-25}" width="10" height="17" rx="3" fill="${c}"/><rect x="-4" y="${yy-8}" width="3" height="8" fill="${K}"/><rect x="1" y="${yy-8}" width="3" height="8" fill="${K}"/></g>`;
+const ills={
+terreno:()=>R(0,0,320,220,SK)+sun+`<path d="M0 150 L60 138 L140 146 L220 134 L320 144 L320 190 L0 190Z" fill="#d9cfae"/>`+`<rect class="ants" x="56" y="146" width="170" height="36" fill="${Y}" fill-opacity=".18" stroke="#1a1700" stroke-width="2" stroke-dasharray="8 6"/>`+TX(141,170,'1,200 m²',14)+[56,226].map(x=>R(x-2,140,4,12,K)+`<polygon points="${x+2},140 ${x+16},144 ${x+2},148" fill="${Y}"/>`).join('')+R(250,118,4,72,K)+R(234,104,70,30,Y,'rx="3" stroke="#1a1700" stroke-width="2"')+TX(269,124,'Se vende',13)+tree(30,190,1)+tree(296,190,.8)+ground+person(K,3)+stamp('Vendido',8,20,4),
+franq:()=>{const shop=(x,c,txt,f,lit)=>R(x,70,92,120,B)+sh(x+74,70,18,120)+R(x+6,84,80,20,K)+TX(x+46,99,txt,12,f)+`<path d="M${x+2} 108 h88 l-6 14 h-76z" fill="${c}"/>`+R(x+10,126,72,64,lit?Y:G,lit?'class="glow"':'')+R(x+44,126,2,64,K);return R(0,0,320,220,SK)+shop(8,K,'Café','#ffe600')+shop(112,'#9a978e','Farmacia','#fff')+shop(216,Y,'Tu marca','#ffe600',1)+ground+person(Y,1)+person(K,4.5)+person('#e9e7e0',7)+stamp('Rentado',8,20,2)},torre:()=>R(0,0,320,220,SK)+sun+R(24,96,70,94,B,'opacity=".6"')+R(118,42,88,148,B)+sh(186,42,20,148)+Array.from({length:11},(_,i)=>R(112,63+i*13,100,3,K)).join('')+win(126,184,54,185,14,13,10,8,1)+R(198,8,6,34,K)+R(128,8,118,4,K)+R(232,3,16,10,K)+`<g class="trolley">${R(146,12,1.5,26,K)}${R(138,38,18,10,Y)}</g>`+R(222,118,72,72,B)+sh(276,118,18,72)+win(230,272,128,185,14,14,9,8,4)+tree(100,190,.9)+tree(212,190,.8)+ground+person(Y,2)+stamp('Vendido',8,20,0),
+casa:()=>R(0,0,320,220,SK)+sun+R(82,110,156,80,B)+sh(204,110,34,80)+`<polygon points="70,114 160,58 250,114" fill="${K}"/>`+R(206,70,14,30,K)+R(149,146,24,44,K)+R(100,128,36,26,G)+R(186,128,36,26,Y)+R(117,128,2,26,K)+R(203,128,2,26,K)+tree(46,190,1.1)+tree(282,190,.9)+ground+Array.from({length:9},(_,i)=>R(8+i*36,176,3,14,K)).join('')+R(8,180,300,2,K)+[0,1.3,2.6].map(d=>`<circle class="smoke" style="animation-delay:${d}s" cx="213" cy="64" r="7" fill="#8f8d85"/>`).join('')+person(K,5)+stamp('Vendida',8,20,1.8),
+local:()=>R(0,0,320,220,SK)+R(40,48,240,142,B)+sh(250,48,30,142)+R(60,62,200,28,K)+`<text x="160" y="81" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="15" font-weight="700" fill="${Y}">Local disponible</text>`+Array.from({length:10},(_,i)=>R(60+i*20,98,20,16,i%2?K:Y)).join('')+R(64,118,192,72,G)+R(112,118,3,72,K)+R(160,118,3,72,K)+R(208,118,3,72,K)+`<polygon points="70,118 104,118 70,170" fill="#fff" opacity=".28"/>`+R(214,140,58,22,Y)+`<text x="243" y="156" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="700" fill="#1a1700">Se renta</text>`+ground+person(Y,1)+person('#e9e7e0',5.5)+person(K,3.5)+stamp('Rentado',8,6,3.5),
+nave:()=>{let p='M14 100';for(let x=14;x<300;x+=40)p+=` L${x} 82 L${x+40} 100`;return R(0,0,320,220,SK)+sun+R(14,100,286,90,B)+sh(266,100,34,90)+`<path d="${p} Z" fill="${K}"/>`+Array.from({length:6},(_,i)=>R(30+i*38,146,26,44,K)+R(30+i*38,142,26,4,Y)).join('')+ground+`<g class="truck">${R(150,158,96,28,'var(--card)',`stroke="${K}" stroke-width="2"`)}${R(246,164,26,22,Y)}${R(250,168,10,8,G)}<circle cx="166" cy="190" r="7" fill="${K}"/><circle cx="226" cy="190" r="7" fill="${K}"/><circle cx="262" cy="190" r="7" fill="${K}"/></g>`+stamp('Rentada',8,20,5)},
+oficina:()=>{let r=R(0,0,320,220,SK)+R(64,28,96,162,G)+sh(140,28,20,162,.18);for(let y=40;y<190;y+=12)r+=R(64,y,96,1.5,K,'opacity=".45"');for(let x=82;x<160;x+=18)r+=R(x,28,1.5,162,K,'opacity=".45"');return r+`<polygon points="64,28 104,28 64,112" fill="#fff" opacity=".3"/><polygon class="sweep" points="64,190 90,28 116,28 90,190" fill="#fff" opacity="0"/>`+R(117,176,10,12,Y,'class="lift"')+R(172,74,84,116,B)+sh(236,74,20,116)+win(180,232,84,184,14,14,9,8,2)+tree(40,190,1)+tree(282,190,1.1)+ground+person(Y,0)+person(K,4)+stamp('Rentado',196,22,6)},
+depto:()=>R(0,0,320,220,SK)+R(30,22,176,124,G)+`<g class="cloud"><ellipse cx="62" cy="44" rx="18" ry="7" fill="#fff" opacity=".9"/><ellipse cx="72" cy="39" rx="11" ry="8" fill="#fff" opacity=".9"/></g>`+`<circle class="glow" cx="238" cy="62" r="46" fill="${Y}" opacity=".3"/>`+R(44,82,30,64,B)+R(80,62,26,84,B)+R(112,92,34,54,B)+R(152,54,24,92,B)+R(182,96,20,50,B)+win(86,104,70,140,10,12,5,6,3)+win(156,174,62,140,10,12,5,6,5)+R(30,22,176,124,'none',`stroke="${K}" stroke-width="6"`)+R(116,22,4,124,K)+R(0,174,320,46,B)+R(0,174,320,3,K)+`<ellipse cx="118" cy="200" rx="96" ry="12" fill="${K}" opacity=".12"/>`+R(38,124,156,28,K,'rx="8"')+R(32,146,168,32,K,'rx="10"')+R(56,130,30,20,Y,'rx="4"')+R(236,60,4,114,K)+`<polygon points="222,62 254,62 246,38 230,38" fill="${Y}"/>`+R(262,150,32,26,K)+`<circle cx="270" cy="140" r="12" fill="${T}"/><circle cx="286" cy="132" r="14" fill="${T}"/><circle cx="278" cy="120" r="10" fill="${T}"/>`+stamp('Vendido',196,178,2.5)
 };
-document.getElementById("backbtn").onclick=()=>step(1);
+const ill=t=>`<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${(ills[t]||ills.torre)()}</svg>`;
+document.querySelectorAll('[data-ill]').forEach(e=>{e.innerHTML=ill(e.dataset.ill)});
+const box=document.getElementById('ops');
+const render=f=>{box.innerHTML=ops.filter(o=>f=='todas'||o.t==f).map(o=>`<article class="op"><div class="pic">${ill(o.i)}</div><div class="bd"><span class="tag ${o.t}">${esc(o.l)}</span><h3>${esc(o.k)}</h3><p class="meta">${esc(o.m)}</p><a class="go" href="#registro" ${o.op?'data-t="oficinas"':''}>${esc(o.c)} →</a></div></article>`).join('')};
+render('todas');
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x==b));render(b.dataset.f)}));
 
+const s=document.getElementById('city');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const street=H-26;s.style.setProperty('--sy',(H*.72)+'px');s.style.setProperty('--w',(W+160)+'px');
+let o=`<defs><linearGradient id="kd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ec"/><stop offset="1" stop-color="#f6f1e4"/></linearGradient><linearGradient id="ks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f78"/><stop offset=".6" stop-color="#f08a4b"/><stop offset="1" stop-color="#ffd36b"/></linearGradient><linearGradient id="kn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070a1c"/><stop offset="1" stop-color="#1b2045"/></linearGradient></defs>`;
+o+=`<rect width="${W}" height="${H}" fill="url(#kd)"/><rect class="cy sunset" width="${W}" height="${H}" fill="url(#ks)" opacity="0"/><rect class="cy night" width="${W}" height="${H}" fill="url(#kn)" opacity="0"/>`;
+let st='';for(let k=0;k<Math.round(W/14);k++)st+=`<circle cx="${(rnd()*W).toFixed(0)}" cy="${(rnd()*H*.45).toFixed(0)}" r="${(.6+rnd()*1.1).toFixed(1)}" fill="#fff"/>`;
+o+=`<g class="cy night" opacity="0">${st}<circle cx="${W*.16}" cy="${H*.16}" r="16" fill="#f4f1e6"/><circle cx="${W*.16+7}" cy="${H*.16-4}" r="14" fill="#0b0f26"/></g>`;
+o+=`<circle class="cy sun" cx="${W*.8}" cy="${H*.2}" r="${Math.min(34,H*.09)}" fill="#ffe600"/>`;
+let x=-10;while(x<W){const w=40+rnd()*60,h=H*(.25+rnd()*.35);o+=`<rect x="${x}" y="${street-h}" width="${w}" height="${h}" fill="#bdbab1" opacity=".75"/>`;x+=w+4}
+const LN=['ACTIVA TU','EDIFICIO'],cols=Math.max(...LN.map(l=>l.length*6-1));
+const cw=Math.min(11,W*.88/cols,street*.74/(16*1.3)),ch=cw*1.3,bw=cols*cw,bh=16*ch,bx=(W-bw)/2,by=Math.max(street*.12,Math.min(street*.3,street-18-bh));
+const inBox=(px,py)=>px>bx-16&&px<bx+bw+16&&py>by-8&&py<by+bh+4;
+x=-20;let i=0,dw='';const lit=[],bld=[];const hero=Math.floor(W/2);let hx=0,hy=0,hw=0;const tones=['#d3d1ca','#c2c0b8','#b0aea5'];
+while(x<W){let w=70+rnd()*90,h=(street)*(.36+rnd()*.5);const isHero=x<hero&&x+w>hero;if(isHero){w=Math.max(w,130);h=street*.9;hx=x;hy=street-h;hw=w}
+if(x<bx+bw+6&&x+w>bx-6)h=Math.max(h,street-by+16+rnd()*street*.08);
+const y=street-h,sh=w*.22;bld.push([x,x+w]);
+o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${tones[i%3]}"/><rect x="${x+w-sh}" y="${y}" width="${sh}" height="${h}" fill="#000" opacity=".13"/><rect x="${x}" y="${y}" width="${w}" height="2" fill="#fff" opacity=".6"/>`;
+for(let wy=y+16;wy<street-14;wy+=20)for(let wx=x+10;wx<x+w-sh-8;wx+=15){const wr=`<rect x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="7" height="10" fill="#eef2f3" opacity=".75"/>`;if(inBox(wx+3,wy+5)){dw+=wr;continue}o+=wr;if(isHero?rnd()<.6:rnd()<.25)lit.push([wx,wy,isHero])}
+x+=w+(rnd()<.5||(x<bx+bw+6&&x+w>bx-6)?0:6);i++}
+const F={A:'01110100011000111111100011000110001',C:'01111100001000010000100001000001111',T:'11111001000010000100001000010000100',I:'01110001000010000100001000010001110',V:'10001100011000110001100010101000100',U:'10001100011000110001100011000101110',E:'11111100001000011110100001000011111',D:'11110100011000110001100011000111110',F:'11111100001000011110100001000010000',O:'01110100011000110001100011000101110',' ':'0'.repeat(35)};
+const on=new Map();let n=0;LN.forEach((l,li)=>{const off=Math.round((cols-(l.length*6-1))/2);[...l].forEach((c,ci)=>{if(c!==' ')n++;const g=F[c];for(let r=0;r<7;r++)for(let k=0;k<5;k++)if(g[r*5+k]==='1')on.set((li*9+r)+','+(off+ci*6+k),n)})});
+let grid='',ltr='';const ww=cw*.66,wh=ch*.7;
+for(let r=0;r<16;r++)for(let c=0;c<cols;c++){const px=bx+c*cw,py=by+r*ch;grid+=`<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${ww.toFixed(1)}" height="${wh.toFixed(1)}" fill="#eef2f3" opacity=".75"/>`;const L=on.get(r+','+c);if(L)ltr+=`<rect class="cy ltr" style="animation-delay:${(L*.14+rnd()*.7).toFixed(2)}s" x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${ww.toFixed(1)}" height="${wh.toFixed(1)}" fill="#ffe600" opacity="0"/>`}
+o+=`<g class="cy dayw">${dw}</g><g class="cy ltrg">${grid}</g>`;
+o+=`<rect class="cy shade" width="${W}" height="${street}" fill="#0b1026" opacity="0"/>`;
+o+=lit.map(([a,b,hh])=>`<rect class="cy win" style="animation-delay:${((hh?0:.4)+rnd()*1.6).toFixed(2)}s" x="${a.toFixed(1)}" y="${b.toFixed(1)}" width="7" height="10" fill="#ffe600" opacity="0"/>`).join('');
+o+=`<filter id="lg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(cw*.35).toFixed(1)}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><g class="cy ltrg" filter="url(#lg)">${ltr}</g>`;
+const sw=Math.max(80,Math.min(96,hw-20)),sx=hw?hx+(hw-sw)/2:W/2-sw/2,sy=Math.max(4,(hw?hy:H*.2)-34);
+o+=`<g class="cy sign" opacity="0"><rect x="${sx}" y="${sy}" width="${sw}" height="26" rx="3" fill="#ffe600"/><text x="${sx+sw/2}" y="${sy+18}" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="15" font-weight="800" fill="#1a1700">Vendido</text></g>`;
+o+=`<rect y="${street}" width="${W}" height="26" fill="#2b2b2b"/>`;for(let k=0;k<W;k+=44)o+=`<rect x="${k}" y="${street+12}" width="22" height="2" fill="#e9e7e0" opacity=".7"/>`;
+const car=(c,d,dl,yy,flip)=>`<g class="car" style="animation-duration:${d}s;animation-delay:-${dl}s${flip?';animation-direction:reverse':''}"><rect x="0" y="${yy}" width="40" height="11" rx="3" fill="${c}"/><rect x="8" y="${yy-7}" width="22" height="8" rx="2" fill="${c}"/><rect x="11" y="${yy-5}" width="7" height="5" fill="#cfe3ec"/><rect x="20" y="${yy-5}" width="7" height="5" fill="#cfe3ec"/><circle cx="9" cy="${yy+11}" r="3.5" fill="#111"/><circle cx="31" cy="${yy+11}" r="3.5" fill="#111"/><polygon class="cy beam" points="${flip?'0':'40'},${yy+3} ${flip?'-40':'80'},${yy-2} ${flip?'-40':'80'},${yy+12}" fill="#ffe600" opacity="0"/></g>`;
+o+=car('#ffe600',9,2,street+4,0)+car('#121212',12,7,street+4,0)+car('#e9e7e0',10,4,street+9,1);
+s.innerHTML=o};
+let lastW=0;const ro=new ResizeObserver(()=>{if(Math.abs(s.clientWidth-lastW)>40){lastW=s.clientWidth;draw()}});ro.observe(s);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+const $=id=>document.getElementById(id);
+const gal=$('gal'),gup=()=>{$('gprev').disabled=gal.scrollLeft<4;$('gnext').disabled=gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-4};const gstep=()=>gal.querySelector('.tile').offsetWidth+16;$('gprev').onclick=()=>gal.scrollBy({left:-gstep()});$('gnext').onclick=()=>gal.scrollBy({left:gstep()});gal.addEventListener('scroll',gup,{passive:true});addEventListener('resize',gup);gup();
+const WA='528138643612';
+const SUPABASE_URL='https://rnujcgdffpkhfyvbpzeh.supabase.co',SUPABASE_KEY='sb_publishable_jb_EhYLWxVYGAZ-tsGOrew_nbSRh2re';
 const utm=n=>new URLSearchParams(location.search).get(n)||null;
-
-document.getElementById("leadform").onsubmit=async e=>{
-  e.preventDefault();
-  if(!e.target.reportValidity())return;
-
-  const btn=document.getElementById("submitbtn");
-  const errBox=document.getElementById("cloudError");
-  if(errBox) errBox.classList.remove("show");
-  btn.disabled=true;
-  btn.textContent="Enviando...";
-
-  const p=selectedPlace||{};
-  const lead={
-    status:"Nuevo",
-    exact_address:addressInput.value.trim(),
-    sqm:Number(document.getElementById("sqm").value),
-    property_type:document.getElementById("ptype").value,
-    relationship:document.getElementById("relation").value,
-    occupancy:document.getElementById("occupancy").value||null,
-    property_name:document.getElementById("property").value.trim()||null,
-    contact_name:document.getElementById("name").value.trim(),
-    phone:document.getElementById("phone").value.trim(),
-    email:document.getElementById("email").value.trim(),
-    notes:document.getElementById("notes").value.trim()||null,
-    city:p.city || p.county || null,
-    state:p.state || null,
-    country:p.country || "México",
-    postal_code:p.postcode || null,
-    place_id:p.place_id || null,
-    latitude:Number.isFinite(p.lat)?p.lat:null,
-    longitude:Number.isFinite(p.lon)?p.lon:null,
-    utm_source:utm("utm_source"),
-    utm_medium:utm("utm_medium"),
-    utm_campaign:utm("utm_campaign"),
-    utm_content:utm("utm_content"),
-    utm_term:utm("utm_term"),
-    referrer:document.referrer||null,
-    landing_url:location.href
-  };
-
-  try{
-    const response=await fetch(`${SUPABASE_URL}/rest/v1/leads`,{
-      method:"POST",
-      headers:{
-        "apikey":SUPABASE_KEY,
-        "Authorization":`Bearer ${SUPABASE_KEY}`,
-        "Content-Type":"application/json",
-        "Prefer":"return=minimal"
-      },
-      body:JSON.stringify(lead)
-    });
-    if(!response.ok) throw new Error(await response.text());
-
-    if(typeof fbq==="function")fbq("track","Lead");
-    if(typeof gtag==="function")gtag("event","generate_lead");
-
-    document.getElementById("formbody").style.display="none";
-    document.querySelector(".progress").style.display="none";
-    document.getElementById("success").classList.add("show");
-  }catch(err){
-    console.error(err);
-    if(errBox){
-      errBox.textContent="No se pudo guardar la solicitud. Vuelve a intentar.";
-      errBox.classList.add("show");
-    }else{
-      alert("No se pudo guardar la solicitud. Vuelve a intentar.");
-    }
-    btn.disabled=false;
-    btn.textContent="Evaluar mi inmueble";
-  }
-};
-
-const mobileBar = document.querySelector(".mobilebar");
-const heroSection = document.querySelector(".hero");
-
-function controlMobileCTA(){
-  if(!mobileBar || !heroSection) return;
-
-  if(window.innerWidth <= 620){
-    const heroBottom = heroSection.getBoundingClientRect().bottom;
-    if(heroBottom < 80){
-      mobileBar.classList.add("show");
-    }else{
-      mobileBar.classList.remove("show");
-    }
-  }else{
-    mobileBar.classList.remove("show");
-  }
+const saveLead=()=>{if(A._saved)return A._saved;const num=v=>{const n=Number(String(v||'').replace(/[^\d.]/g,''));return n>0?n:null};const det={};rows().forEach(([l,v])=>det[l]=v);
+const lead={status:'Nuevo',channel:iwg(A)?'IWG':'Venta y renta',operation:iwg(A)?'Programa IWG':(A.op||null),property_type:tn(A.tipo),relationship:A.rel,contact_name:A.nom,phone:A.tel,city:A.ciudad||null,sqm:num(A.of_m2||A.de_m2||A.lo_m2||A.na_m2||A.te_m2||A.ca_con),details:det,utm_source:utm('utm_source'),utm_medium:utm('utm_medium'),utm_campaign:utm('utm_campaign'),utm_content:utm('utm_content'),utm_term:utm('utm_term'),referrer:document.referrer||null,landing_url:location.href};
+A._saved=fetch(`${SUPABASE_URL}/rest/v1/leads`,{method:'POST',keepalive:true,headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(lead)}).then(r=>{if(!r.ok)throw new Error(r.status);if(typeof fbq==='function')fbq('track','Lead');if(typeof gtag==='function')gtag('event','generate_lead');return true}).catch(e=>{console.error(e);A._saved=null;return false});return A._saved};
+const hx=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TT=[['oficinas','Oficinas','Edificio o pisos de oficinas'],['torre','Torre de departamentos','Desarrollo o preventa'],['depto','Departamento',''],['casa','Casa',''],['local','Local comercial',''],['nave','Nave o bodega','Industrial o logística'],['terreno','Terreno','']];
+const tn=v=>(TT.find(t=>t[0]==v)||[])[1]||'';
+const is=(...t)=>a=>t.includes(a.tipo),iwg=a=>a.tipo==='oficinas';
+const ch=arr=>arr.map(x=>[x,x]);
+const Q=[
+{id:'tipo',l:'Tipo',q:'¿Qué tipo de inmueble tienes?',k:'choice',o:()=>TT},
+{id:'op',l:'Operación',q:a=>`¿Qué quieres hacer con tu ${tn(a.tipo).toLowerCase()}?`,k:'choice',if:a=>!iwg(a),o:a=>ch(a.tipo==='torre'?['Preventa','Venta','Renta']:['Venta','Renta'])},
+{id:'ciudad',l:'Ubicación',q:'¿En qué ciudad y colonia está?',k:'text',ph:'Ej. Colonia del Valle, Monterrey'},
+{id:'of_m2',l:'m² de oficinas',q:'¿Cuántos m² de oficinas hay disponibles?',h:'IWG busca espacios desde 300 m².',k:'num',u:'m²',if:iwg},
+{id:'of_niv',l:'Niveles',q:'¿En cuántos niveles o pisos?',k:'num',if:iwg},
+{id:'of_est',l:'Estacionamiento',q:'¿Tiene estacionamiento?',k:'choice',o:()=>ch(['Sí, propio','Sí, compartido','No']),if:iwg},
+{id:'of_dis',l:'Disponible',q:'¿Desde cuándo está disponible?',k:'choice',o:()=>ch(['De inmediato','En 3 meses','En 6 meses','Más adelante o en obra']),if:iwg},
+{id:'to_uni',l:'Unidades',q:'¿Cuántas unidades tienes disponibles?',k:'num',if:is('torre')},
+{id:'to_eta',l:'Etapa',q:'¿En qué etapa está el desarrollo?',k:'choice',o:()=>ch(['En proyecto','En construcción','Terminado']),if:is('torre')},
+{id:'to_pre',l:'Precio por unidad',q:'¿En qué rango está el precio por unidad?',k:'choice',o:()=>ch(['Menos de $2 millones','$2 a $4 millones','$4 a $8 millones','Más de $8 millones']),if:is('torre')},
+{id:'to_ame',l:'Amenidades',q:'¿Qué amenidades tiene?',h:'Elige todas las que apliquen.',k:'multi',o:()=>ch(['Alberca','Gimnasio','Roof garden','Seguridad 24 h','Áreas verdes','Ninguna']),if:is('torre')},
+{id:'rec',l:'Recámaras',q:'¿Cuántas recámaras tiene?',k:'choice',o:()=>ch(['1','2','3','4 o más']),if:is('depto','casa')},
+{id:'ban',l:'Baños',q:'¿Cuántos baños?',k:'choice',o:()=>ch(['1','1½','2','3 o más']),if:is('depto','casa')},
+{id:'de_m2',l:'m²',q:'¿Cuántos m² tiene el departamento?',k:'num',u:'m²',if:is('depto')},
+{id:'de_est',l:'Estacionamiento',q:'¿Cuántos cajones de estacionamiento?',k:'choice',o:()=>ch(['Ninguno','1','2','3 o más']),if:is('depto')},
+{id:'ca_ter',l:'m² de terreno',q:'¿Cuántos m² de terreno?',k:'num',u:'m²',if:is('casa')},
+{id:'ca_con',l:'m² de construcción',q:'¿Y cuántos m² de construcción?',k:'num',u:'m²',if:is('casa')},
+{id:'lo_m2',l:'m²',q:'¿Cuántos m² tiene el local?',k:'num',u:'m²',if:is('local')},
+{id:'lo_ubi',l:'Tipo de ubicación',q:'¿Dónde está el local?',k:'choice',o:()=>ch(['A pie de calle','En esquina','En plaza comercial','Dentro de un edificio']),if:is('local')},
+{id:'lo_gir',l:'Giro anterior',q:'¿Qué negocio había antes?',h:'Opcional. Nos ayuda a saber a quién ofrecerlo.',k:'text',opt:1,ph:'Ej. Cafetería, farmacia, nunca se ha usado',if:is('local')},
+{id:'na_m2',l:'m²',q:'¿Cuántos m² tiene la nave o bodega?',k:'num',u:'m²',if:is('nave')},
+{id:'na_alt',l:'Altura libre',q:'¿Qué altura libre tiene?',k:'choice',o:()=>ch(['Menos de 6 m','6 a 9 m','9 a 12 m','Más de 12 m']),if:is('nave')},
+{id:'na_and',l:'Andenes',q:'¿Cuántos andenes de carga?',k:'choice',o:()=>ch(['Ninguno','1 a 2','3 a 5','6 o más']),if:is('nave')},
+{id:'na_par',l:'Parque industrial',q:'¿Está dentro de un parque industrial?',k:'choice',o:()=>ch(['Sí','No']),if:is('nave')},
+{id:'te_m2',l:'m²',q:'¿Cuántos m² tiene el terreno?',k:'num',u:'m²',if:is('terreno')},
+{id:'te_uso',l:'Uso de suelo',q:'¿Qué uso de suelo tiene?',k:'choice',o:()=>ch(['Habitacional','Comercial','Industrial','Mixto','No sé']),if:is('terreno')},
+{id:'te_ser',l:'Servicios',q:'¿Tiene agua, luz y drenaje?',k:'choice',o:()=>ch(['Sí, todos','Algunos','No']),if:is('terreno')},
+{id:'precio',l:a=>a.op==='Renta'?'Renta esperada':'Precio esperado',q:a=>a.op==='Renta'?'¿Cuánto esperas de renta al mes?':'¿En cuánto lo quieres vender?',h:'Solo el número, en pesos mexicanos. Opcional: si no lo sabes, te ayudamos a definirlo con datos de la zona.',k:'money',opt:1,if:a=>!iwg(a)&&a.tipo!=='torre'},
+{id:'rel',l:'Relación',q:'¿Cuál es tu relación con el inmueble?',k:'choice',o:a=>ch(iwg(a)?['Propietario','Desarrollador','Operador de coworking','Otro']:['Propietario','Desarrollador','Asesor o broker','Otro'])},
+{id:'contacto',q:'¿A quién le respondemos?',k:'contact'},
+{id:'fin',q:'Revisa y envíalo por WhatsApp',k:'review'}
+];
+let A={},cur=0;
+const path=()=>Q.filter(q=>!q.if||q.if(A));
+const tx=(v)=>typeof v==='function'?v(A):v;
+const rows=()=>path().filter(q=>!['contacto','fin'].includes(q.id)&&A[q.id]!==undefined&&A[q.id]!==''&&!(Array.isArray(A[q.id])&&!A[q.id].length)).map(q=>[tx(q.l),q.id==='tipo'?tn(A.tipo):Array.isArray(A[q.id])?A[q.id].join(', '):A[q.id]+(q.u?' '+q.u:'')]);
+const waText=()=>[iwg(A)?'Hola, quiero registrar mi inmueble para el programa IWG.':`Hola, quiero que revisen mi inmueble para ${String(A.op||'').toLowerCase()}.`,'',...rows().map(([l,v])=>`${l}: ${v}`),'',`Nombre: ${A.nom}`,`WhatsApp: ${A.tel}`].join('\n');
+const wq=$('wq');
+const finish=(msg)=>{wq.innerHTML=`<div class="done anim"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="8" fill="#ffe600"/><path d="M16 29l8 8 16-17" fill="none" stroke="#1a1700" stroke-width="4"/></svg><h3>¡Listo, ${hx(A.nom.split(' ')[0])}!</h3><p class="mute">${msg}</p><button type="button" class="btn" id="wagain">Registrar otro inmueble</button></div>`;$('wnav').classList.add('hide');$('wcount').textContent='Listo';$('wfill').style.width='100%';$('wagain').onclick=()=>{A={};cur=0;wrender(true)}};
+const wrender=(focus)=>{const P=path(),q=P[cur];$('werr').textContent='';$('wnav').classList.remove('hide');
+$('wcount').textContent=q.k==='review'?'Último paso':A.tipo?`Pregunta ${cur+1} de ${P.length-1}`:'Pregunta 1';
+$('wfill').style.width=(A.tipo?cur/(P.length-1)*100:4)+'%';
+const pt=$('wpath');pt.classList.toggle('hide',!A.tipo);pt.textContent=iwg(A)?'Programa IWG':'Venta y renta';
+$('wback').classList.toggle('hide',cur===0);$('wnext').classList.toggle('hide',q.k==='review'||q.k==='choice');
+let h=`<h3>${hx(tx(q.q))}</h3>`+(q.h?`<p class="hint">${hx(q.h)}</p>`:'');
+if(q.k==='choice'||q.k==='multi'){const sel=A[q.id];h+=`<div class="opts">`+q.o(A).map(([v,l,s])=>`<button type="button" class="opt" data-v="${hx(v)}" aria-pressed="${q.k==='multi'?(sel||[]).includes(v):sel===v}">${hx(l)}${s?`<small>${hx(s)}</small>`:''}</button>`).join('')+`</div>`;if(q.k==='choice'&&sel!==undefined)$('wnext').classList.remove('hide')}
+if(q.k==='num')h+=`<div class="inu"><input id="wi" type="number" inputmode="numeric" min="1" value="${hx(A[q.id]??'')}" aria-label="${hx(tx(q.q))}">${q.u?`<span>${q.u}</span>`:''}</div>`;
+if(q.k==='money')h+=`<div class="inu money"><span>$</span><input id="wi" inputmode="numeric" autocomplete="off" value="${hx(A[q.id+'_n']??'')}" placeholder="${A.op==='Renta'?'25,000':'6,000,000'}" aria-label="${hx(tx(q.q))}"><span>MXN${A.op==='Renta'?' / mes':''}</span></div>`;
+if(q.k==='text')h+=`<input id="wi" value="${hx(A[q.id]??'')}" placeholder="${hx(q.ph||'')}" aria-label="${hx(tx(q.q))}">`;
+if(q.k==='contact')h+=`<div style="display:grid;gap:14px;margin-top:16px"><label for="wnom">Nombre<input id="wnom" autocomplete="name" value="${hx(A.nom??'')}" placeholder="Ana López"></label><label for="wtel">WhatsApp<input id="wtel" type="tel" autocomplete="tel" value="${hx(A.tel??'')}" placeholder="10 dígitos"></label><label class="chk" for="wok"><input type="checkbox" id="wok" ${A.ok?'checked':''}><span>${iwg(A)?'Acepto el <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a> y los <a href="#terminos" data-legal="d-terminos">términos y condiciones</a>, y que mis datos se compartan con IWG para evaluar mi inmueble.':'Acepto el <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a> y los <a href="#terminos" data-legal="d-terminos">términos y condiciones</a>, y que se usen mis datos para evaluar y promover mi inmueble.'}</span></label></div>`;
+if(q.k==='review')h+=`<div class="sumry">${rows().map(([l,v])=>`<div><span>${hx(l)}</span><b>${hx(v)}</b></div>`).join('')}<div><span>Contacto</span><b>${hx(A.nom)} · ${hx(A.tel)}</b></div></div><div class="actions" style="margin-top:18px"><a class="btn y wa" id="wsend" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(waText())}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Enviar por WhatsApp</a><button type="button" class="btn" id="wform">Prefiero que me contacten</button></div><p class="hint" style="margin-top:10px">WhatsApp se abre con tu información ya escrita; solo presiona Enviar.</p>`;
+wq.innerHTML=`<div class="anim">${h}</div>`;
+if(focus){const f=wq.querySelector('input,.opt');f&&f.focus({preventScroll:true})}
+if(q.k==='review'){$('wsend').onclick=()=>{saveLead();setTimeout(()=>finish('Se abrió WhatsApp con tu información. Si no lo enviaste, escríbenos al 81 3864 3612.'),300)};$('wform').onclick=async e=>{e.target.disabled=true;e.target.textContent='Enviando...';const ok=await saveLead();if(ok)finish('Recibimos tus datos. Te escribimos por WhatsApp para revisar tu inmueble.');else{e.target.disabled=false;e.target.textContent='Prefiero que me contacten';$('werr').textContent='No se pudo enviar. Intenta de nuevo o usa el botón de WhatsApp.'}}}};
+const valid=()=>{const q=path()[cur];let m='';
+if(q.k==='num'){const v=Number($('wi').value);if(!(v>0))m='Escribe un número.';else A[q.id]=v.toLocaleString('es-MX')}
+if(q.k==='money'){const n=Number($('wi').value.replace(/\D/g,''));A[q.id+'_n']=n?n.toLocaleString('es-MX'):'';A[q.id]=n?'$'+n.toLocaleString('es-MX')+' MXN'+(A.op==='Renta'?' al mes':''):''}
+if(q.k==='text'){const v=$('wi').value.trim();if(!v&&!q.opt)m='Escribe tu respuesta.';A[q.id]=v}
+if(q.k==='choice'&&A[q.id]===undefined)m='Elige una opción.';
+if(q.k==='multi'&&!(A[q.id]||[]).length)m='Elige al menos una opción.';
+if(q.k==='contact'){A.nom=$('wnom').value.trim();A.tel=$('wtel').value.trim();A.ok=$('wok').checked;const f=[];if(!A.nom)f.push('nombre');if(A.tel.replace(/\D/g,'').length<10)f.push('WhatsApp de 10 dígitos');if(!A.ok)f.push('aceptar el aviso');if(f.length)m='Falta: '+f.join(', ')+'.'}
+$('werr').textContent=m;return !m};
+wq.addEventListener('input',e=>{if(e.target.id!=='wi'||path()[cur].k!=='money')return;const n=e.target.value.replace(/\D/g,'').slice(0,12);e.target.value=n?Number(n).toLocaleString('es-MX'):''});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]');if(!a)return;e.preventDefault();const d=$(a.dataset.legal);d.showModal();d.scrollTop=0});
+const go=d=>{if(d>0&&!valid())return;cur=Math.max(0,cur+d);wrender(true)};
+$('wiz').addEventListener('submit',e=>{e.preventDefault();if(path()[cur].k!=='review')go(1)});
+$('wback').addEventListener('click',()=>go(-1));
+wq.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const q=path()[cur],v=b.dataset.v;
+if(q.k==='multi'){let s=A[q.id]||[];s=s.includes(v)?s.filter(x=>x!==v):v==='Ninguna'?[v]:[...s.filter(x=>x!=='Ninguna'),v];A[q.id]=s;wq.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',s.includes(o.dataset.v)));$('werr').textContent='';return}
+if(q.id==='tipo'&&A.tipo!==v){A={tipo:v}}else A[q.id]=v;wq.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));setTimeout(()=>go(1),180)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#registro"]');if(!a)return;if(a.dataset.t&&A.tipo!==a.dataset.t)A={tipo:a.dataset.t};cur=0;wrender(false)});
+wrender(false);
 }
-
-window.addEventListener("scroll", controlMobileCTA, {passive:true});
-window.addEventListener("resize", controlMobileCTA);
-controlMobileCTA();
-
 </script>
-</body></html>
+</body>
+</html>
