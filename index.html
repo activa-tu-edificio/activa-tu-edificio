@@ -650,7 +650,7 @@ o+=`<g class="cy sign" opacity="0"><rect x="${sx}" y="${sy}" width="${sw}" heigh
 o+=`<rect y="${street}" width="${W}" height="26" fill="#2b2b2b"/>`;for(let k=0;k<W;k+=44)o+=`<rect x="${k}" y="${street+12}" width="22" height="2" fill="#e9e7e0" opacity=".7"/>`;
 const car=(c,d,dl,yy,flip)=>`<g class="car" style="animation-duration:${d}s;animation-delay:-${dl}s${flip?';animation-direction:reverse':''}"><rect x="0" y="${yy}" width="40" height="11" rx="3" fill="${c}"/><rect x="8" y="${yy-7}" width="22" height="8" rx="2" fill="${c}"/><rect x="11" y="${yy-5}" width="7" height="5" fill="#cfe3ec"/><rect x="20" y="${yy-5}" width="7" height="5" fill="#cfe3ec"/><circle cx="9" cy="${yy+11}" r="3.5" fill="#111"/><circle cx="31" cy="${yy+11}" r="3.5" fill="#111"/><polygon class="cy beam" points="${flip?'0':'40'},${yy+3} ${flip?'-40':'80'},${yy-2} ${flip?'-40':'80'},${yy+12}" fill="#ffe600" opacity="0"/></g>`;
 o+=car('#ffe600',9,2,street+4,0)+car('#121212',12,7,street+4,0)+car('#e9e7e0',10,4,street+9,1);
-s.innerHTML=o};
+s.innerHTML=o;requestAnimationFrame(()=>s.getAnimations({subtree:true}).forEach(a=>{if(a.animationName&&a.animationName.startsWith('k-')&&a.animationName!=='k-car')a.currentTime=(a.currentTime||0)+6200}))};
 let lastW=0;const ro=new ResizeObserver(()=>{if(Math.abs(s.clientWidth-lastW)>40){lastW=s.clientWidth;draw()}});ro.observe(s);
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
