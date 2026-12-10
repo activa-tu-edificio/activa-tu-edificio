@@ -83,12 +83,12 @@ p{margin:0}
 .tw{animation:tw 4s ease-in-out infinite}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 5s ease-in-out infinite}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.1)}}
-.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
-.post{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);transition:transform .25s ease,box-shadow .25s ease}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.post{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);transition:transform .25s ease,box-shadow .25s ease}
 .post:hover{transform:translateY(-6px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
 .pim{position:relative;aspect-ratio:16/9}
 .pim svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pbd{padding:18px;display:grid;gap:10px}
+.pbd{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}.pbd .tag{align-self:flex-start}.post details{margin-top:auto}
 .post details summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .post details p{margin-top:8px;font-size:15px;color:var(--mute)}
 .plane{offset-path:path("M90 50 Q190 10 236 128");animation:fly 4s ease-in-out infinite}
@@ -210,6 +210,22 @@ textarea{min-height:90px}
 @media(prefers-reduced-motion:reduce){.anim{animation:none}.wbar i{transition:none}}
 .chk a{color:var(--ink);font-weight:700;text-decoration:underline}
 .legal{max-width:560px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--card);color:var(--ink)}.legal::backdrop{background:rgba(0,0,0,.55)}.legal{max-height:86vh;overflow:auto;max-width:680px}.legal h2{font-size:24px;margin-bottom:4px;outline:none}.legal .upd{color:var(--mute);font-size:13px;margin-bottom:8px}.legal h3{font-size:17px;margin:18px 0 6px}.legal p,.legal li{font-size:15px;line-height:1.55;color:var(--ink)}.legal p+p{margin-top:8px}.legal ul{padding-left:20px;display:grid;gap:4px;margin-top:6px}.legal a{color:var(--ink);font-weight:700}.legal form{margin-top:20px;background:none;border:0;padding:0;display:block}
+.story .sbars{display:flex;gap:4px;padding:10px 12px 0}.story .sbars i{flex:1;display:block;width:auto;min-width:0;height:3px!important;padding:0;margin:0;border:0;border-radius:3px;background:var(--line);overflow:hidden;position:relative}.story .sbars i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}.story .sbars i.done::after{transform:scaleX(1)}.story .sbars i.on::after{animation:sbar 4.2s linear forwards}@keyframes sbar{to{transform:scaleX(1)}}
+.story .stage{position:relative;aspect-ratio:300/260;overflow:hidden;cursor:pointer;background:var(--con2)}.story .sc{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s}.story .sc.on{opacity:1}.story .stamp{display:none}
+.story .scap{min-height:168px;align-content:start}.story .snum{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}.story .scap b{font-size:17px;line-height:1.25}.story .scap .wa{text-decoration:none;margin-top:4px}
+.s1-sig{stroke-dasharray:260;stroke-dashoffset:260}.on .s1-sig{animation:sdraw 1.6s .4s ease forwards}@keyframes sdraw{to{stroke-dashoffset:0}}
+.s1-pen{offset-path:path('M94 190 C104 168 112 200 122 182 S138 170 142 188 S162 176 168 186 S188 180 204 184');offset-rotate:0deg;offset-distance:0%}.on .s1-pen{animation:spen 1.6s .4s ease forwards}@keyframes spen{to{offset-distance:100%}}
+.s1-ok,.s3-badge{transform-box:fill-box;transform-origin:center;transform:scale(0)}.on .s1-ok{animation:spop .5s 2.1s cubic-bezier(.3,1.6,.5,1) forwards}.on .s3-badge{animation:spop .5s .3s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes spop{to{transform:scale(1)}}
+.s2-flash{opacity:0}.on .s2-flash{animation:sflash 4.2s ease-out}@keyframes sflash{0%,30%{opacity:0}32%{opacity:.95}44%{opacity:0}62%{opacity:0}64%{opacity:.9}76%,100%{opacity:0}}
+.on .s2-dot{animation:sblink 1s steps(1) infinite}@keyframes sblink{50%{opacity:0}}
+.s2-frame{transform-origin:150px 130px}.on .s2-frame{animation:sframe 4.2s ease}@keyframes sframe{0%{transform:scale(1.12)}40%,100%{transform:scale(1)}}
+.on .s3-feed{animation:sfeed 4.2s ease-in-out forwards}@keyframes sfeed{0%,28%{transform:translateY(0)}62%,100%{transform:translateY(-132px)}}
+.s3-hearts .h{opacity:0;transform-box:fill-box;transform-origin:center}.on .h1{animation:sfloat 1.6s .6s ease-out infinite}.on .h2{animation:sfloat 1.8s 1.2s ease-out infinite}.on .h3{animation:sfloat 1.5s 1.8s ease-out infinite}@keyframes sfloat{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1.25)}}
+.b{opacity:0;transform:translateY(12px)}.on .b1{animation:sbub .4s .3s forwards}.on .b2{animation:sbub .4s 1.1s forwards}.on .b3{animation:sbub .4s 1.9s forwards}.on .b4{animation:sbub .45s 2.7s forwards}@keyframes sbub{to{opacity:1;transform:none}}
+.s5-stamp{transform-box:fill-box;transform-origin:center;opacity:0}.on .s5-stamp{animation:sslam .5s .5s cubic-bezier(.2,1.4,.4,1) forwards}@keyframes sslam{0%{opacity:0;transform:scale(2.6) rotate(-14deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+.s5-keys{transform:translate(340px,206px)}.on .s5-keys{animation:skeys 1.1s 1.3s ease forwards}@keyframes skeys{to{transform:translate(214px,206px) rotate(-18deg)}}
+.s5-conf rect{opacity:0;transform-box:fill-box;transform-origin:center}.on .s5-conf rect{animation:sconf 1.9s .8s ease-in forwards}.on .s5-conf rect:nth-child(2n){animation-delay:1.05s}.on .s5-conf rect:nth-child(3n){animation-delay:1.3s}@keyframes sconf{0%{opacity:1;transform:translateY(-20px) rotate(0)}100%{opacity:0;transform:translateY(210px) rotate(260deg)}}
+@media(prefers-reduced-motion:reduce){.story .sc *{animation:none!important}.s1-sig{stroke-dashoffset:0}.s1-pen{offset-distance:100%}.s1-ok,.s3-badge{transform:none}.s5-stamp{opacity:1;transform:rotate(-8deg)}.b{opacity:1;transform:none}.s2-flash,.s5-conf,.s3-hearts{display:none}.s5-keys{transform:translate(214px,206px)}.story .sbars i.on::after{animation:none;transform:scaleX(1)}}
 .hide{display:none!important}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}
 .faq summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -298,10 +314,47 @@ footer a{margin-right:16px}
 </div></section>
 
 <section class="band con" id="marketing"><div class="wrap mkt">
-<div class="phone" aria-label="Ejemplo de anuncio en redes sociales">
-<div class="bar"><span class="av"><svg width="18" height="18" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="10" height="20" fill="#fff"/><rect x="15" y="2" width="10" height="24" fill="#fff"/><rect x="18" y="6" width="4" height="4" fill="#ffe600"/></svg></span><div><b>Departamento en venta</b><br><span class="mute" style="font-size:12px">Publicidad · México</span></div></div>
-<div class="im" data-ill="depto"></div>
-<div class="cap"><b>2 recámaras · 2 baños · 96 m² · Zona residencial</b><span class="mute">Amenidades, 2 cajones y entrega inmediata.</span><span class="wa">Enviar mensaje por WhatsApp</span></div>
+<div class="phone story" id="story" aria-label="Video animado: así trabajamos tu inmueble">
+<div class="sbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="bar"><span class="av"><svg width="18" height="18" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="10" height="20" fill="#fff"/><rect x="15" y="2" width="10" height="24" fill="#fff"/><rect x="18" y="6" width="4" height="4" fill="#ffe600"/></svg></span><div><b>Activa tu Edificio</b><br><span class="mute" style="font-size:12px">Así trabajamos tu inmueble</span></div></div>
+<div class="stage" id="stage" role="button" tabindex="0" aria-label="Siguiente paso">
+<svg class="sc" viewBox="0 0 300 260" aria-hidden="true"><rect width="300" height="260" fill="var(--con2)"/>
+<g class="s1-doc"><rect x="70" y="26" width="160" height="200" rx="6" fill="var(--card)" stroke="#121212" stroke-width="3"/>
+<rect x="90" y="48" width="96" height="10" rx="2" fill="#121212"/><rect x="90" y="72" width="120" height="5" fill="#c2c0b8"/><rect x="90" y="84" width="110" height="5" fill="#c2c0b8"/><rect x="90" y="96" width="120" height="5" fill="#c2c0b8"/><rect x="90" y="108" width="80" height="5" fill="#c2c0b8"/>
+<text x="90" y="138" font-family="Hanken Grotesk,sans-serif" font-size="11" font-weight="700" fill="#121212">Permiso de publicación</text>
+<line x1="90" y1="196" x2="210" y2="196" stroke="#121212" stroke-width="1.5"/>
+<path class="s1-sig" d="M94 190 C104 168 112 200 122 182 S138 170 142 188 S162 176 168 186 S188 180 204 184" fill="none" stroke="#2b4cff" stroke-width="3" stroke-linecap="round"/></g>
+<g class="s1-pen"><rect x="-4" y="-38" width="8" height="34" rx="2" fill="#121212" transform="rotate(35)"/><polygon points="0,0 -3,-6 3,-6" fill="#ffe600" transform="rotate(35)"/></g>
+<g class="s1-ok"><circle cx="222" cy="58" r="26" fill="#ffe600" stroke="#121212" stroke-width="3"/><path d="M209 58l9 9 17-18" fill="none" stroke="#121212" stroke-width="5" stroke-linecap="round"/></g>
+</svg>
+<svg class="sc" viewBox="0 0 300 260" aria-hidden="true"><rect width="300" height="260" fill="var(--con2)"/>
+<svg x="-10" y="20" width="320" height="220" viewBox="0 0 320 220" data-ill="depto"></svg>
+<g fill="none" stroke="#fff" stroke-width="4" class="s2-frame"><path d="M30 40v-18h28M270 40v-18h-28M30 220v18h28M270 220v18h-28"/></g>
+<g class="s2-rec"><circle cx="40" cy="20" r="0" fill="none"/><rect x="214" y="10" width="66" height="22" rx="11" fill="#121212"/><circle class="s2-dot" cx="228" cy="21" r="5" fill="#ff3b30"/><text x="256" y="26" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="12" font-weight="800" fill="#fff">REC</text></g>
+<rect class="s2-flash" width="300" height="260" fill="#fff"/>
+</svg>
+<svg class="sc" viewBox="0 0 300 260" aria-hidden="true"><rect width="300" height="260" fill="var(--con2)"/>
+<g class="s3-feed">
+<g transform="translate(60 20)"><rect width="180" height="120" rx="10" fill="var(--card)" stroke="#121212" stroke-width="2"/><rect x="10" y="10" width="160" height="70" rx="6" fill="#cfe3ec"/><rect x="24" y="34" width="34" height="46" fill="#c2c0b8"/><rect x="66" y="22" width="40" height="58" fill="#b0aea5"/><rect x="114" y="40" width="44" height="40" fill="#d3d1ca"/><rect x="74" y="30" width="6" height="6" fill="#ffe600"/><rect x="86" y="44" width="6" height="6" fill="#ffe600"/><rect x="10" y="88" width="110" height="8" rx="2" fill="#121212"/><rect x="10" y="102" width="70" height="6" rx="2" fill="#c2c0b8"/><rect x="128" y="94" width="42" height="18" rx="4" fill="#ffe600"/></g>
+<g transform="translate(60 152)"><rect width="180" height="120" rx="10" fill="var(--card)" stroke="#121212" stroke-width="2"/><rect x="10" y="10" width="160" height="70" rx="6" fill="#efefec"/><polygon points="40,70 90,30 140,70" fill="#121212"/><rect x="56" y="58" width="68" height="22" fill="#d3d1ca"/><rect x="10" y="88" width="120" height="8" rx="2" fill="#121212"/><rect x="128" y="94" width="42" height="18" rx="4" fill="#ffe600"/></g>
+</g>
+<g class="s3-hearts"><path class="h h1" d="M250 200c-8-8-18-2-14 6l14 12 14-12c4-8-6-14-14-6z" fill="#ff3b5c"/><path class="h h2" d="M40 210c-6-6-14-2-11 5l11 9 11-9c3-7-5-11-11-5z" fill="#ff3b5c"/><path class="h h3" d="M262 150c-6-6-14-2-11 5l11 9 11-9c3-7-5-11-11-5z" fill="#ffe600"/></g>
+<g class="s3-badge"><rect x="20" y="14" width="118" height="30" rx="15" fill="#121212"/><text x="79" y="34" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="800" fill="#ffe600" class="s3-count">+12,480 vistas</text></g>
+</svg>
+<svg class="sc" viewBox="0 0 300 260" aria-hidden="true"><rect width="300" height="260" fill="#e7f3e3"/>
+<g class="b b1"><circle cx="30" cy="44" r="12" fill="#121212"/><rect x="48" y="28" width="170" height="32" rx="14" fill="#fff"/><text x="62" y="49" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="#121212">Hola, ¿sigue disponible?</text></g>
+<g class="b b2"><circle cx="30" cy="94" r="12" fill="#ffe600" stroke="#121212" stroke-width="2"/><rect x="48" y="78" width="200" height="32" rx="14" fill="#fff"/><text x="62" y="99" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="#121212">¿Puedo visitarlo el sábado?</text></g>
+<g class="b b3"><circle cx="30" cy="144" r="12" fill="#8f8d85"/><rect x="48" y="128" width="150" height="32" rx="14" fill="#fff"/><text x="62" y="149" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="#121212">Me interesa mucho 👍</text></g>
+<g class="b b4"><rect x="92" y="180" width="190" height="56" rx="12" fill="#121212"/><text x="187" y="203" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="800" fill="#ffe600">3 interesados</text><text x="187" y="223" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="12" fill="#fff">registrados por escrito</text></g>
+</svg>
+<svg class="sc" viewBox="0 0 300 260" aria-hidden="true"><rect width="300" height="260" fill="var(--con2)"/>
+<svg x="-10" y="20" width="320" height="220" viewBox="0 0 320 220" data-ill="depto"></svg>
+<g class="s5-keys"><circle cx="0" cy="0" r="16" fill="none" stroke="#ffe600" stroke-width="7"/><rect x="12" y="-4" width="40" height="8" fill="#ffe600"/><rect x="40" y="4" width="6" height="10" fill="#ffe600"/><rect x="28" y="4" width="6" height="8" fill="#ffe600"/></g>
+<g class="s5-stamp"><rect x="70" y="96" width="160" height="56" rx="6" fill="#ffe600" stroke="#121212" stroke-width="4"/><text x="150" y="134" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="30" font-weight="800" fill="#121212">¡Vendido!</text></g>
+<g class="s5-conf"><rect x="40" y="30" width="8" height="8" fill="#ffe600"/><rect x="250" y="40" width="8" height="8" fill="#121212"/><rect x="200" y="20" width="6" height="10" fill="#ff3b5c"/><rect x="90" y="16" width="6" height="10" fill="#2b4cff"/><rect x="150" y="10" width="8" height="8" fill="#ffe600"/><rect x="20" y="70" width="6" height="10" fill="#121212"/><rect x="275" y="80" width="6" height="10" fill="#ffe600"/></g>
+</svg>
+</div>
+<div class="cap scap" aria-live="polite"><span class="snum" id="snum">Paso 1 de 5</span><b id="stit">Nos das permiso de publicar</b><span class="mute" id="stxt">Firmas un permiso sencillo. Sin exclusiva y sin pagar nada.</span><a class="wa" href="#registro">Solicitar revisión</a></div>
 </div>
 <div>
 <h2>Así trabajamos tu inmueble</h2>
@@ -611,6 +664,15 @@ let lastW=0;const ro=new ResizeObserver(()=>{if(Math.abs(s.clientWidth-lastW)>40
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 const $=id=>document.getElementById(id);
+(()=>{const st=document.getElementById('story');if(!st)return;const scs=[...st.querySelectorAll('.sc')],bars=[...st.querySelectorAll('.sbars i')];
+const T=[['Nos das permiso de publicar','Firmas un permiso sencillo, sin exclusiva y sin pagar nada.'],['Producimos fotos y video','Vamos a tu inmueble y lo grabamos como se merece, por nuestra cuenta.'],['Lo anunciamos en nuestras redes','Pagamos la publicidad y la dirigimos a quien de verdad compra o renta.'],['Te presentamos a los interesados','Cada interesado te llega registrado por escrito, con fecha.'],['Se cierra y solo entonces pagas','Comisión de mercado al cierre. Si no se vende o renta, no pagas nada.']];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,DUR=RM?6000:4200;let si=-1,tm=null,vis=false;
+const count=()=>{const el=st.querySelector('.s3-count');if(RM){el.textContent='+12,480 vistas';return}const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1800);el.textContent='+'+Math.round(12480*k*(2-k)).toLocaleString('es-MX')+' vistas';if(k<1&&si===2)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const show=i=>{si=(i+scs.length)%scs.length;scs.forEach((s,k)=>s.classList.toggle('on',k===si));bars.forEach((b,k)=>{b.classList.toggle('done',k<si);b.classList.remove('on')});void bars[si].offsetWidth;bars[si].classList.add('on');
+document.getElementById('snum').textContent=`Paso ${si+1} de ${scs.length}`;document.getElementById('stit').textContent=T[si][0];document.getElementById('stxt').textContent=T[si][1];if(si===2)count();clearTimeout(tm);if(vis)tm=setTimeout(()=>show(si+1),DUR)};
+const stage=document.getElementById('stage');stage.addEventListener('click',()=>show(si+1));stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(si+1)}});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)show(si<0?0:si);else clearTimeout(tm)},{threshold:.35}).observe(st);
+show(0)})();
 const gal=$('gal'),gup=()=>{$('gprev').disabled=gal.scrollLeft<4;$('gnext').disabled=gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-4};const gstep=()=>gal.querySelector('.tile').offsetWidth+16;$('gprev').onclick=()=>gal.scrollBy({left:-gstep()});$('gnext').onclick=()=>gal.scrollBy({left:gstep()});gal.addEventListener('scroll',gup,{passive:true});addEventListener('resize',gup);gup();
 const WA='528138643612';
 const SUPABASE_URL='https://rnujcgdffpkhfyvbpzeh.supabase.co',SUPABASE_KEY='sb_publishable_jb_EhYLWxVYGAZ-tsGOrew_nbSRh2re';
