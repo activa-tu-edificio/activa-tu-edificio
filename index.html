@@ -226,6 +226,7 @@ textarea{min-height:90px}
 .s5-keys{transform:translate(340px,206px)}.on .s5-keys{animation:skeys 1.1s 1.3s ease forwards}@keyframes skeys{to{transform:translate(214px,206px) rotate(-18deg)}}
 .s5-conf rect{opacity:0;transform-box:fill-box;transform-origin:center}.on .s5-conf rect{animation:sconf 1.9s .8s ease-in forwards}.on .s5-conf rect:nth-child(2n){animation-delay:1.05s}.on .s5-conf rect:nth-child(3n){animation-delay:1.3s}@keyframes sconf{0%{opacity:1;transform:translateY(-20px) rotate(0)}100%{opacity:0;transform:translateY(210px) rotate(260deg)}}
 @media(prefers-reduced-motion:reduce){.story .sc *{animation:none!important}.s1-sig{stroke-dashoffset:0}.s1-pen{offset-distance:100%}.s1-ok,.s3-badge{transform:none}.s5-stamp{opacity:1;transform:rotate(-8deg)}.b{opacity:1;transform:none}.s2-flash,.s5-conf,.s3-hearts{display:none}.s5-keys{transform:translate(214px,206px)}.story .sbars i.on::after{animation:none;transform:scaleX(1)}}
+.buyers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.buyer{display:flex;flex-direction:column;gap:8px;padding:22px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}.buyer:hover{transform:translateY(-5px);border-color:var(--ink);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}.buyer:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}.bic{width:52px;height:52px;border-radius:50%;background:var(--y);color:#1a1700;display:grid;place-items:center;margin-bottom:6px}.bic svg{width:28px;height:28px}.bfor{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.buyer b{font-size:22px;line-height:1.15}.buyer .mute{font-size:15px}.buyer em{margin-top:auto;padding-top:10px;font-style:normal;font-weight:700}.buyer:hover em{text-decoration:underline}.buyer.iwg{background:#121212;color:#fff;border-color:#121212}.buyer.iwg .mute,.buyer.iwg .bfor{color:#bdbab1}@media(max-width:1000px){.buyers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.buyers{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.buyer:hover{transform:none}}
 .hide{display:none!important}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}
 .faq summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -275,7 +276,7 @@ footer a{margin-right:16px}
 
 <nav class="nav"><div class="wrap">
 <a class="logo" href="#inicio"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="10" height="20" fill="currentColor"/><rect x="15" y="2" width="10" height="24" fill="currentColor"/><rect x="18" y="6" width="4" height="4" fill="#ffe600"/><rect x="6" y="10" width="4" height="4" fill="#ffe600"/></svg>Activa tu Edificio</a>
-<div class="links"><a href="#blog">Blog</a><a href="#oportunidades">Quién busca</a><a href="#planes">Dueños y desarrolladores</a><a href="#sin-exclusiva">Sin exclusiva</a><a href="#iwg">Programa IWG</a><a href="#faq">Preguntas</a></div>
+<div class="links"><a href="#blog">Blog</a><a href="#planes">Dueños y desarrolladores</a><a href="#sin-exclusiva">Sin exclusiva</a><a href="#iwg">Programa IWG</a><a href="#faq">Preguntas</a></div>
 <a class="btn y" href="#registro">Solicitar revisión</a>
 </div></nav>
 
@@ -367,17 +368,17 @@ footer a{margin-right:16px}
 </div></section>
 
 <section class="band" id="blog"><div class="wrap">
-<div class="head"><div><h2>Así encontramos compradores</h2><p class="mute" style="margin-top:10px">Tu comprador no siempre está en tu ciudad. Investigamos dónde está y usamos inteligencia artificial para llegar a él.</p></div></div>
+<div class="head"><div><h2>Así encontramos compradores</h2><p class="mute" style="margin-top:10px">Publicamos donde está tu comprador: en tu ciudad, en todo México y en el extranjero. Investigamos quién compra y usamos inteligencia artificial para llegarle.</p></div></div>
 <div class="posts">
 <article class="post">
-<div class="pim"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#cfe3ec"/><path d="M0 120 C40 100 70 128 110 112 S180 90 220 108 S290 120 320 104 V180 H0Z" fill="#d8d8d4"/><path d="M0 40 C30 30 60 46 90 36 S140 20 170 34 L170 70 C130 74 90 62 60 70 S20 66 0 72Z" fill="#c2c0b8"/><text x="70" y="56" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="700" fill="#121212">Canadá</text><text x="78" y="96" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="700" fill="#121212">EE.UU.</text><circle cx="236" cy="132" r="7" fill="#ffe600" stroke="#121212" stroke-width="2.5"/><circle class="ping" cx="236" cy="132" r="7" fill="none" stroke="#121212" stroke-width="2"/><text x="236" y="160" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="700" fill="#121212">México</text><path id="arc1" d="M90 50 Q190 10 236 128" fill="none" stroke="#121212" stroke-width="2" stroke-dasharray="5 6"/><path d="M96 92 Q180 70 232 128" fill="none" stroke="#121212" stroke-width="2" stroke-dasharray="5 6" opacity=".5"/><g class="plane"><path d="M-9 -3 L9 0 L-9 3 L-6 0Z" fill="#121212"/></g></svg></div>
+<div class="pim"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#cfe3ec"/><path d="M0 120 C40 100 70 128 110 112 S180 90 220 108 S290 120 320 104 V180 H0Z" fill="#d8d8d4"/><path d="M0 40 C30 30 60 46 90 36 S140 20 170 34 L170 70 C130 74 90 62 60 70 S20 66 0 72Z" fill="#c2c0b8"/><text x="70" y="56" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="700" fill="#121212">Canadá</text><text x="78" y="96" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="700" fill="#121212">EE.UU.</text><circle cx="236" cy="132" r="46" fill="#ffe600" fill-opacity=".16" stroke="#121212" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="236" cy="132" r="20" fill="#ffe600" fill-opacity=".5"/><circle cx="236" cy="132" r="7" fill="#ffe600" stroke="#121212" stroke-width="2.5"/><circle class="ping" cx="236" cy="132" r="7" fill="none" stroke="#121212" stroke-width="2"/><text x="236" y="163" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="11" font-weight="800" fill="#121212">Tu ciudad</text><text x="270" y="80" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="12" font-weight="800" fill="#121212">Todo México</text><path id="arc1" d="M90 50 Q190 10 236 128" fill="none" stroke="#121212" stroke-width="2" stroke-dasharray="5 6"/><path d="M96 92 Q180 70 232 128" fill="none" stroke="#121212" stroke-width="2" stroke-dasharray="5 6" opacity=".5"/><g class="plane"><path d="M-9 -3 L9 0 L-9 3 L-6 0Z" fill="#121212"/></g></svg></div>
 <div class="pbd">
-<span class="tag">Compradores en el extranjero</span>
-<h3>Tu comprador puede estar en Canadá</h3>
-<p class="mute">Millones de mexicanos viven en Estados Unidos o Canadá y compran casa en México para invertir o regresar. También llegan ejecutivos extranjeros a trabajar a las ciudades industriales del país. Por eso no solo anunciamos en tu ciudad.</p>
+<span class="tag">Tu ciudad, México y el extranjero</span>
+<h3>Te buscamos comprador cerca y lejos</h3>
+<p class="mute">Empezamos donde está la mayoría de compradores: tu ciudad y tu zona. Además anunciamos en otras ciudades de México y entre mexicanos en Estados Unidos y Canadá que compran para invertir o regresar.</p>
 <details><summary>Leer artículo</summary>
-<p>Cuando revisamos tu inmueble, primero pensamos quién lo compraría. A veces es una familia de la misma ciudad. Otras veces es alguien que trabaja en Chicago, Houston o Toronto y quiere su casa en México, o un gerente que llega a trabajar a una planta en Querétaro, Monterrey o el Bajío y necesita dónde vivir.</p>
-<p>Con esa respuesta, dirigimos los anuncios a esas ciudades y países, en español y en inglés, con fotos y video pensados para quien no puede venir a ver el inmueble de inmediato. Así tu inmueble llega a compradores que ningún letrero en la calle alcanzaría.</p>
+<p>Cuando revisamos tu inmueble, primero pensamos quién lo compraría. Casi siempre es alguien de la misma ciudad o de la zona, y ahí concentramos la mayor parte de la publicidad. Otras veces es alguien de otra ciudad del país, alguien que trabaja en Chicago, Houston o Toronto y quiere su casa en México, o un gerente que llega a trabajar a una planta en Querétaro, Monterrey o el Bajío.</p>
+<p>Con esa respuesta repartimos los anuncios entre tu ciudad, el resto del país y el extranjero, en español y en inglés, con fotos y video pensados también para quien no puede venir a verlo de inmediato. Así tu inmueble llega a todos los compradores posibles, no solo a los que pasan por la calle.</p>
 </details>
 </div>
 </article>
@@ -406,14 +407,6 @@ footer a{margin-right:16px}
 </div>
 </article>
 </div>
-</div></section>
-
-<section class="band" id="oportunidades"><div class="wrap">
-<div class="head">
-<div><h2>Quién está buscando inmuebles hoy</h2><p class="mute" style="margin-top:10px">Empresas y operadores que buscan espacio en este momento. Si tienes algo parecido, regístralo y te contactamos.</p></div>
-</div>
-<div class="ops" id="ops"></div>
-<p class="note">Salvo el programa IWG, las tarjetas son ejemplos para mostrar el formato.</p>
 </div></section>
 
 <section class="band con" id="planes"><div class="wrap">
@@ -592,12 +585,6 @@ footer a{margin-right:16px}
 
 <script>
 {
-const ops=[
-{t:'busca',l:'Se busca',k:'IWG busca edificios de oficinas',m:'Desde 300 m² · Todo México · Regus, Spaces, HQ',c:'Evaluar mi inmueble',i:'oficina',op:'IWG'},
-{t:'busca',l:'Se busca',k:'Nave de 5,000 m² en Querétaro',m:'Para marzo · 10 m de altura · 4 andenes',c:'Ofrecer una nave',i:'nave'},
-{t:'busca',l:'Se busca',k:'Local de 150 a 250 m² en Guadalajara',m:'Cadena de cafeterías · renta a 5 años',c:'Ofrecer un local',i:'local'},
-{t:'busca',l:'Se busca',k:'Bodega de 1,200 m² en Monterrey',m:'Renta a 3 años · entrada inmediata',c:'Ofrecer una bodega',i:'nave'}
-];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SK='var(--con2)',B='var(--con)',K='var(--ink)',G='var(--glass)',Y='#ffe600',T='var(--tree)';
 const R=(x,y,w,h,f,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${ex}/>`;
@@ -620,10 +607,6 @@ depto:()=>R(0,0,320,220,SK)+R(30,22,176,124,G)+`<g class="cloud"><ellipse cx="62
 };
 const ill=t=>`<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${(ills[t]||ills.torre)()}</svg>`;
 document.querySelectorAll('[data-ill]').forEach(e=>{e.innerHTML=ill(e.dataset.ill)});
-const box=document.getElementById('ops');
-const render=f=>{box.innerHTML=ops.filter(o=>f=='todas'||o.t==f).map(o=>`<article class="op"><div class="pic">${ill(o.i)}</div><div class="bd"><span class="tag ${o.t}">${esc(o.l)}</span><h3>${esc(o.k)}</h3><p class="meta">${esc(o.m)}</p><a class="go" href="#registro" ${o.op?'data-t="oficinas"':''}>${esc(o.c)} →</a></div></article>`).join('')};
-render('todas');
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x==b));render(b.dataset.f)}));
 
 const s=document.getElementById('city');
 const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
