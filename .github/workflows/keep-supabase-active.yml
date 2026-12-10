@@ -2,6 +2,8 @@ name: Keep Supabase Active
 
 on:
   schedule:
+    # Dos veces al día (UTC) para que Supabase nunca pase 7 días sin actividad
+    - cron: "0 3 * * *"
     - cron: "0 15 * * *"
   workflow_dispatch:
 
@@ -13,6 +15,7 @@ jobs:
       - name: Ping Supabase database
         run: |
           curl --fail --silent --show-error \
+            --retry 6 --retry-delay 20 --retry-all-errors --max-time 30 \
             -X POST "https://rnujcgdffpkhfyvbpzeh.supabase.co/rest/v1/rpc/keepalive" \
             -H "apikey: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}" \
             -H "Content-Type: application/json" \
