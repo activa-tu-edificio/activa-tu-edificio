@@ -234,9 +234,11 @@ textarea{min-height:90px}
 footer a{display:inline-block;padding:10px 0}
 .formwrap>div:first-child p:nth-of-type(2){display:none}
 .opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{padding:10px 12px;font-size:15px}
-.fwa{display:grid!important}.fig{margin-inline:calc(-1 * max(5vw,16px));border-radius:0;height:300px;margin-top:24px}.door span{font-size:13px}}
+.fwa{display:grid!important}.logo{white-space:nowrap}.lang{font-size:0!important;padding:8px 2px!important}.lang::after{content:attr(data-s);font-size:13px}.fig{margin-inline:calc(-1 * max(5vw,16px));border-radius:0;height:300px;margin-top:24px}.door span{font-size:13px}}
 @media(max-width:340px){.opts{grid-template-columns:minmax(0,1fr)}}
 .fwa{display:none;position:fixed;right:16px;bottom:16px;z-index:20;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;place-items:center;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);text-decoration:none}.fwa svg{width:30px;height:30px}
+.wnote{margin:0;padding:10px 12px;border-radius:8px;background:var(--y);color:var(--yink);font-size:14px;line-height:1.4}
+.lang{font-size:14px;font-weight:700;text-decoration:none;color:var(--mute);padding:8px 4px}.lang:hover{color:var(--ink)}
 .hide{display:none!important}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}
 .faq summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -287,7 +289,7 @@ footer a{margin-right:16px}
 <nav class="nav"><div class="wrap">
 <a class="logo" href="#inicio"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="10" height="20" fill="currentColor"/><rect x="15" y="2" width="10" height="24" fill="currentColor"/><rect x="18" y="6" width="4" height="4" fill="#ffe600"/><rect x="6" y="10" width="4" height="4" fill="#ffe600"/></svg>Activa tu Edificio</a>
 <div class="links"><a href="#blog">Blog</a><a href="#planes">Dueños y desarrolladores</a><a href="#sin-exclusiva">Sin exclusiva</a><a href="#iwg">Programa IWG</a><a href="#faq">Preguntas</a></div>
-<a class="btn y" href="#registro">Solicitar revisión</a>
+<a class="lang" id="langsw" href="?lang=en" hreflang="en">English</a><a class="btn y" href="#registro">Solicitar revisión</a>
 </div></nav>
 
 <header class="band hero" id="inicio"><div class="wrap">
@@ -469,7 +471,7 @@ footer a{margin-right:16px}
 <section class="band iwg" id="iwg"><div class="wrap split">
 <div>
 <h2>Programa IWG: convierte tu edificio en oficinas flexibles</h2>
-<p class="mute" style="margin-top:14px;font-size:18px">IWG busca edificios y pisos de oficinas desde 300 m² en todo México para operar bajo sus marcas. La evaluación inicial no tiene costo y no te compromete a nada.</p>
+<p class="mute" style="margin-top:14px;font-size:18px">IWG es la red de espacios de trabajo flexibles más grande del mundo: más de 4,000 centros en más de 120 países, con marcas como Regus, Spaces y HQ. Busca edificios y pisos de oficinas desde 300 m² en todo México para abrir nuevos centros. La evaluación inicial no tiene costo y no te compromete a nada.</p>
 <div class="brands"><span>Regus</span><span>Spaces</span><span>HQ</span><span>Signature</span><span>Open Office</span></div>
 </div>
 <div style="display:grid;gap:14px">
@@ -501,7 +503,7 @@ footer a{margin-right:16px}
 </div>
 <form id="wiz" novalidate>
 <div class="wtop"><span id="wcount">Pregunta 1</span><span id="wpath" class="wpath hide"></span></div>
-<div class="wbar" aria-hidden="true"><i id="wfill"></i></div>
+<div class="wbar" aria-hidden="true"><i id="wfill"></i></div><p class="wnote hide" id="wnote"><b>Oficinas: solo programa IWG.</b> Las oficinas únicamente las evaluamos para IWG; no las promovemos en venta ni renta.</p>
 <div id="wq" class="wq" aria-live="polite"></div>
 <p class="err" id="werr" role="alert"></p>
 <div class="actions wnav" id="wnav"><button type="button" class="btn" id="wback">Atrás</button><button type="submit" class="btn k" id="wnext">Siguiente</button></div>
@@ -594,6 +596,154 @@ footer a{margin-right:16px}
 <form method="dialog"><button class="btn k">Cerrar</button></form></dialog>
 
 <script>
+/* Idioma: inglés si el navegador está en inglés, o con ?lang=en / ?lang=es (se recuerda). */
+const LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');let l=q;try{if(q)localStorage.setItem('ate_lang',q);else l=localStorage.getItem('ate_lang')}catch(e){}l=l||navigator.language||'es';return /^en/i.test(l)?'en':'es'})();
+const L=LANG==='en';
+document.documentElement.lang=LANG;
+const EN={
+"Activa tu Edificio | Vende, renta o activa tu inmueble":"Activa tu Edificio | Sell, rent or activate your property",
+"Blog":"Blog","Dueños y desarrolladores":"Owners & developers","Sin exclusiva":"No exclusivity","Programa IWG":"IWG program","Preguntas":"FAQ",
+"Solicitar revisión":"Request a review",
+"Le encontramos el mejor destino a tu inmueble.":"We find the best future for your property.",
+"Revisamos tu inmueble y le buscamos el camino que más te conviene. Si es un edificio de oficinas, lo evaluamos para el programa IWG. Si es casa, departamento, local, nave o preventa, lo vendemos o rentamos con publicidad pagada por nosotros y solo pagas si se cierra. Sin exclusiva y sin pagos por adelantado, en todo México.":"We review your property and find the path that works best for you. If it is an office building, we evaluate it for the IWG program. If it is a house, apartment, retail space, warehouse or pre-sale, we sell or rent it with advertising paid by us, and you only pay if the deal closes. No exclusivity and no upfront payments, anywhere in Mexico.",
+"Solicitar revisión de mi inmueble":"Request a review of my property",
+"Casa, departamento, local, nave, terreno o preventa":"House, apartment, retail, warehouse, land or pre-sale",
+"Tengo un edificio de oficinas":"I have an office building",
+"Evaluación sin costo para el programa IWG":"Free evaluation for the IWG program",
+"Marketing por resultados":"Results-based marketing",
+"Invertimos en tu inmueble como si fuera nuestro: fotos, video, ficha profesional y anuncios. Si no hay resultado, no pagas.":"We invest in your property as if it were ours: photos, video, a professional listing and ads. No result, no payment.",
+"Publicidad pagada por nosotros":"Advertising paid by us",
+"Anuncios en portales y redes dirigidos a compradores e inquilinos de la región. Tú no pones dinero.":"Ads on portals and social media aimed at buyers and tenants in the region. You don't spend a peso.",
+"Solo nos das permiso":"You just give us permission",
+"Autorizas que publiquemos tu inmueble en nuestras redes. Sin costo y sin compromisos.":"You authorize us to publish your property on our channels. No cost and no commitment.",
+"Qué inmuebles revisamos":"Properties we review",
+"En todo México. Para venta, renta, alianzas con marcas o el programa IWG.":"Anywhere in Mexico. For sale, rent, brand partnerships or the IWG program.",
+"Anteriores":"Previous","Siguientes":"Next",
+"Vendido":"Sold","Vendida":"Sold","Rentado":"Rented","Rentada":"Rented","¡Vendido!":"Sold!",
+"Torres y preventas":"Towers & pre-sales","Desarrollos con varias unidades":"Developments with multiple units","Solicitar revisión →":"Request a review →",
+"Departamentos":"Apartments","Venta y renta de unidades":"Sale and rental of units",
+"Casas":"Houses","Residencias y casas en fraccionamientos":"Homes and houses in gated communities",
+"Local disponible":"Space available","Se renta":"For rent","Se vende":"For sale",
+"Locales comerciales":"Retail spaces","A pie de calle y en plazas":"Street-level and in shopping centers",
+"Café":"Café","Farmacia":"Pharmacy","Tu marca":"Your brand",
+"Franquicias y cadenas":"Franchises & chains","Presentamos tu local a marcas que buscan crecer":"We present your space to brands looking to grow",
+"Naves y bodegas":"Warehouses & industrial","Industrial y logística":"Industrial and logistics","Industrial o logística":"Industrial or logistics",
+"Terrenos":"Land","Habitacional, comercial e industrial":"Residential, commercial and industrial",
+"Oficinas":"Offices","Solo para el programa IWG":"Only for the IWG program","Evaluar para IWG →":"Evaluate for IWG →",
+"Así trabajamos tu inmueble":"How we work your property",
+"Nos das permiso de publicar":"You give us permission to publish","Producimos fotos y video":"We produce photos and video","Lo anunciamos en nuestras redes":"We advertise it on our channels","Te presentamos a los interesados":"We introduce you to interested buyers","Se cierra y solo entonces pagas":"It closes, and only then you pay",
+"Permiso de publicación":"Publishing permission","Hola, ¿sigue disponible?":"Hi, is it still available?","¿Puedo visitarlo el sábado?":"Can I visit on Saturday?","Me interesa mucho 👍":"I'm very interested 👍","3 interesados":"3 interested buyers","registrados por escrito":"registered in writing",
+"Tú solo nos das permiso de publicar tu inmueble. Nosotros producimos las fotos, el video y los anuncios en nuestras redes, y los dirigimos a quien de verdad compra o renta en tu zona.":"You just give us permission to publish your property. We produce the photos, the video and the ads on our channels, and we target the people who actually buy or rent in your area.",
+"Tu parte":"Your part","Darnos permiso de publicar":"Give us permission to publish","Costo para ti":"Cost to you","Fotos, video y anuncios":"Photos, video and ads","Por nuestra cuenta":"On us","Comisión":"Commission","Solo si cierras con un comprador nuestro":"Only if you close with a buyer we bring",
+"Así encontramos compradores":"How we find buyers",
+"Publicamos donde está tu comprador: en tu ciudad, en todo México y en el extranjero. Investigamos quién compra y usamos inteligencia artificial para llegarle.":"We advertise wherever your buyer is: in your city, across Mexico and abroad. We research who is buying and use artificial intelligence to reach them.",
+"Canadá":"Canada","EE.UU.":"USA","Tu ciudad":"Your city","Todo México":"All of Mexico",
+"Tu ciudad, México y el extranjero":"Your city, Mexico and abroad","Te buscamos comprador cerca y lejos":"We find you buyers near and far",
+"Empezamos donde está la mayoría de compradores: tu ciudad y tu zona. Además anunciamos en otras ciudades de México y entre mexicanos en Estados Unidos y Canadá que compran para invertir o regresar.":"We start where most buyers are: your city and your area. We also advertise in other Mexican cities and to Mexicans in the United States and Canada who buy to invest or to come home.",
+"Leer artículo":"Read article",
+"Cuando revisamos tu inmueble, primero pensamos quién lo compraría. Casi siempre es alguien de la misma ciudad o de la zona, y ahí concentramos la mayor parte de la publicidad. Otras veces es alguien de otra ciudad del país, alguien que trabaja en Chicago, Houston o Toronto y quiere su casa en México, o un gerente que llega a trabajar a una planta en Querétaro, Monterrey o el Bajío.":"When we review your property, we first think about who would buy it. Most of the time it is someone from the same city or area, and that is where we focus most of the advertising. Other times it is someone from another Mexican city, someone working in Chicago, Houston or Toronto who wants a home in Mexico, or a manager relocating to a plant in Querétaro, Monterrey or the Bajío region.",
+"Con esa respuesta repartimos los anuncios entre tu ciudad, el resto del país y el extranjero, en español y en inglés, con fotos y video pensados también para quien no puede venir a verlo de inmediato. Así tu inmueble llega a todos los compradores posibles, no solo a los que pasan por la calle.":"With that answer we split the ads between your city, the rest of the country and abroad, in Spanish and English, with photos and video designed for people who can't visit right away. That way your property reaches every possible buyer, not just those who walk by.",
+"IA":"AI","Inteligencia artificial":"Artificial intelligence","Usamos la IA para llegar al comprador correcto":"We use AI to reach the right buyer",
+"La inteligencia artificial nos ayuda a encontrar quién busca un inmueble como el tuyo, a escribir anuncios que funcionan y a responder rápido a cada interesado.":"Artificial intelligence helps us find who is looking for a property like yours, write ads that work and reply quickly to every lead.",
+"Un buen anuncio mostrado a la persona equivocada es dinero tirado. Usamos herramientas de inteligencia artificial para analizar qué tipo de comprador encaja con tu inmueble, en qué zonas y países está y qué le interesa ver.":"A good ad shown to the wrong person is money wasted. We use AI tools to analyze which buyer fits your property, which areas and countries they are in and what they want to see.",
+"También la usamos para escribir y probar distintas versiones de cada anuncio, traducirlas al inglés y contestar las preguntas de los interesados a cualquier hora. Las decisiones importantes las toma siempre una persona de nuestro equipo; la IA nos ayuda a hacerlo más rápido y mejor.":"We also use it to write and test different versions of each ad, translate them into English and answer buyers' questions at any hour. Important decisions are always made by a person on our team; AI helps us do it faster and better.",
+"Investigación":"Research","Antes de publicar, investigamos":"Before publishing, we research",
+"Revisamos precios de la zona, qué se está vendiendo y quién está buscando. Por eso solo trabajamos con inmuebles que sabemos que podemos mover.":"We review local prices, what is selling and who is looking. That's why we only take properties we know we can move.",
+"Un inmueble con precio fuera de mercado puede pasar meses sin una sola visita seria. Antes de invertir en publicidad, comparamos tu inmueble con lo que se ofrece y se vende cerca, y vemos cuánta gente está buscando algo así.":"A property priced above market can go months without a single serious visit. Before investing in advertising, we compare your property with what is offered and sold nearby, and see how many people are looking for something similar.",
+"Si el precio está bien, arrancamos. Si no, te decimos con números qué precio le daría más posibilidades. Así nuestra publicidad trabaja sobre algo que de verdad se puede cerrar.":"If the price is right, we start. If not, we show you with numbers which price would give it better chances. That way our advertising works on something that can actually close.",
+"Sin mensualidades. Pagas solo si se cierra.":"No monthly fees. You only pay if it closes.",
+"Nosotros pagamos la publicidad de tu inmueble o proyecto. No pagas nada por anunciarlo: la comisión se cobra únicamente cuando se firma la venta o la renta con un comprador que te presentamos.":"We pay for the advertising of your property or project. You pay nothing to list it: the commission is charged only when the sale or lease is signed with a buyer we introduced.",
+"Venta y preventa":"Sale & pre-sale","Casas, departamentos, naves, locales, terrenos y unidades de torres en preventa.":"Houses, apartments, warehouses, retail, land and pre-sale tower units.",
+"por anunciar":"to list","Comisión de mercado, solo al cierre de la venta. Sin pagos por adelantado.":"Market-rate commission, only when the sale closes. No upfront payments.",
+"Ficha profesional con fotos y datos técnicos":"Professional listing with photos and specs","Publicidad en portales y redes, pagada por nosotros":"Ads on portals and social media, paid by us","Te presentamos a los compradores interesados":"We introduce you to interested buyers","Registro por escrito de cada comprador presentado":"Written record of every buyer we introduce","Sin costo y sin compromisos para ti":"No cost and no commitment for you",
+"Renta":"Rent","Naves, bodegas, locales, casas y departamentos.":"Warehouses, retail, houses and apartments.",
+"Comisión de mercado, solo al firmar el contrato de renta. Sin pagos por adelantado.":"Market-rate commission, only when the lease is signed. No upfront payments.",
+"Todo lo incluido en venta":"Everything included in sale","Sin costo si no se renta":"No cost if it doesn't rent",
+"Sin exclusiva: puedes trabajar con quien quieras. Antes de promover firmamos un contrato de comisión sencillo; si el comprador no viene de nosotros, no nos debes nada.":"No exclusivity: you can work with anyone. Before promoting, we sign a simple commission agreement; if the buyer doesn't come from us, you owe us nothing.",
+"Sin exclusiva. Pagas solo si el comprador es nuestro.":"No exclusivity. You only pay if the buyer is ours.",
+"Puedes seguir trabajando con quien quieras. Nosotros ponemos la publicidad, atendemos a cada interesado y te avisamos por escrito de cada comprador que te presentamos.":"You can keep working with whoever you want. We provide the advertising, handle every lead and notify you in writing of each buyer we introduce.",
+"Exclusiva":"Exclusivity","No se pide":"Not required","Los pagamos nosotros":"Paid by us","Cada comprador presentado":"Each buyer introduced","Registrado por escrito":"Registered in writing","Tu compromiso":"Your commitment","Ninguno":"None","Si otro trae al comprador":"If someone else brings the buyer","No nos debes nada":"You owe us nothing",
+"Programa IWG: convierte tu edificio en oficinas flexibles":"IWG program: turn your building into flexible offices",
+"IWG es la red de espacios de trabajo flexibles más grande del mundo: más de 4,000 centros en más de 120 países, con marcas como Regus, Spaces y HQ. Busca edificios y pisos de oficinas desde 300 m² en todo México para abrir nuevos centros. La evaluación inicial no tiene costo y no te compromete a nada.":"IWG is the world's largest flexible workspace network: more than 4,000 centers in over 120 countries, with brands such as Regus, Spaces and HQ. It is looking for office buildings and floors from 300 m² across Mexico to open new centers. The initial evaluation is free and carries no commitment.",
+"Tamaño":"Size","Desde 300 m²":"From 300 m²","Ubicación":"Location","Tipo":"Type","Edificios, pisos, coworkings":"Buildings, floors, coworkings","Evaluación":"Evaluation","Sin costo":"Free",
+"Evaluar mi edificio para IWG":"Evaluate my building for IWG",
+"Las oficinas se evalúan únicamente para el programa IWG. Casas, locales, naves y otros inmuebles se revisan para venta o renta.":"Offices are evaluated only for the IWG program. Houses, retail, warehouses and other properties are reviewed for sale or rent.",
+"Cómo funciona":"How it works","Solicitas revisión":"You request a review","Dirección, metros y tipo de inmueble. Dos minutos.":"Address, size and property type. Two minutes.",
+"Revisamos y decidimos":"We review and decide","Ubicación, precio, estado y papeles. Te decimos si entramos y cómo lo vamos a promover.":"Location, price, condition and paperwork. We tell you if we take it on and how we'll promote it.",
+"Autorizas y publicamos":"You authorize, we publish","Firmas el permiso de publicación y hacemos fotos, video y anuncios en nuestras redes.":"You sign the publishing permission and we make photos, video and ads on our channels.",
+"Te presentamos compradores":"We introduce buyers","Cuando alguien quiere comprar o rentar, te lo presentamos por escrito.":"When someone wants to buy or rent, we introduce them to you in writing.",
+"Cuéntanos de tu inmueble":"Tell us about your property",
+"Unas preguntas rápidas, una por una, según el tipo de inmueble. Al final nos lo mandas por WhatsApp y te contestamos más rápido.":"A few quick questions, one at a time, based on your property type. At the end you send it to us on WhatsApp and we reply faster.",
+"Las oficinas se evalúan únicamente para el programa IWG. Casas, departamentos, torres, locales, naves y terrenos, para venta o renta con nuestra publicidad.":"Offices are evaluated only for the IWG program. Houses, apartments, towers, retail, warehouses and land are for sale or rent with our advertising.",
+"Tus datos se usan solo para evaluar y presentar tu inmueble, según el":"Your information is used only to evaluate and present your property, as described in our",
+"aviso de privacidad":"privacy notice","términos y condiciones":"terms and conditions",
+"Pregunta 1":"Question 1","Venta y renta":"Sale & rent","Oficinas: solo programa IWG.":"Offices: IWG program only.",
+"Las oficinas únicamente las evaluamos para IWG; no las promovemos en venta ni renta.":"We evaluate offices only for IWG; we don't promote them for sale or rent.",
+"Atrás":"Back","Siguiente":"Next",
+"Preguntas frecuentes":"Frequently asked questions",
+"¿Cuánto cobran y cuándo?":"How much do you charge, and when?",
+"Una comisión de mercado, solo al cierre. El monto queda por escrito en el permiso de publicación antes de empezar. No hay mensualidades ni pagos por anunciar. Si no se vende o renta con un comprador nuestro, no pagas nada.":"A market-rate commission, only at closing. The amount is set in writing in the publishing permission before we start. No monthly fees and no listing fees. If it isn't sold or rented to a buyer we bring, you pay nothing.",
+"¿Aceptan cualquier inmueble?":"Do you accept any property?",
+"No. Revisamos cada solicitud: ubicación, precio frente al mercado, estado del inmueble y que los papeles estén en regla. Trabajamos solo con los que sabemos que podemos vender o rentar, para que tu inmueble y nuestra publicidad valgan la pena.":"No. We review every request: location, price versus market, condition and that the paperwork is in order. We only take properties we know we can sell or rent, so your property and our advertising are worth it.",
+"¿Tengo que darles exclusiva?":"Do I have to give you exclusivity?",
+"No. Puedes anunciar tu inmueble por tu cuenta o con otros asesores. Solo nos pagas si el comprador o inquilino que cierra es uno que nosotros te presentamos.":"No. You can advertise your property yourself or with other agents. You only pay us if the buyer or tenant who closes is one we introduced.",
+"¿Cómo sé qué comprador es de ustedes?":"How do I know which buyer is yours?",
+"Antes de cada visita te mandamos por escrito el nombre del interesado y la fecha. Ese registro es la base de la comisión; si alguien no está registrado por nosotros, no es nuestro.":"Before each visit we send you the buyer's name and the date in writing. That record is the basis for the commission; if someone isn't registered by us, they aren't ours.",
+"¿Y si tengo oficinas?":"What if I have offices?",
+"Las oficinas se evalúan únicamente para el programa IWG: en el formulario eliges \"Oficinas\" y tu solicitud va directo a esa evaluación. No las promovemos para venta o renta por nuestra cuenta.":"Offices are evaluated only for the IWG program: choose \"Offices\" in the form and your request goes straight to that evaluation. We don't promote offices for sale or rent ourselves.",
+"¿Activa tu Edificio es parte de IWG?":"Is Activa tu Edificio part of IWG?",
+"No. Es un canal independiente, autorizado para recibir y presentar oportunidades al programa de expansión de IWG. Las marcas pertenecen a sus dueños.":"No. It is an independent channel, authorized to receive and present opportunities to IWG's expansion program. The brands belong to their owners.",
+"¿En qué ciudades trabajan?":"Which cities do you cover?",
+"En todo México. Revisamos inmuebles en cualquier ciudad del país, y el programa IWG también recibe edificios de oficinas en todo México.":"All of Mexico. We review properties in any city in the country, and the IWG program also accepts office buildings anywhere in Mexico.",
+"¿Firmo algo?":"Do I sign anything?",
+"Solo un permiso para publicar tu inmueble en nuestras redes, sin exclusiva. Ahí también queda la comisión: si un comprador que te presentamos compra o renta en los siguientes 12 meses, se paga aunque se cierre directo.":"Only a permission to publish your property on our channels, with no exclusivity. It also sets the commission: if a buyer we introduced buys or rents within the next 12 months, it is payable even if the deal closes directly.",
+"¿Prefieres hablarlo?":"Prefer to talk?","Escríbenos por WhatsApp y te respondemos el mismo día hábil.":"Message us on WhatsApp and we'll reply the same business day.",
+"Aviso de privacidad":"Privacy notice","Términos y condiciones":"Terms and conditions",
+"IWG, Regus, Spaces, HQ, Signature y Open Office son marcas de sus dueños y se mencionan con autorización.":"IWG, Regus, Spaces, HQ, Signature and Open Office are trademarks of their respective owners and are mentioned with permission.",
+"Video animado: así trabajamos tu inmueble":"Animated video: how we work your property","Siguiente paso":"Next step","Escríbenos por WhatsApp":"Message us on WhatsApp",
+/* Formulario */
+"Torre de departamentos":"Apartment tower","Desarrollo o preventa":"Development or pre-sale","Departamento":"Apartment","Casa":"House","Local comercial":"Retail space","Nave o bodega":"Warehouse","Terreno":"Land",
+"¿Qué tipo de inmueble tienes?":"What type of property do you have?","Preventa":"Pre-sale","Venta":"Sale",
+"¿En qué ciudad y colonia está?":"Which city and neighborhood is it in?","Ej. Colonia del Valle, Monterrey":"E.g. Colonia del Valle, Monterrey",
+"¿Cuántos m² de oficinas hay disponibles?":"How many m² of office space are available?","IWG busca espacios desde 300 m².":"IWG looks for spaces from 300 m².",
+"¿En cuántos niveles o pisos?":"On how many levels or floors?","¿Tiene estacionamiento?":"Does it have parking?","Sí, propio":"Yes, its own","Sí, compartido":"Yes, shared","No":"No",
+"¿Desde cuándo está disponible?":"When is it available?","De inmediato":"Immediately","En 3 meses":"In 3 months","En 6 meses":"In 6 months","Más adelante o en obra":"Later or under construction",
+"¿Cuántas unidades tienes disponibles?":"How many units are available?","¿En qué etapa está el desarrollo?":"What stage is the development in?","En proyecto":"Planning","En construcción":"Under construction","Terminado":"Completed",
+"¿En qué rango está el precio por unidad?":"What is the price range per unit?","Menos de $2 millones":"Under MXN 2 million","$2 a $4 millones":"MXN 2–4 million","$4 a $8 millones":"MXN 4–8 million","Más de $8 millones":"Over MXN 8 million",
+"¿Qué amenidades tiene?":"What amenities does it have?","Elige todas las que apliquen.":"Choose all that apply.","Alberca":"Pool","Gimnasio":"Gym","Roof garden":"Roof garden","Seguridad 24 h":"24-h security","Áreas verdes":"Green areas","Ninguna":"None",
+"¿Cuántas recámaras tiene?":"How many bedrooms?","4 o más":"4 or more","¿Cuántos baños?":"How many bathrooms?","3 o más":"3 or more",
+"¿Cuántos m² tiene el departamento?":"How many m² is the apartment?","¿Cuántos cajones de estacionamiento?":"How many parking spaces?",
+"¿Cuántos m² de terreno?":"How many m² of land?","¿Y cuántos m² de construcción?":"And how many m² of construction?",
+"¿Cuántos m² tiene el local?":"How many m² is the retail space?","¿Dónde está el local?":"Where is the space located?","A pie de calle":"Street level","En esquina":"On a corner","En plaza comercial":"In a shopping center","Dentro de un edificio":"Inside a building",
+"¿Qué negocio había antes?":"What business was there before?","Opcional. Nos ayuda a saber a quién ofrecerlo.":"Optional. It helps us know who to offer it to.","Ej. Cafetería, farmacia, nunca se ha usado":"E.g. café, pharmacy, never used",
+"¿Cuántos m² tiene la nave o bodega?":"How many m² is the warehouse?","¿Qué altura libre tiene?":"What is the clear height?","Menos de 6 m":"Under 6 m","6 a 9 m":"6 to 9 m","9 a 12 m":"9 to 12 m","Más de 12 m":"Over 12 m",
+"¿Cuántos andenes de carga?":"How many loading docks?","1 a 2":"1 to 2","3 a 5":"3 to 5","6 o más":"6 or more","¿Está dentro de un parque industrial?":"Is it inside an industrial park?","Sí":"Yes",
+"¿Cuántos m² tiene el terreno?":"How many m² is the land?","¿Qué uso de suelo tiene?":"What is the zoning?","Habitacional":"Residential","Comercial":"Commercial","Industrial":"Industrial","Mixto":"Mixed use","No sé":"Not sure",
+"¿Tiene agua, luz y drenaje?":"Does it have water, power and sewage?","Sí, todos":"Yes, all","Algunos":"Some",
+"¿Cuánto esperas de renta al mes?":"How much monthly rent do you expect?","¿En cuánto lo quieres vender?":"What price do you want to sell for?",
+"Solo el número, en pesos mexicanos. Opcional: si no lo sabes, te ayudamos a definirlo con datos de la zona.":"Just the number, in Mexican pesos. Optional: if you're not sure, we'll help you set it with local market data.",
+"¿Cuál es tu relación con el inmueble?":"What is your relationship to the property?","Propietario":"Owner","Desarrollador":"Developer","Operador de coworking":"Coworking operator","Asesor o broker":"Agent or broker","Otro":"Other",
+"¿A quién le respondemos?":"Who should we reply to?","Revisa y envíalo por WhatsApp":"Review and send it via WhatsApp",
+"Operación":"Operation","m² de oficinas":"Office m²","Niveles":"Floors","Estacionamiento":"Parking","Disponible":"Available","Unidades":"Units","Etapa":"Stage","Precio por unidad":"Price per unit","Amenidades":"Amenities","Recámaras":"Bedrooms","Baños":"Bathrooms","m² de terreno":"Land m²","m² de construcción":"Built m²","Tipo de ubicación":"Location type","Giro anterior":"Previous business","Altura libre":"Clear height","Andenes":"Loading docks","Parque industrial":"Industrial park","Uso de suelo":"Zoning","Servicios":"Utilities","Renta esperada":"Expected rent","Precio esperado":"Expected price","Relación":"Relationship",
+"Nombre":"Name","Ana López":"Ana López","10 dígitos":"10 digits","Contacto":"Contact",
+"Enviar por WhatsApp":"Send via WhatsApp","Prefiero que me contacten":"I'd rather you contact me","WhatsApp se abre con tu información ya escrita; solo presiona Enviar.":"WhatsApp opens with your information already filled in; just tap Send.",
+"Escribe un número.":"Enter a number.","Escribe tu respuesta.":"Enter your answer.","Elige una opción.":"Choose an option.","Elige al menos una opción.":"Choose at least one option.",
+"nombre":"name","WhatsApp de 10 dígitos":"10-digit WhatsApp number","aceptar el aviso":"accept the notice",
+"Se abrió WhatsApp con tu información. Si no lo enviaste, escríbenos al 81 3864 3612.":"WhatsApp opened with your information. If you didn't send it, message us at +52 81 3864 3612.",
+"Recibimos tus datos. Te escribimos por WhatsApp para revisar tu inmueble.":"We received your details. We'll message you on WhatsApp to review your property.",
+"Registrar otro inmueble":"Register another property","Enviando...":"Sending...","No se pudo enviar. Intenta de nuevo o usa el botón de WhatsApp.":"Could not send. Try again or use the WhatsApp button.",
+"Listo":"Done","Último paso":"Last step",
+"Hola, quiero registrar mi inmueble para el programa IWG.":"Hi, I'd like to register my property for the IWG program."
+};
+const tr=s=>{if(!L||s==null)return s;const k=String(s).trim().replace(/\s+/g,' ');if(EN[k]!=null)return EN[k];
+let m;if(m=k.match(/^¿Qué quieres hacer con tu (.+)\?$/))return `What do you want to do with your ${(EN[m[1].charAt(0).toUpperCase()+m[1].slice(1)]||m[1]).toLowerCase()}?`;
+if(m=k.match(/^(\$[\d,]+) MXN al mes$/))return m[1]+' MXN per month';
+return s};
+const trDom=root=>{if(!L)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return !p||p.closest('script,style,dialog,#wq')||!n.nodeValue.trim()?2:1}});const ns=[];let n;while(n=w.nextNode())ns.push(n);
+ns.forEach(n=>{const v=n.nodeValue,k=v.trim().replace(/\s+/g,' '),t=EN[k];if(t!=null)n.nodeValue=v.replace(v.trim(),t)});
+root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e=>['placeholder','aria-label','title'].forEach(a=>{const v=e.getAttribute(a);if(v&&EN[v.trim()]!=null)e.setAttribute(a,EN[v.trim()])}))};
+</script>
+<script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SK='var(--con2)',B='var(--con)',K='var(--ink)',G='var(--glass)',Y='#ffe600',T='var(--tree)';
@@ -646,7 +796,7 @@ o+=`<rect class="cy shade" width="${W}" height="${street}" fill="#0b1026" opacit
 o+=lit.map(([a,b,hh])=>`<rect class="cy win" style="animation-delay:${((hh?0:.4)+rnd()*1.6).toFixed(2)}s" x="${a.toFixed(1)}" y="${b.toFixed(1)}" width="7" height="10" fill="#ffe600" opacity="0"/>`).join('');
 o+=`<filter id="lg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(cw*.35).toFixed(1)}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><g class="cy ltrg" filter="url(#lg)">${ltr}</g>`;
 const sw=Math.max(80,Math.min(96,hw-20)),sx=hw?hx+(hw-sw)/2:W/2-sw/2,sy=Math.max(4,(hw?hy:H*.2)-34);
-o+=`<g class="cy sign" opacity="0"><rect x="${sx}" y="${sy}" width="${sw}" height="26" rx="3" fill="#ffe600"/><text x="${sx+sw/2}" y="${sy+18}" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="15" font-weight="800" fill="#1a1700">Vendido</text></g>`;
+o+=`<g class="cy sign" opacity="0"><rect x="${sx}" y="${sy}" width="${sw}" height="26" rx="3" fill="#ffe600"/><text x="${sx+sw/2}" y="${sy+18}" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="15" font-weight="800" fill="#1a1700">${tr('Vendido')}</text></g>`;
 o+=`<rect y="${street}" width="${W}" height="26" fill="#2b2b2b"/>`;for(let k=0;k<W;k+=44)o+=`<rect x="${k}" y="${street+12}" width="22" height="2" fill="#e9e7e0" opacity=".7"/>`;
 const car=(c,d,dl,yy,flip)=>`<g class="car" style="animation-duration:${d}s;animation-delay:-${dl}s${flip?';animation-direction:reverse':''}"><rect x="0" y="${yy}" width="40" height="11" rx="3" fill="${c}"/><rect x="8" y="${yy-7}" width="22" height="8" rx="2" fill="${c}"/><rect x="11" y="${yy-5}" width="7" height="5" fill="#cfe3ec"/><rect x="20" y="${yy-5}" width="7" height="5" fill="#cfe3ec"/><circle cx="9" cy="${yy+11}" r="3.5" fill="#111"/><circle cx="31" cy="${yy+11}" r="3.5" fill="#111"/><polygon class="cy beam" points="${flip?'0':'40'},${yy+3} ${flip?'-40':'80'},${yy-2} ${flip?'-40':'80'},${yy+12}" fill="#ffe600" opacity="0"/></g>`;
 o+=car('#ffe600',9,2,street+4,0)+car('#121212',12,7,street+4,0)+car('#e9e7e0',10,4,street+9,1);
@@ -658,9 +808,9 @@ const $=id=>document.getElementById(id);
 (()=>{const st=document.getElementById('story');if(!st)return;const scs=[...st.querySelectorAll('.sc')],bars=[...st.querySelectorAll('.sbars i')];
 const T=[['Nos das permiso de publicar','Firmas un permiso sencillo, sin exclusiva y sin pagar nada.'],['Producimos fotos y video','Vamos a tu inmueble y lo grabamos como se merece, por nuestra cuenta.'],['Lo anunciamos en nuestras redes','Pagamos la publicidad y la dirigimos a quien de verdad compra o renta.'],['Te presentamos a los interesados','Cada interesado te llega registrado por escrito, con fecha.'],['Se cierra y solo entonces pagas','Comisión de mercado al cierre. Si no se vende o renta, no pagas nada.']];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,DUR=RM?6000:4200;let si=-1,tm=null,vis=false;
-const count=()=>{const el=st.querySelector('.s3-count');if(RM){el.textContent='+12,480 vistas';return}const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1800);el.textContent='+'+Math.round(12480*k*(2-k)).toLocaleString('es-MX')+' vistas';if(k<1&&si===2)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const count=()=>{const el=st.querySelector('.s3-count');if(RM){el.textContent='+12,480'+(L?' views':' vistas');return}const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1800);el.textContent='+'+Math.round(12480*k*(2-k)).toLocaleString('es-MX')+(L?' views':' vistas');if(k<1&&si===2)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const show=i=>{si=(i+scs.length)%scs.length;scs.forEach((s,k)=>s.classList.toggle('on',k===si));bars.forEach((b,k)=>{b.classList.toggle('done',k<si);b.classList.remove('on')});void bars[si].offsetWidth;bars[si].classList.add('on');
-document.getElementById('snum').textContent=`Paso ${si+1} de ${scs.length}`;document.getElementById('stit').textContent=T[si][0];if(si===2)count();clearTimeout(tm);if(vis)tm=setTimeout(()=>show(si+1),DUR)};
+document.getElementById('snum').textContent=L?`Step ${si+1} of ${scs.length}`:`Paso ${si+1} de ${scs.length}`;document.getElementById('stit').textContent=tr(T[si][0]);if(si===2)count();clearTimeout(tm);if(vis)tm=setTimeout(()=>show(si+1),DUR)};
 const stage=document.getElementById('stage');stage.addEventListener('click',()=>show(si+1));stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(si+1)}});
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)show(si<0?0:si);else clearTimeout(tm)},{threshold:.35}).observe(st);
 show(0)})();
@@ -672,7 +822,7 @@ const saveLead=()=>{if(A._saved)return A._saved;const num=v=>{const n=Number(Str
 const lead={status:'Nuevo',channel:iwg(A)?'IWG':'Venta y renta',operation:iwg(A)?'Programa IWG':(A.op||null),property_type:tn(A.tipo),relationship:A.rel,contact_name:A.nom,phone:A.tel,city:A.ciudad||null,sqm:num(A.of_m2||A.de_m2||A.lo_m2||A.na_m2||A.te_m2||A.ca_con),details:det,utm_source:utm('utm_source'),utm_medium:utm('utm_medium'),utm_campaign:utm('utm_campaign'),utm_content:utm('utm_content'),utm_term:utm('utm_term'),referrer:document.referrer||null,landing_url:location.href};
 A._saved=fetch(`${SUPABASE_URL}/rest/v1/leads`,{method:'POST',keepalive:true,headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(lead)}).then(r=>{if(!r.ok)throw new Error(r.status);if(typeof fbq==='function')fbq('track','Lead');if(typeof gtag==='function')gtag('event','generate_lead');return true}).catch(e=>{console.error(e);A._saved=null;return false});return A._saved};
 const hx=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TT=[['oficinas','Oficinas','Edificio o pisos de oficinas'],['torre','Torre de departamentos','Desarrollo o preventa'],['depto','Departamento',''],['casa','Casa',''],['local','Local comercial',''],['nave','Nave o bodega','Industrial o logística'],['terreno','Terreno','']];
+const TT=[['oficinas','Oficinas','Solo para el programa IWG'],['torre','Torre de departamentos','Desarrollo o preventa'],['depto','Departamento',''],['casa','Casa',''],['local','Local comercial',''],['nave','Nave o bodega','Industrial o logística'],['terreno','Terreno','']];
 const tn=v=>(TT.find(t=>t[0]==v)||[])[1]||'';
 const is=(...t)=>a=>t.includes(a.tipo),iwg=a=>a.tipo==='oficinas';
 const ch=arr=>arr.map(x=>[x,x]);
@@ -713,32 +863,32 @@ let A={},cur=0;
 const path=()=>Q.filter(q=>!q.if||q.if(A));
 const tx=(v)=>typeof v==='function'?v(A):v;
 const rows=()=>path().filter(q=>!['contacto','fin'].includes(q.id)&&A[q.id]!==undefined&&A[q.id]!==''&&!(Array.isArray(A[q.id])&&!A[q.id].length)).map(q=>[tx(q.l),q.id==='tipo'?tn(A.tipo):Array.isArray(A[q.id])?A[q.id].join(', '):A[q.id]+(q.u?' '+q.u:'')]);
-const waText=()=>[iwg(A)?'Hola, quiero registrar mi inmueble para el programa IWG.':`Hola, quiero que revisen mi inmueble para ${String(A.op||'').toLowerCase()}.`,'',...rows().map(([l,v])=>`${l}: ${v}`),'',`Nombre: ${A.nom}`,`WhatsApp: ${A.tel}`].join('\n');
+const waText=()=>[iwg(A)?tr('Hola, quiero registrar mi inmueble para el programa IWG.'):(L?`Hi, I'd like you to review my property for ${tr(A.op||'').toLowerCase()}.`:`Hola, quiero que revisen mi inmueble para ${String(A.op||'').toLowerCase()}.`),'',...rows().map(([l,v])=>`${tr(l)}: ${tr(v)}`),'',`${tr('Nombre')}: ${A.nom}`,`WhatsApp: ${A.tel}`].join('\n');
 const wq=$('wq');
-const finish=(msg)=>{wq.innerHTML=`<div class="done anim"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="8" fill="#ffe600"/><path d="M16 29l8 8 16-17" fill="none" stroke="#1a1700" stroke-width="4"/></svg><h3>¡Listo, ${hx(A.nom.split(' ')[0])}!</h3><p class="mute">${msg}</p><button type="button" class="btn" id="wagain">Registrar otro inmueble</button></div>`;$('wnav').classList.add('hide');$('wcount').textContent='Listo';$('wfill').style.width='100%';$('wagain').onclick=()=>{A={};cur=0;wrender(true)}};
+const finish=(msg)=>{wq.innerHTML=`<div class="done anim"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="8" fill="#ffe600"/><path d="M16 29l8 8 16-17" fill="none" stroke="#1a1700" stroke-width="4"/></svg><h3>${L?'Done':'¡Listo'}, ${hx(A.nom.split(' ')[0])}!</h3><p class="mute">${tr(msg)}</p><button type="button" class="btn" id="wagain">${tr('Registrar otro inmueble')}</button></div>`;$('wnav').classList.add('hide');$('wcount').textContent=tr('Listo');$('wfill').style.width='100%';$('wagain').onclick=()=>{A={};cur=0;wrender(true)}};
 const wrender=(focus)=>{const P=path(),q=P[cur];$('werr').textContent='';$('wnav').classList.remove('hide');
-$('wcount').textContent=q.k==='review'?'Último paso':A.tipo?`Pregunta ${cur+1} de ${P.length-1}`:'Pregunta 1';
+$('wcount').textContent=q.k==='review'?tr('Último paso'):A.tipo?(L?`Question ${cur+1} of ${P.length-1}`:`Pregunta ${cur+1} de ${P.length-1}`):tr('Pregunta 1');
 $('wfill').style.width=(A.tipo?cur/(P.length-1)*100:4)+'%';
-const pt=$('wpath');pt.classList.toggle('hide',!A.tipo);pt.textContent=iwg(A)?'Programa IWG':'Venta y renta';
+$('wnote').classList.toggle('hide',!iwg(A));const pt=$('wpath');pt.classList.toggle('hide',!A.tipo);pt.textContent=tr(iwg(A)?'Programa IWG':'Venta y renta');
 $('wback').classList.toggle('hide',cur===0);$('wnext').classList.toggle('hide',q.k==='review'||q.k==='choice');
-let h=`<h3>${hx(tx(q.q))}</h3>`+(q.h?`<p class="hint">${hx(q.h)}</p>`:'');
-if(q.k==='choice'||q.k==='multi'){const sel=A[q.id];h+=`<div class="opts">`+q.o(A).map(([v,l,s])=>`<button type="button" class="opt" data-v="${hx(v)}" aria-pressed="${q.k==='multi'?(sel||[]).includes(v):sel===v}">${hx(l)}${s?`<small>${hx(s)}</small>`:''}</button>`).join('')+`</div>`;if(q.k==='choice'&&sel!==undefined)$('wnext').classList.remove('hide')}
+let h=`<h3>${hx(tr(tx(q.q)))}</h3>`+(q.h?`<p class="hint">${hx(tr(q.h))}</p>`:'');
+if(q.k==='choice'||q.k==='multi'){const sel=A[q.id];h+=`<div class="opts">`+q.o(A).map(([v,l,s])=>`<button type="button" class="opt" data-v="${hx(v)}" aria-pressed="${q.k==='multi'?(sel||[]).includes(v):sel===v}">${hx(tr(l))}${s?`<small>${hx(tr(s))}</small>`:''}</button>`).join('')+`</div>`;if(q.k==='choice'&&sel!==undefined)$('wnext').classList.remove('hide')}
 if(q.k==='num')h+=`<div class="inu"><input id="wi" type="number" inputmode="numeric" min="1" value="${hx(A[q.id]??'')}" aria-label="${hx(tx(q.q))}">${q.u?`<span>${q.u}</span>`:''}</div>`;
-if(q.k==='money')h+=`<div class="inu money"><span>$</span><input id="wi" inputmode="numeric" autocomplete="off" value="${hx(A[q.id+'_n']??'')}" placeholder="${A.op==='Renta'?'25,000':'6,000,000'}" aria-label="${hx(tx(q.q))}"><span>MXN${A.op==='Renta'?' / mes':''}</span></div>`;
-if(q.k==='text')h+=`<input id="wi" value="${hx(A[q.id]??'')}" placeholder="${hx(q.ph||'')}" aria-label="${hx(tx(q.q))}">`;
-if(q.k==='contact')h+=`<div style="display:grid;gap:14px;margin-top:16px"><label for="wnom">Nombre<input id="wnom" autocomplete="name" value="${hx(A.nom??'')}" placeholder="Ana López"></label><label for="wtel">WhatsApp<input id="wtel" type="tel" autocomplete="tel" value="${hx(A.tel??'')}" placeholder="10 dígitos"></label><label class="chk" for="wok"><input type="checkbox" id="wok" ${A.ok?'checked':''}><span>${iwg(A)?'Acepto el <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a> y los <a href="#terminos" data-legal="d-terminos">términos y condiciones</a>, y que mis datos se compartan con IWG para evaluar mi inmueble.':'Acepto el <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a> y los <a href="#terminos" data-legal="d-terminos">términos y condiciones</a>, y que se usen mis datos para evaluar y promover mi inmueble.'}</span></label></div>`;
-if(q.k==='review')h+=`<div class="sumry">${rows().map(([l,v])=>`<div><span>${hx(l)}</span><b>${hx(v)}</b></div>`).join('')}<div><span>Contacto</span><b>${hx(A.nom)} · ${hx(A.tel)}</b></div></div><div class="actions" style="margin-top:18px"><a class="btn y wa" id="wsend" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(waText())}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Enviar por WhatsApp</a><button type="button" class="btn" id="wform">Prefiero que me contacten</button></div><p class="hint" style="margin-top:10px">WhatsApp se abre con tu información ya escrita; solo presiona Enviar.</p>`;
+if(q.k==='money')h+=`<div class="inu money"><span>$</span><input id="wi" inputmode="numeric" autocomplete="off" value="${hx(A[q.id+'_n']??'')}" placeholder="${A.op==='Renta'?'25,000':'6,000,000'}" aria-label="${hx(tx(q.q))}"><span>MXN${A.op==='Renta'?(L?' / month':' / mes'):''}</span></div>`;
+if(q.k==='text')h+=`<input id="wi" value="${hx(A[q.id]??'')}" placeholder="${hx(tr(q.ph||''))}" aria-label="${hx(tx(q.q))}">`;
+if(q.k==='contact')h+=`<div style="display:grid;gap:14px;margin-top:16px"><label for="wnom">${tr('Nombre')}<input id="wnom" autocomplete="name" value="${hx(A.nom??'')}" placeholder="Ana López"></label><label for="wtel">WhatsApp<input id="wtel" type="tel" autocomplete="tel" value="${hx(A.tel??'')}" placeholder="${tr('10 dígitos')}"></label><label class="chk" for="wok"><input type="checkbox" id="wok" ${A.ok?'checked':''}><span>${L?(iwg(A)?'I accept the <a href="#aviso" data-legal="d-aviso">privacy notice</a> and the <a href="#terminos" data-legal="d-terminos">terms and conditions</a>, and agree that my information is shared with IWG to evaluate my property.':'I accept the <a href="#aviso" data-legal="d-aviso">privacy notice</a> and the <a href="#terminos" data-legal="d-terminos">terms and conditions</a>, and agree that my information is used to evaluate and promote my property.'):iwg(A)?'Acepto el <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a> y los <a href="#terminos" data-legal="d-terminos">términos y condiciones</a>, y que mis datos se compartan con IWG para evaluar mi inmueble.':'Acepto el <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a> y los <a href="#terminos" data-legal="d-terminos">términos y condiciones</a>, y que se usen mis datos para evaluar y promover mi inmueble.'}</span></label></div>`;
+if(q.k==='review')h+=`<div class="sumry">${rows().map(([l,v])=>`<div><span>${hx(tr(l))}</span><b>${hx(tr(v))}</b></div>`).join('')}<div><span>${tr('Contacto')}</span><b>${hx(A.nom)} · ${hx(A.tel)}</b></div></div><div class="actions" style="margin-top:18px"><a class="btn y wa" id="wsend" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(waText())}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>${tr('Enviar por WhatsApp')}</a><button type="button" class="btn" id="wform">${tr('Prefiero que me contacten')}</button></div><p class="hint" style="margin-top:10px">${tr('WhatsApp se abre con tu información ya escrita; solo presiona Enviar.')}</p>`;
 wq.innerHTML=`<div class="anim">${h}</div>`;
 if(focus){const f=wq.querySelector('input,.opt');f&&f.focus({preventScroll:true})}
-if(q.k==='review'){$('wsend').onclick=()=>{saveLead();setTimeout(()=>finish('Se abrió WhatsApp con tu información. Si no lo enviaste, escríbenos al 81 3864 3612.'),300)};$('wform').onclick=async e=>{e.target.disabled=true;e.target.textContent='Enviando...';const ok=await saveLead();if(ok)finish('Recibimos tus datos. Te escribimos por WhatsApp para revisar tu inmueble.');else{e.target.disabled=false;e.target.textContent='Prefiero que me contacten';$('werr').textContent='No se pudo enviar. Intenta de nuevo o usa el botón de WhatsApp.'}}}};
+if(q.k==='review'){$('wsend').onclick=()=>{saveLead();setTimeout(()=>finish('Se abrió WhatsApp con tu información. Si no lo enviaste, escríbenos al 81 3864 3612.'),300)};$('wform').onclick=async e=>{e.target.disabled=true;e.target.textContent=tr('Enviando...');const ok=await saveLead();if(ok)finish('Recibimos tus datos. Te escribimos por WhatsApp para revisar tu inmueble.');else{e.target.disabled=false;e.target.textContent=tr('Prefiero que me contacten');$('werr').textContent=tr('No se pudo enviar. Intenta de nuevo o usa el botón de WhatsApp.')}}}};
 const valid=()=>{const q=path()[cur];let m='';
 if(q.k==='num'){const v=Number($('wi').value);if(!(v>0))m='Escribe un número.';else A[q.id]=v.toLocaleString('es-MX')}
 if(q.k==='money'){const n=Number($('wi').value.replace(/\D/g,''));A[q.id+'_n']=n?n.toLocaleString('es-MX'):'';A[q.id]=n?'$'+n.toLocaleString('es-MX')+' MXN'+(A.op==='Renta'?' al mes':''):''}
 if(q.k==='text'){const v=$('wi').value.trim();if(!v&&!q.opt)m='Escribe tu respuesta.';A[q.id]=v}
 if(q.k==='choice'&&A[q.id]===undefined)m='Elige una opción.';
 if(q.k==='multi'&&!(A[q.id]||[]).length)m='Elige al menos una opción.';
-if(q.k==='contact'){A.nom=$('wnom').value.trim();A.tel=$('wtel').value.trim();A.ok=$('wok').checked;const f=[];if(!A.nom)f.push('nombre');if(A.tel.replace(/\D/g,'').length<10)f.push('WhatsApp de 10 dígitos');if(!A.ok)f.push('aceptar el aviso');if(f.length)m='Falta: '+f.join(', ')+'.'}
-$('werr').textContent=m;return !m};
+if(q.k==='contact'){A.nom=$('wnom').value.trim();A.tel=$('wtel').value.trim();A.ok=$('wok').checked;const f=[];if(!A.nom)f.push('nombre');if(A.tel.replace(/\D/g,'').length<10)f.push('WhatsApp de 10 dígitos');if(!A.ok)f.push('aceptar el aviso');if(f.length)m=(L?'Missing: ':'Falta: ')+f.map(tr).join(', ')+'.'}
+$('werr').textContent=tr(m);return !m};
 wq.addEventListener('input',e=>{if(e.target.id!=='wi'||path()[cur].k!=='money')return;const n=e.target.value.replace(/\D/g,'').slice(0,12);e.target.value=n?Number(n).toLocaleString('es-MX'):''});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]');if(!a)return;e.preventDefault();const d=$(a.dataset.legal);d.showModal();d.scrollTop=0});
 const go=d=>{if(d>0&&!valid())return;cur=Math.max(0,cur+d);wrender(true)};
@@ -750,6 +900,10 @@ if(q.id==='tipo'&&A.tipo!==v){A={tipo:v}}else A[q.id]=v;wq.querySelectorAll('.op
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#registro"]');if(!a)return;if(a.dataset.t&&A.tipo!==a.dataset.t)A={tipo:a.dataset.t};cur=0;wrender(false)});
 wrender(false);
 }
+(()=>{const sw=document.getElementById('langsw');if(sw){sw.textContent=L?'Español':'English';sw.dataset.s=L?'ES':'EN';sw.href=L?'?lang=es':'?lang=en';sw.hreflang=L?'es':'en'}
+if(!L)return;trDom(document.body);document.title=tr(document.title);const md=document.querySelector('meta[name=description]');if(md)md.content="We sell or rent your property with advertising paid by us and commission only at closing. Offices: free evaluation for the IWG program. All of Mexico.";
+document.querySelectorAll('dialog.legal h2').forEach(h=>h.insertAdjacentHTML('afterend','<p class="upd"><b>This document is available in Spanish only. The Spanish version is the legally binding one.</b></p>'));
+document.querySelectorAll('dialog.legal form button').forEach(b=>b.textContent='Close')})();
 </script>
 <a class="fwa" href="https://wa.me/528138643612?text=Hola%2C%20quiero%20que%20revisen%20mi%20inmueble" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 </body>
