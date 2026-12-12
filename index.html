@@ -74,7 +74,7 @@ p{margin:0}
 @keyframes k-night{0%,36%{opacity:0}50%,82%{opacity:1}94%,100%{opacity:0}}
 @keyframes k-shade{0%,34%{opacity:0}50%,82%{opacity:.72}94%,100%{opacity:0}}
 @keyframes k-win{0%,40%{opacity:0}46%,84%{opacity:1}90%,100%{opacity:0}}
-@keyframes k-sign{0%,56%{opacity:0}60%,84%{opacity:1}88%,100%{opacity:0}}
+@keyframes k-sign{0%,70%{opacity:0}73%,84%{opacity:1}88%,100%{opacity:0}}
 @keyframes k-beam{0%,42%{opacity:0}50%,82%{opacity:.45}90%,100%{opacity:0}}
 @keyframes k-sun{0%{transform:translateY(0);opacity:1}46%{transform:translateY(var(--sy));opacity:1}47%,88%{transform:translateY(var(--sy));opacity:0}92%{transform:translateY(calc(var(--sy) * .5));opacity:1}100%{transform:translateY(0);opacity:1}}
 @keyframes k-car{from{transform:translateX(-80px)}to{transform:translateX(var(--w))}}
@@ -777,8 +777,9 @@ let st='';for(let k=0;k<Math.round(W/14);k++)st+=`<circle cx="${(rnd()*W).toFixe
 o+=`<g class="cy night" opacity="0">${st}<circle cx="${W*.16}" cy="${H*.16}" r="16" fill="#f4f1e6"/><circle cx="${W*.16+7}" cy="${H*.16-4}" r="14" fill="#0b0f26"/></g>`;
 o+=`<circle class="cy sun" cx="${W*.8}" cy="${H*.2}" r="${Math.min(34,H*.09)}" fill="#ffe600"/>`;
 let x=-10;while(x<W){const w=40+rnd()*60,h=H*(.25+rnd()*.35);o+=`<rect x="${x}" y="${street-h}" width="${w}" height="${h}" fill="#bdbab1" opacity=".75"/>`;x+=w+4}
-const LN=L?['FOR SALE','SOLD']:['SE VENDE','VENDIDO'],cols=Math.max(...LN.map(l=>l.length*6-1));
-const cw=Math.min(11,W*.88/cols,street*.74/(16*1.3)),ch=cw*1.3,bw=cols*cw,bh=16*ch,bx=(W-bw)/2,by=Math.max(street*.12,Math.min(street*.3,street-18-bh));
+const SEG=[[L?'FOR SALE':'SE VENDE',1.1],['>',.3],['#',.5],['>',.3],[L?'SOLD':'VENDIDO',1.1]],glW=c=>c==='#'?7:5,segW=t=>[...t].reduce((a,c)=>a+glW(c)+1,-1),SGAP=3;
+const oneW=SEG.reduce((a,[t])=>a+segW(t)+SGAP,-SGAP),LNS=Math.min(8,W*.9/oneW)>=5.5?[[0,1,2,3,4]]:[[0],[1,2,3],[4]],lnW=l=>l.reduce((a,i)=>a+segW(SEG[i][0])+SGAP,-SGAP),cols=Math.max(...LNS.map(lnW)),ROWS=LNS.length*9-2;
+const cw=Math.min(8,W*.88/cols,street*.74/(ROWS*1.3)),ch=cw*1.3,bw=cols*cw,bh=ROWS*ch,bx=(W-bw)/2,by=Math.max(street*.12,Math.min(street*.3,street-18-bh));
 const inBox=(px,py)=>px>bx-16&&px<bx+bw+16&&py>by-8&&py<by+bh+4;
 x=-20;let i=0,dw='';const lit=[],bld=[];const hero=Math.floor(W/2);let hx=0,hy=0,hw=0;const tones=['#d3d1ca','#c2c0b8','#b0aea5'];
 while(x<W){let w=70+rnd()*90,h=(street)*(.36+rnd()*.5);const isHero=x<hero&&x+w>hero;if(isHero){w=Math.max(w,130);h=street*.9;hx=x;hy=street-h;hw=w}
@@ -788,9 +789,10 @@ o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${tones[i%3]}"/><re
 for(let wy=y+16;wy<street-14;wy+=20)for(let wx=x+10;wx<x+w-sh-8;wx+=15){const wr=`<rect x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="7" height="10" fill="#eef2f3" opacity=".75"/>`;if(inBox(wx+3,wy+5)){dw+=wr;continue}o+=wr;if(isHero?rnd()<.6:rnd()<.25)lit.push([wx,wy,isHero])}
 x+=w+(rnd()<.5||(x<bx+bw+6&&x+w>bx-6)?0:6);i++}
 const F={S:'01111100001000001110000010000111110',N:'10001110011010110011100011000110001',R:'11110100011000111110101001001010001',L:'10000100001000010000100001000011111',A:'01110100011000111111100011000110001',C:'01111100001000010000100001000001111',T:'11111001000010000100001000010000100',I:'01110001000010000100001000010001110',V:'10001100011000110001100010101000100',U:'10001100011000110001100011000101110',E:'11111100001000011110100001000011111',D:'11110100011000110001100011000111110',F:'11111100001000011110100001000010000',O:'01110100011000110001100011000101110',' ':'0'.repeat(35)};
-const on=new Map();LN.forEach((l,li)=>{const off=Math.round((cols-(l.length*6-1))/2),px=[];[...l].forEach((c,ci)=>{const g=F[c];for(let r=0;r<7;r++)for(let k=0;k<5;k++)if(g[r*5+k]==='1')px.push((li*9+r)+','+(off+ci*6+k))});for(let j=px.length-1;j>0;j--){const q=Math.floor(rnd()*(j+1));[px[j],px[q]]=[px[q],px[j]]}px.forEach((p,j)=>on.set(p,.05+li*1.9+j/px.length*1.6))});
+const GL={'>':['00000','00100','00010','11111','00010','00100','00000'].join(''),'#':['0000111','0000101','1110111','1010111','1110111','1110111','1110111'].join('')},glyF=c=>{const g=F[c]||GL[c],w=glW(c);return [...Array(7)].map((_,r)=>g.slice(r*w,r*w+w))};
+const on=new Map();let t0=.05;const sst=[];SEG.forEach((x,i)=>{sst[i]=t0;t0+=x[1]+.12});LNS.forEach((ln,li)=>{let x=Math.round((cols-lnW(ln))/2);ln.forEach(si=>{const [txt,dur]=SEG[si],px=[];[...txt].forEach(c=>{if(c!==' '){const g=glyF(c);for(let r=0;r<7;r++)for(let k=0;k<g[r].length;k++)if(g[r][k]==='1')px.push((li*9+r)+','+(x+k))}x+=glW(c)+1});x+=SGAP-1;for(let j=px.length-1;j>0;j--){const q=Math.floor(rnd()*(j+1));[px[j],px[q]]=[px[q],px[j]]}px.forEach((p,j)=>on.set(p,sst[si]+j/px.length*dur))})});
 let grid='',ltr='';const ww=cw*.66,wh=ch*.7;
-for(let r=0;r<16;r++)for(let c=0;c<cols;c++){const px=bx+c*cw,py=by+r*ch;grid+=`<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${ww.toFixed(1)}" height="${wh.toFixed(1)}" fill="#eef2f3" opacity=".75"/>`;const L=on.get(r+','+c);if(L)ltr+=`<rect class="cy ltr" style="animation-delay:${L.toFixed(2)}s" x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${ww.toFixed(1)}" height="${wh.toFixed(1)}" fill="#ffe600" opacity="0"/>`}
+for(let r=0;r<ROWS;r++)for(let c=0;c<cols;c++){const px=bx+c*cw,py=by+r*ch;grid+=`<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${ww.toFixed(1)}" height="${wh.toFixed(1)}" fill="#eef2f3" opacity=".75"/>`;const L=on.get(r+','+c);if(L)ltr+=`<rect class="cy ltr" style="animation-delay:${L.toFixed(2)}s" x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${ww.toFixed(1)}" height="${wh.toFixed(1)}" fill="#ffe600" opacity="0"/>`}
 o+=`<g class="cy dayw">${dw}</g><g class="cy ltrg">${grid}</g>`;
 o+=`<rect class="cy shade" width="${W}" height="${street}" fill="#0b1026" opacity="0"/>`;
 o+=lit.map(([a,b,hh])=>`<rect class="cy win" style="animation-delay:${((hh?0:.4)+rnd()*1.6).toFixed(2)}s" x="${a.toFixed(1)}" y="${b.toFixed(1)}" width="7" height="10" fill="#ffe600" opacity="0"/>`).join('');
