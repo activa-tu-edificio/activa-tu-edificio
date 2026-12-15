@@ -1,10 +1,10 @@
 /* Activa tu Edificio · extensión del dashboard
-   Agrega: filtro IWG / Venta y renta, etiqueta de canal y operación en la tabla,
+   Agrega: filtro IWG / Venta y renta / Brokers, etiqueta de canal y operación en la tabla,
    y las respuestas del formulario nuevo (columna details) en la ficha del prospecto. */
 (function(){
   const css=document.createElement("style");
   css.textContent=`.chan{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
-.chan.iwg{background:#ffe600;color:#1a1700}.chan.vr{background:#121212;color:#fff}
+.chan.iwg{background:#ffe600;color:#1a1700}.chan.vr{background:#121212;color:#fff}.chan.bk{background:#2b5cff;color:#fff}
 .chan small{font-weight:500;opacity:.85}`;
   document.head.appendChild(css);
 
@@ -12,7 +12,7 @@
   if(src&&!document.getElementById("filterchannel")){
     const sel=document.createElement("select");
     sel.id="filterchannel";sel.className=src.className;sel.setAttribute("aria-label","Canal");
-    sel.innerHTML='<option value="">Todos los canales</option><option value="IWG">Programa IWG</option><option value="Venta y renta">Venta y renta</option>';
+    sel.innerHTML='<option value="">Todos los canales</option><option value="IWG">Programa IWG</option><option value="Venta y renta">Venta y renta</option><option value="Brokers">Brokers</option>';
     src.insertAdjacentElement("afterend",sel);
     sel.addEventListener("change",()=>filters());
   }
@@ -28,7 +28,7 @@
       if(!x) return;
       const td=tr.children[2];
       const chan=x.channel||"IWG";
-      if(td) td.insertAdjacentHTML("beforeend",`<br><span class="chan ${chan==="IWG"?"iwg":"vr"}">${esc(chan)}${x.operation&&x.operation!=="Programa IWG"?` <small>· ${esc(x.operation)}</small>`:""}</span>`);
+      if(td) td.insertAdjacentHTML("beforeend",`<br><span class="chan ${chan==="IWG"?"iwg":chan==="Brokers"?"bk":"vr"}">${esc(chan)}${x.operation&&x.operation!=="Programa IWG"?` <small>· ${esc(x.operation)}</small>`:""}</span>`);
       if(x.sqm==null&&tr.children[3]) tr.children[3].textContent="—";
     });
   };

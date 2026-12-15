@@ -285,10 +285,9 @@ footer a{margin-right:16px}
 </head>
 <body>
 
-
 <nav class="nav"><div class="wrap">
 <a class="logo" href="#inicio"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="10" height="20" fill="currentColor"/><rect x="15" y="2" width="10" height="24" fill="currentColor"/><rect x="18" y="6" width="4" height="4" fill="#ffe600"/><rect x="6" y="10" width="4" height="4" fill="#ffe600"/></svg>Activa tu Edificio</a>
-<div class="links"><a href="#blog">Blog</a><a href="#planes">Dueños y desarrolladores</a><a href="#sin-exclusiva">Sin exclusiva</a><a href="#iwg">Programa IWG</a><a href="#faq">Preguntas</a></div>
+<div class="links"><a href="#blog">Blog</a><a href="#planes">Dueños y desarrolladores</a><a href="#sin-exclusiva">Sin exclusiva</a><a href="#iwg">Programa IWG</a><a href="#brokers">Brokers</a><a href="#faq">Preguntas</a></div>
 <a class="lang" id="langsw" href="?lang=en" hreflang="en">English</a><a class="btn y" href="#registro">Solicitar revisión</a>
 </div></nav>
 
@@ -301,6 +300,7 @@ footer a{margin-right:16px}
 <div class="doors">
 <a class="door main" href="#registro"><div><b>Solicitar revisión de mi inmueble</b><span>Casa, departamento, local, nave, terreno o preventa</span></div><span class="ar" aria-hidden="true">→</span></a>
 <a class="door" href="#registro" data-t="oficinas"><div><b>Tengo un edificio de oficinas</b><span>Evaluación sin costo para el programa IWG</span></div><span class="ar" aria-hidden="true">→</span></a>
+<a class="door" href="#brokers"><div><b>Soy broker</b><span>Trae al dueño y cobra cuando se vende</span></div><span class="ar" aria-hidden="true">→</span></a>
 </div>
 </div>
 <div class="fig" aria-hidden="true"><svg id="city"></svg></div>
@@ -494,6 +494,45 @@ footer a{margin-right:16px}
 </div>
 </div></section>
 
+<style>
+.bk{background:#121212;color:#f4f3ef}.bk .mute{color:#bdbbb2}.bk ol{margin:26px 0;padding:0;list-style:none;display:grid;gap:16px;counter-reset:b}.bk li{counter-increment:b;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start}.bk li::before{content:counter(b);width:36px;height:36px;border-radius:6px;background:#ffe600;color:#1a1700;font-weight:800;display:grid;place-items:center}.bk li b{display:block;font-size:18px}
+.bkp{background:#fff;color:#121212;border-radius:12px;padding:clamp(18px,2.6vw,26px);display:grid;gap:16px}.bkt{display:flex;justify-content:space-between;align-items:center;gap:10px}.bkt h3{font-size:22px;margin:0}.bkt small{color:#55544f;font-size:14px}
+.bkh{border:1.5px solid #d3d1c7;border-radius:10px;padding:14px 16px;display:grid;gap:8px}.bkh p{margin:0;color:#55544f;font-size:15px}.bkh strong{font-size:17px}.bkh div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.bkh i{font-style:normal;font-weight:700;font-size:14px;padding:4px 10px;border-radius:4px;background:#efefec}.bkh i.y{background:#ffe600;color:#1a1700}
+.bkp[hidden],.bkf [hidden]{display:none}.bkf{color-scheme:light;scroll-margin-top:90px}.bkf h3{font-size:24px;margin:0}.bkf p{margin:0;color:#55544f}.bkf form#bkf:not([hidden]){display:grid;gap:14px;border:0;padding:0;background:none;border-radius:0;box-shadow:none}.bkf label.l{display:grid;gap:5px;font-weight:700;font-size:15px}.bkf input:not([type=checkbox]):not([type=radio]){width:100%;min-height:48px;margin:0;padding:0 14px;border:1.5px solid #b9b7ad;border-radius:6px;background:#fff;color:#121212;font:400 16px "Hanken Grotesk",sans-serif}
+.bkf fieldset{border:0;margin:0;padding:0;min-width:0}.bkf legend{padding:0 0 6px;font-weight:700;font-size:15px}.bkr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bkr label{position:relative}.bkr input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.bkr span{display:grid;place-items:center;min-height:48px;border:1.5px solid #b9b7ad;border-radius:6px;font-weight:600}.bkr input:checked+span{background:#ffe600;border-color:#ffe600;color:#1a1700}.bkr input:focus-visible+span{outline:3px solid #2b6cff;outline-offset:2px}
+.bkf .c{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15px;color:#55544f;cursor:pointer}.bkf .c input{width:20px;height:20px;margin:2px 0 0;accent-color:#121212}.bkf .c a{color:#121212}.bkf .e{color:#b3261e;font-weight:600}.bkf .e:empty{display:none}.bkf .btn{border-color:#ffe600}.bkf .btn:disabled{opacity:.6}
+</style>
+<section class="band bk" id="brokers"><div class="wrap split">
+<div>
+<h2>¿Eres broker? Trae al dueño y nosotros buscamos al comprador.</h2>
+<ol>
+<li><div><b>Registras el inmueble</b><span class="mute">Queda a tu nombre mientras siga publicado.</span></div></li>
+<li><div><b>Lo revisamos y pagamos la publicidad</b><span class="mute">Atendemos a todos los interesados. Tú no gastas en anuncios.</span></div></li>
+<li><div><b>Cobras cuando se vende</b><span class="mute">Ganas por traer al dueño, y más si también muestras el inmueble y das seguimiento hasta la firma.</span></div></li>
+</ol>
+<button type="button" class="btn y" id="bkgo" aria-expanded="false" aria-controls="bkform">Quiero ser broker de la red</button>
+</div>
+<div class="bkp" id="bkdemo" role="img" aria-label="Ejemplo del panel de un broker con tres inmuebles y el estado de cada uno">
+<div class="bkt"><h3>Mis inmuebles</h3><small>Panel de ejemplo</small></div>
+<div class="bkh"><div><strong>Casa en Jardines del Moral</strong><i class="y">Visita el sábado</i></div><p>2 visitas hechas. La próxima es a las 11:00.</p></div>
+<div class="bkh"><div><strong>Local en el Centro</strong><i>Publicado</i></div><p>Anuncios activos. Aún sin visitas.</p></div>
+<div class="bkh"><div><strong>Terreno en Lomas</strong><i>En revisión</i></div><p>Te avisamos cuando esté aceptado.</p></div>
+</div>
+<div class="bkp bkf" id="bkform" hidden>
+<form id="bkf" novalidate>
+<div><h3>Únete como broker</h3><p style="margin-top:6px">Te escribimos por WhatsApp para explicarte cómo funciona y cuánto ganas.</p></div>
+<label class="l" for="bkn">Nombre y apellido<input id="bkn" autocomplete="name" placeholder="Ej. Juan Pérez"></label>
+<label class="l" for="bkt">WhatsApp<input id="bkt" type="tel" autocomplete="tel" placeholder="10 dígitos"></label>
+<label class="l" for="bkc">Ciudad o zona donde trabajas<input id="bkc" autocomplete="address-level2" placeholder="Ej. León, Guanajuato"></label>
+<fieldset><legend>¿Ya tienes un inmueble para proponer?</legend><div class="bkr"><label><input type="radio" name="bki" value="Sí"><span>Sí</span></label><label><input type="radio" name="bki" value="Todavía no"><span>Todavía no</span></label></div></fieldset>
+<label class="c" for="bkok"><input type="checkbox" id="bkok"><span id="bkoktx">Acepto el <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a> y que usen mis datos para revisar mi solicitud como broker.</span></label>
+<p class="e" id="bke" role="alert"></p>
+<button type="submit" class="btn y" id="bks">Enviar solicitud</button>
+</form>
+<div id="bkdone" hidden tabindex="-1"><h3 id="bkdt"></h3><p id="bkdp" style="margin-top:8px"></p></div>
+</div>
+</div></section>
+
 <section class="band con" id="registro"><div class="wrap formwrap">
 <div>
 <h2>Cuéntanos de tu inmueble</h2>
@@ -536,44 +575,54 @@ footer a{margin-right:16px}
 <div><a href="/aviso-privacidad.html" data-legal="d-aviso">Aviso de privacidad</a><a href="/terminos-condiciones.html" data-legal="d-terminos">Términos y condiciones</a><br><span style="font-size:13px">IWG, Regus, Spaces, HQ, Signature y Open Office son marcas de sus dueños y se mencionan con autorización.</span></div>
 </div></footer>
 <dialog class="legal" id="d-aviso" aria-labelledby="d-aviso-t"><h2 id="d-aviso-t" tabindex="-1" autofocus>Aviso de privacidad integral</h2>
-<p class="upd">Última actualización: 10 de diciembre de 2026</p>
+<p class="upd">Última actualización: 15 de diciembre de 2026</p>
+<p>Este aviso aplica a dueños de inmuebles, compradores o arrendatarios interesados y brokers que colaboran con Activa tu Edificio.</p>
 <h3>1. Responsable</h3>
 <p>Bassam Asmar, persona física que opera el sitio y la marca Activa tu Edificio (en adelante, “el Responsable”), con domicilio en Blvd. José María Morelos 807, Col. Los Murales, C.P. 37219, León de los Aldama, Guanajuato, México, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y demás normativa aplicable.</p>
 <h3>2. Datos que recabamos</h3>
-<p>A través del formulario del sitio y de WhatsApp recabamos:</p>
-<ul><li>Identificación y contacto: nombre y número de WhatsApp.</li><li>Datos del inmueble: tipo, ubicación (dirección del inmueble), superficie, características, precio o renta esperados y tu relación con el inmueble (propietario, desarrollador, asesor u otro).</li><li>Datos de navegación: dirección IP, tipo de navegador y páginas visitadas, mediante cookies y tecnologías similares (ver punto 7).</li></ul>
-<p>No recabamos datos personales sensibles ni datos financieros o bancarios a través del sitio.</p>
+<p>Recabamos datos por el sitio, los formularios de nuestros anuncios en Meta, WhatsApp, la plataforma y los documentos que firmes.</p>
+<ul><li><b>Dueño o desarrollador:</b> nombre, WhatsApp, correo, dirección y características del inmueble, precio o renta esperados y tu relación con él. Si firmas una autorización: domicilio, RFC, identificación oficial, estado civil, régimen matrimonial y documentos del inmueble.</li><li><b>Comprador o arrendatario:</b> nombre, WhatsApp, inmueble que buscas, presupuesto, forma de pago, visitas, comentarios y ofertas. Si la operación avanza: identificación oficial, RFC, domicilio y ocupación.</li><li><b>Broker:</b> nombre, WhatsApp, ciudad o zona de trabajo y si tienes un inmueble para proponer. Si firmas un contrato: correo, domicilio, RFC, identificación oficial, acreditación, datos para facturar y pagarte, y tu actividad en la plataforma.</li><li><b>Visitante del sitio:</b> dirección IP, tipo de navegador y páginas visitadas, mediante cookies y tecnologías similares (ver punto 7).</li></ul>
+<p>El precio, el presupuesto, la forma de pago, los documentos del inmueble y los datos para pagarte son financieros o patrimoniales. Los usamos con tu consentimiento expreso o cuando son necesarios para cumplir un contrato contigo. <b>No recabamos datos personales sensibles.</b></p>
+<p>Si un broker nos da tus datos, debe tener tu permiso. Te enviamos este aviso en nuestro primer mensaje, y puedes pedirnos que los eliminemos.</p>
 <h3>3. Finalidades</h3>
 <p><b>Finalidades necesarias</b> (sin ellas no podemos atender tu solicitud):</p>
-<ul><li>Evaluar tu inmueble y decidir si podemos promoverlo.</li><li>Contactarte por WhatsApp para dar seguimiento a tu solicitud.</li><li>En caso de que lo autorices por escrito, elaborar y publicar anuncios de tu inmueble y presentarte compradores o arrendatarios interesados.</li><li>Llevar el registro de los interesados que te presentamos, como base para la comisión acordada.</li><li>Si registras oficinas, evaluar tu inmueble para el programa de expansión de IWG.</li><li>Cumplir obligaciones legales y atender requerimientos de autoridades.</li></ul>
+<ul><li><b>Dueños:</b> evaluar tu inmueble y decidir si podemos promoverlo; publicar anuncios si lo autorizas por escrito; presentarte interesados, organizar visitas y enviarte ofertas.</li><li><b>Compradores y arrendatarios:</b> atender tu solicitud, mostrarte inmuebles, organizar visitas y presentar tus ofertas al dueño.</li><li><b>Brokers:</b> revisar tu solicitud, celebrar y cumplir el contrato, registrar los inmuebles que propongas, asignarte visitas y pagarte tu comisión.</li><li><b>Oficinas:</b> evaluar tu inmueble para el programa de expansión de IWG.</li><li><b>Todos:</b> contactarte para dar seguimiento; llevar el registro de presentaciones, visitas y ofertas como base de la comisión; identificarte y presentar los avisos que exige la ley antilavado; cumplir otras obligaciones legales y atender requerimientos de autoridades.</li></ul>
 <p><b>Finalidades adicionales</b> (no son necesarias para el servicio):</p>
 <ul><li>Enviarte por WhatsApp información sobre oportunidades y novedades inmobiliarias.</li><li>Medir y mejorar nuestro sitio y nuestras campañas de publicidad.</li></ul>
-<p>Si no deseas que usemos tus datos para las finalidades adicionales, puedes indicarlo en cualquier momento por WhatsApp al 81 3864 3612. Tu negativa no afectará la atención de tu solicitud.</p>
-<h3>4. Transferencias</h3>
-<ul><li><b>IWG y sus empresas afiliadas</b>: solo si registras oficinas, compartimos los datos de tu inmueble y tus datos de contacto con IWG para que evalúe tu inmueble para su programa de expansión. Al aceptar este aviso en la ruta de oficinas, consientes esta transferencia.</li><li><b>Autoridades competentes</b>: cuando la ley lo exija.</li></ul>
-<p>No vendemos ni compartimos tus datos con otros terceros para sus propios fines.</p>
+<p>Las finalidades adicionales requieren tu consentimiento. Si no las quieres, dínoslo en cualquier momento por WhatsApp al 81 3864 3612. Tu negativa no afectará la atención de tu solicitud. Por ese mismo medio puedes pedir que limitemos el uso o la divulgación de tus datos.</p>
+<h3>4. Con quién compartimos tus datos</h3>
+<p>Compartimos solo lo necesario para cada operación:</p>
+<ul><li><b>Broker de nuestra red asignado a una visita</b>, para mostrar el inmueble y dar seguimiento. Del comprador: nombre, qué busca, presupuesto y forma de pago, sin su teléfono. Del dueño: nombre, dirección del inmueble y horario.</li><li><b>Dueño del inmueble</b>, para confirmar visitas y decidir sobre ofertas. Del comprador: nombre, horario de la visita, forma de pago, comentarios y ofertas. Del broker: nombre.</li><li><b>Comprador</b>, para visitar el inmueble y ofertar. Del inmueble: lo que el dueño autorizó publicar y la dirección para la visita. De quien lo muestra: nombre.</li><li><b>IWG y sus empresas afiliadas</b>, para evaluar tu inmueble para su programa de expansión: datos del inmueble y de contacto, solo si registras oficinas.</li><li><b>Notarías</b>, para formalizar la operación: datos de las partes y del inmueble, si la operación avanza.</li><li><b>Autoridades competentes</b>: lo que la ley exija.</li></ul>
+<p><b>Tu aceptación:</b> al marcar la casilla del formulario o firmar un documento con nosotros, aceptas que compartamos tus datos como se indica en este punto. Si no aceptas, no marques la casilla y escríbenos por WhatsApp; puede que no logremos organizar visitas o presentar tu inmueble. Los datos necesarios para cumplir un contrato contigo o exigidos por la ley pueden compartirse sin ese permiso.</p>
+<p>Los brokers tratan los datos de los compradores por cuenta nuestra y se obligan por contrato a usarlos solo para la operación asignada. Quien recibe tus datos debe respetar este aviso.</p>
+<p>No vendemos tus datos ni los compartimos con otros terceros para sus propios fines.</p>
 <h3>5. Proveedores de servicios</h3>
-<p>Usamos servicios de terceros que pueden tratar datos por cuenta nuestra, como WhatsApp (Meta) para la comunicación, y Meta y Google para publicidad y medición del sitio. Estos proveedores tratan los datos conforme a nuestras instrucciones y a sus propias políticas de privacidad.</p>
+<p>Usamos proveedores que pueden tratar datos por cuenta nuestra: WhatsApp (Meta) para la comunicación; Meta y Google para formularios, publicidad y medición; y Supabase para guardar las solicitudes. Algunos pueden guardar los datos fuera de México. Tratan los datos conforme a nuestras instrucciones y a sus propias políticas de privacidad.</p>
 <h3>6. Derechos ARCO y revocación del consentimiento</h3>
 <p>Tienes derecho a Acceder a tus datos, Rectificarlos, Cancelarlos u Oponerte a su uso (derechos ARCO), así como a revocar tu consentimiento y limitar el uso o divulgación de tus datos.</p>
-<p>Para ejercerlos, envía tu solicitud por WhatsApp al <b>81 3864 3612</b> con: tu nombre, el derecho que deseas ejercer, una descripción clara de los datos involucrados y una copia de tu identificación oficial (o la de tu representante, con el documento que acredite la representación).</p>
-<p>Te responderemos en un plazo máximo de 20 días hábiles contados desde que recibamos tu solicitud completa y, si procede, la haremos efectiva dentro de los 15 días hábiles siguientes. La revocación no tendrá efectos retroactivos ni sobre obligaciones ya contraídas, como el registro de interesados presentados.</p>
+<p>Bassam Asmar atiende estas solicitudes. Envía la tuya por WhatsApp al <b>81 3864 3612</b> con:</p>
+<ul><li>tu nombre y un medio para responderte;</li><li>el derecho que deseas ejercer;</li><li>una descripción clara de los datos involucrados y, si pides una corrección, el documento que la respalde;</li><li>una copia de tu identificación oficial, o la de tu representante con el documento que acredite la representación.</li></ul>
+<p>El trámite es gratuito. Te responderemos en un plazo máximo de 20 días hábiles desde que recibamos tu solicitud y, si procede, la haremos efectiva en los 15 días hábiles siguientes. Estos plazos pueden ampliarse una sola vez por un periodo igual si el caso lo justifica.</p>
+<p>Puedes revocar tu consentimiento por el mismo medio. La revocación no tiene efectos retroactivos ni cancela obligaciones ya contraídas, como el registro de interesados presentados.</p>
 <h3>7. Cookies y tecnologías similares</h3>
 <p>El sitio puede usar cookies propias y de terceros (como Meta y Google) para que funcione correctamente, medir visitas y mostrar anuncios relacionados. Puedes desactivarlas o borrarlas desde la configuración de tu navegador; algunas funciones del sitio podrían verse afectadas.</p>
 <h3>8. Conservación</h3>
-<p>Conservamos tus datos mientras sean necesarios para las finalidades descritas y durante los plazos que exijan las leyes aplicables o los acuerdos firmados contigo. Después los eliminamos de forma segura.</p>
+<p>Conservamos tus datos solo mientras sean necesarios para las finalidades descritas:</p>
+<ul><li><b>Registro de presentaciones y visitas:</b> al menos los 12 meses de protección de la comisión.</li><li><b>Documentos de operaciones sujetas a la ley antilavado:</b> 10 años desde la operación.</li><li><b>Otros contratos y facturas:</b> el plazo que exija la ley.</li></ul>
+<p>Después bloqueamos los datos durante el plazo en que pueda haber reclamaciones y los eliminamos de forma segura. Si una falla de seguridad te afecta de forma importante, te avisaremos de inmediato.</p>
 <h3>9. Cambios a este aviso</h3>
-<p>Podemos modificar este aviso. La versión vigente siempre estará publicada en este sitio con su fecha de actualización.</p>
+<p>La versión vigente siempre estará publicada en activatuedificio.com con su fecha de actualización. Si cambiamos para qué usamos tus datos o con quién los compartimos, te avisaremos por WhatsApp y te pediremos un nuevo consentimiento cuando la ley lo exija.</p>
 <h3>10. Autoridad</h3>
-<p>Si consideras que tu derecho a la protección de datos ha sido vulnerado, puedes acudir a la autoridad competente en materia de protección de datos personales.</p>
+<p>Si consideras que tu derecho a la protección de datos ha sido vulnerado, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno del Gobierno de México.</p>
 <form method="dialog"><button class="btn k">Cerrar</button></form></dialog>
 <dialog class="legal" id="d-terminos" aria-labelledby="d-terminos-t"><h2 id="d-terminos-t" tabindex="-1" autofocus>Términos y condiciones</h2>
-<p class="upd">Última actualización: 10 de diciembre de 2026</p>
+<p class="upd">Última actualización: 15 de diciembre de 2026</p>
 <h3>1. Quiénes somos</h3>
 <p>Este sitio y la marca Activa tu Edificio son operados por Bassam Asmar, persona física con domicilio en Blvd. José María Morelos 807, Col. Los Murales, C.P. 37219, León de los Aldama, Guanajuato, México. Contacto: WhatsApp 81 3864 3612. Al usar el sitio aceptas estos términos.</p>
 <h3>2. Qué ofrece el sitio</h3>
 <p>El sitio permite a propietarios, desarrolladores y asesores solicitar la revisión de un inmueble para: (a) su promoción en venta o renta con publicidad pagada por nosotros, o (b) en el caso de oficinas, su evaluación para el programa de expansión de IWG.</p>
 <h3>3. La solicitud no obliga a nadie</h3>
+<p>Si eres broker, enviar tu solicitud no te hace parte de la red. Para colaborar hace falta que la aceptemos y que ambos firmemos un contrato, donde se fijan la comisión y las reglas.</p>
 <p>Enviar una solicitud no genera ninguna obligación para ti ni para nosotros. Revisamos cada inmueble y decidimos libremente si lo promovemos. No garantizamos que un inmueble se venda, rente o sea aceptado por IWG, ni en qué plazo o precio.</p>
 <h3>4. Venta y renta</h3>
 <ul><li>Publicar y promover tu inmueble no tiene costo para ti.</li><li>Solo promovemos un inmueble después de que firmes un permiso de publicación por escrito. Ese documento fija la comisión, cuándo se paga y el plazo de protección de los interesados que te presentemos.</li><li>La comisión se paga únicamente al cierre de la operación con un comprador o arrendatario presentado por nosotros, en los términos del permiso firmado.</li><li>No pedimos exclusiva: puedes seguir ofreciendo tu inmueble por tu cuenta o con otros.</li><li>Ante cualquier diferencia entre estos términos y el permiso de publicación firmado, prevalece el permiso firmado.</li></ul>
@@ -608,6 +657,7 @@ const EN={
 "Revisamos tu inmueble y le buscamos el camino que más te conviene. Si es un edificio de oficinas, lo evaluamos para el programa IWG. Si es casa, departamento, local, nave o preventa, lo vendemos o rentamos con publicidad pagada por nosotros y solo pagas si se cierra. Sin exclusiva y sin pagos por adelantado, en todo México.":"We review your property and find the path that works best for you. If it is an office building, we evaluate it for the IWG program. If it is a house, apartment, retail space, warehouse or pre-sale, we sell or rent it with advertising paid by us, and you only pay if the deal closes. No exclusivity and no upfront payments, anywhere in Mexico.",
 "Solicitar revisión de mi inmueble":"Request a review of my property",
 "Casa, departamento, local, nave, terreno o preventa":"House, apartment, retail, warehouse, land or pre-sale",
+"Brokers":"Brokers","Únete como broker":"Join as a broker","Te escribimos por WhatsApp para explicarte cómo funciona y cuánto ganas.":"We’ll message you on WhatsApp to explain how it works and how much you earn.","Nombre y apellido":"Full name","Ej. Juan Pérez":"E.g. Juan Pérez","Ciudad o zona donde trabajas":"City or area where you work","¿Ya tienes un inmueble para proponer?":"Do you already have a property to propose?","Todavía no":"Not yet","Enviar solicitud":"Send request","Recibimos tu solicitud. Te escribimos por WhatsApp.":"We got your request. We’ll message you on WhatsApp.","Vista previa: esta solicitud no se guardó.":"Preview: this request was not saved.","No se pudo enviar. Intenta de nuevo o escríbenos al 81 3864 3612.":"It couldn’t be sent. Try again or message us at +52 81 3864 3612.","nombre y apellido":"full name","ciudad o zona":"city or area","si ya tienes un inmueble":"whether you have a property","Soy broker":"I’m a broker","Trae al dueño y cobra cuando se vende":"Bring the owner and get paid when it sells","¿Eres broker? Trae al dueño y nosotros buscamos al comprador.":"Are you a broker? Bring the owner and we’ll find the buyer.","Registras el inmueble":"You register the property","Queda a tu nombre mientras siga publicado.":"It stays under your name for as long as it’s listed.","Lo revisamos y pagamos la publicidad":"We review it and pay for the advertising","Atendemos a todos los interesados. Tú no gastas en anuncios.":"We handle every inquiry. You spend nothing on ads.","Cobras cuando se vende":"You get paid when it sells","Ganas por traer al dueño, y más si también muestras el inmueble y das seguimiento hasta la firma.":"You earn for bringing the owner, and more if you also show the property and follow through to closing.","Quiero ser broker de la red":"Join as a broker","Mis inmuebles":"My properties","Panel de ejemplo":"Sample dashboard","Casa en Jardines del Moral":"House in Jardines del Moral","Visita el sábado":"Showing on Saturday","2 visitas hechas. La próxima es a las 11:00.":"2 showings done. The next one is at 11:00 a.m.","Local en el Centro":"Retail space downtown","Publicado":"Listed","Anuncios activos. Aún sin visitas.":"Ads running. No showings yet.","Terreno en Lomas":"Land in Lomas","En revisión":"Under review","Te avisamos cuando esté aceptado.":"We’ll let you know when it’s accepted.","Ejemplo del panel de un broker con tres inmuebles y el estado de cada uno":"Sample broker dashboard with three properties and the status of each one",
 "Tengo un edificio de oficinas":"I have an office building",
 "Evaluación sin costo para el programa IWG":"Free evaluation for the IWG program",
 "Marketing por resultados":"Results-based marketing",
@@ -879,7 +929,7 @@ if(q.k==='num')h+=`<div class="inu"><input id="wi" type="number" inputmode="nume
 if(q.k==='money')h+=`<div class="inu money"><span>$</span><input id="wi" inputmode="numeric" autocomplete="off" value="${hx(A[q.id+'_n']??'')}" placeholder="${A.op==='Renta'?'25,000':'6,000,000'}" aria-label="${hx(tx(q.q))}"><span>MXN${A.op==='Renta'?(L?' / month':' / mes'):''}</span></div>`;
 if(q.k==='text')h+=`<input id="wi" value="${hx(A[q.id]??'')}" placeholder="${hx(tr(q.ph||''))}" aria-label="${hx(tx(q.q))}">`;
 if(q.k==='addr')h+=`<div style="display:grid;gap:14px;margin-top:16px"><div style="display:grid;grid-template-columns:1fr 104px;gap:12px"><label for="wcal">${tr('Calle')}<input id="wcal" autocomplete="address-line1" value="${hx(A.calle??'')}" placeholder="${tr('Ej. Blvd. López Mateos')}"></label><label for="wnum">${tr('Número')}<input id="wnum" value="${hx(A.numero??'')}" placeholder="${tr('Ej. 1520')}"></label></div><label for="wcol">${tr('Colonia')}<input id="wcol" value="${hx(A.colonia??'')}" placeholder="${tr('Ej. Jardines del Moral')}"></label><label for="wciu">${tr('Ciudad y estado')}<input id="wciu" autocomplete="address-level2" value="${hx(A.ciudad??'')}" placeholder="${tr('Ej. León, Guanajuato')}"></label></div>`;
-if(q.k==='contact')h+=`<div style="display:grid;gap:14px;margin-top:16px"><label for="wnom">${tr('Nombre')}<input id="wnom" autocomplete="name" value="${hx(A.nom??'')}" placeholder="Ana López"></label><label for="wtel">WhatsApp<input id="wtel" type="tel" autocomplete="tel" value="${hx(A.tel??'')}" placeholder="${tr('10 dígitos')}"></label><label class="chk" for="wok"><input type="checkbox" id="wok" ${A.ok?'checked':''}><span>${L?(iwg(A)?'I accept the <a href="#aviso" data-legal="d-aviso">privacy notice</a> and the <a href="#terminos" data-legal="d-terminos">terms and conditions</a>, and agree that my information is shared with IWG to evaluate my property.':'I accept the <a href="#aviso" data-legal="d-aviso">privacy notice</a> and the <a href="#terminos" data-legal="d-terminos">terms and conditions</a>, and agree that my information is used to evaluate and promote my property.'):iwg(A)?'Acepto el <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a> y los <a href="#terminos" data-legal="d-terminos">términos y condiciones</a>, y que mis datos se compartan con IWG para evaluar mi inmueble.':'Acepto el <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a> y los <a href="#terminos" data-legal="d-terminos">términos y condiciones</a>, y que se usen mis datos para evaluar y promover mi inmueble.'}</span></label></div>`;
+if(q.k==='contact')h+=`<div style="display:grid;gap:14px;margin-top:16px"><label for="wnom">${tr('Nombre')}<input id="wnom" autocomplete="name" value="${hx(A.nom??'')}" placeholder="Ana López"></label><label for="wtel">WhatsApp<input id="wtel" type="tel" autocomplete="tel" value="${hx(A.tel??'')}" placeholder="${tr('10 dígitos')}"></label><label class="chk" for="wok"><input type="checkbox" id="wok" ${A.ok?'checked':''}><span>${L?(iwg(A)?'I accept the <a href="#aviso" data-legal="d-aviso">privacy notice</a> and the <a href="#terminos" data-legal="d-terminos">terms and conditions</a>, and agree that my information is shared with IWG to evaluate my property.':'I accept the <a href="#aviso" data-legal="d-aviso">privacy notice</a> and the <a href="#terminos" data-legal="d-terminos">terms and conditions</a>, and agree that my information, including the price, is used and shared as described there to evaluate and promote my property.'):iwg(A)?'Acepto el <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a> y los <a href="#terminos" data-legal="d-terminos">términos y condiciones</a>, y que mis datos se compartan con IWG para evaluar mi inmueble.':'Acepto el <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a> y los <a href="#terminos" data-legal="d-terminos">términos y condiciones</a>, y que se usen mis datos, incluido el precio, y se compartan como ahí se indica para evaluar y promover mi inmueble.'}</span></label></div>`;
 if(q.k==='review')h+=`<div class="sumry">${rows().map(([l,v])=>`<div><span>${hx(tr(l))}</span><b>${hx(tr(v))}</b></div>`).join('')}<div><span>${tr('Contacto')}</span><b>${hx(A.nom)} · ${hx(A.tel)}</b></div></div><div class="actions" style="margin-top:18px"><a class="btn y wa" id="wsend" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(waText())}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>${tr('Enviar por WhatsApp')}</a><button type="button" class="btn" id="wform">${tr('Prefiero que me contacten')}</button></div><p class="hint" style="margin-top:10px">${tr('WhatsApp se abre con tu información ya escrita; solo presiona Enviar.')}</p>`;
 wq.innerHTML=`<div class="anim">${h}</div>`;
 if(focus){const f=wq.querySelector('input,.opt');f&&f.focus({preventScroll:true})}
@@ -903,6 +953,15 @@ if(q.k==='multi'){let s=A[q.id]||[];s=s.includes(v)?s.filter(x=>x!==v):v==='Ning
 if(q.id==='tipo'&&A.tipo!==v){A={tipo:v}}else A[q.id]=v;wq.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));setTimeout(()=>go(1),180)});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#registro"]');if(!a)return;if(a.dataset.t&&A.tipo!==a.dataset.t)A={tipo:a.dataset.t};cur=0;wrender(false)});
 wrender(false);
+$('bkgo').onclick=()=>{$('bkdemo').hidden=true;$('bkform').hidden=false;$('bkgo').setAttribute('aria-expanded','true');$('bkform').scrollIntoView({block:'nearest'});const t=$('bkdone').hidden?$('bkn'):$('bkdone');t.focus({preventScroll:true})};
+if(L)$('bkoktx').innerHTML='I accept the <a href="#aviso" data-legal="d-aviso">privacy notice</a> and agree that my information is used to review my broker request.';
+$('bkf').addEventListener('submit',async e=>{e.preventDefault();const g=i=>$(i).value.trim(),n=g('bkn'),t=g('bkt'),c=g('bkc'),r=document.querySelector('input[name=bki]:checked'),m=[];
+if(!n)m.push(['bkn','nombre y apellido']);if(t.replace(/\D/g,'').length<10)m.push(['bkt','WhatsApp de 10 dígitos']);if(!c)m.push(['bkc','ciudad o zona']);if(!r)m.push(['','si ya tienes un inmueble']);if(!$('bkok').checked)m.push(['bkok','aceptar el aviso']);
+$('bke').textContent=m.length?(L?'Missing: ':'Falta: ')+m.map(x=>tr(x[1])).join(', ')+'.':'';if(m.length){const i=m[0][0];(i?$(i):document.querySelector('input[name=bki]')).focus();return}
+const live=/(^|\.)activatuedificio\.com$/.test(location.hostname),b=$('bks');b.disabled=true;b.textContent=tr('Enviando...');let ok=true;
+if(live)ok=await fetch(SUPABASE_URL+'/rest/v1/leads',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status:'Nuevo',channel:'Brokers',operation:'Solicitud de broker',relationship:'Broker',contact_name:n,phone:t,city:c,details:{'¿Tiene inmueble para proponer?':r.value},utm_source:utm('utm_source'),utm_medium:utm('utm_medium'),utm_campaign:utm('utm_campaign'),utm_content:utm('utm_content'),utm_term:utm('utm_term'),referrer:document.referrer||null,landing_url:location.href})}).then(x=>x.ok).catch(()=>false);
+b.disabled=false;b.textContent=tr('Enviar solicitud');if(!ok){$('bke').textContent=tr('No se pudo enviar. Intenta de nuevo o escríbenos al 81 3864 3612.');return}
+$('bkf').hidden=true;$('bkdone').hidden=false;$('bkdt').textContent=(L?'Done, ':'¡Listo, ')+n.split(' ')[0]+'!';$('bkdp').textContent=tr(live?'Recibimos tu solicitud. Te escribimos por WhatsApp.':'Vista previa: esta solicitud no se guardó.');$('bkdone').focus({preventScroll:true})});
 }
 (()=>{const sw=document.getElementById('langsw');if(sw){sw.textContent=L?'Español':'English';sw.dataset.s=L?'ES':'EN';sw.href=L?'?lang=es':'?lang=en';sw.hreflang=L?'es':'en'}
 if(!L)return;trDom(document.body);document.title=tr(document.title);const md=document.querySelector('meta[name=description]');if(md)md.content="We sell or rent your property with advertising paid by us and commission only at closing. Offices: free evaluation for the IWG program. All of Mexico.";
