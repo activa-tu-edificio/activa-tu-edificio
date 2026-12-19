@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>Panel | Activa tu Edificio</title><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
+<title>Panel | Activa tu Edificio</title><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/panel-192.png"><link rel="manifest" href="/panel.webmanifest"><meta name="theme-color" content="#ffe600"><meta name="apple-mobile-web-app-title" content="Activa">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141413);--ink:light-dark(#121212,#f1f0ec);--mute:light-dark(#55544f,#b4b2a9);--con:light-dark(#efefec,#222220);--line:light-dark(#d3d1c7,#3a3a37);--field:light-dark(#8b897f,#77756d);--y:#ffe600;--yink:#1a1700;--bad:light-dark(#b3261e,#ff9d94)}
@@ -15,7 +15,7 @@ header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items
 .user{display:flex;align-items:center;gap:14px;color:var(--mute);font-size:14px;min-width:0}.user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}.btn:hover{background:var(--con)}.btn.y{background:var(--y);border-color:var(--y);color:var(--yink)}.btn.y:hover{background:#f2da00}.btn:disabled{opacity:.6;cursor:default}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:36px 0 24px}.top h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:0;text-wrap:balance}.top p{margin:8px 0 0;color:var(--mute)}.late,td small.late{color:var(--bad);font-weight:700}
-.act{display:flex;gap:10px}
+.act{display:flex;gap:10px;flex-wrap:wrap}
 .stages{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
 .stages button{border:0;border-left:1px solid var(--line);background:var(--bg);padding:14px 14px 12px;text-align:left;display:grid;gap:2px;align-content:space-between;min-height:96px;font-size:14px;line-height:1.2;font-weight:500}.stages button:first-child{border-left:0}.stages b{font-size:32px;line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.stages button:hover{background:var(--con)}.stages button[aria-pressed=true]{background:var(--y);color:var(--yink);font-weight:700}.stages button:focus-visible{outline-offset:-4px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.tools input{flex:1 1 260px;min-width:0}
@@ -36,11 +36,13 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr
 #login{min-height:100dvh;background:var(--y);color:#121212;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);color-scheme:light}
 .lt{padding:clamp(24px,5vw,72px) clamp(24px,5vw,72px) 0;display:flex;flex-direction:column;justify-content:space-between;gap:32px}.lt strong{font-size:clamp(44px,6.4vw,100px);line-height:.94;letter-spacing:-.045em;font-weight:800}.lt svg{width:min(62%,380px);max-height:50dvh;display:block}
 .lf{background:#fff;display:grid;place-items:center;padding:32px 24px}.lf form{width:min(380px,100%);display:grid;gap:16px}.lf h1{font-size:34px;letter-spacing:-.03em;margin:0;line-height:1.1}.lf label{display:grid;gap:6px;font-weight:700}.lf .in{width:100%;font-weight:400;min-height:50px;background:#fff}.lf .btn{min-height:50px;background:#121212;border-color:#121212;color:#fff}.lf .btn:hover{background:#333}.err{color:var(--bad);font-weight:700;margin:0}
+#av{margin:auto;width:min(460px,calc(100% - 32px));border-radius:8px;padding:24px}#av h2{margin:0 0 8px;font-size:26px;letter-spacing:-.025em;line-height:1.15}#av p{margin:0 0 12px}#av ol{margin:0 0 12px;padding-left:22px}#av li{margin:4px 0}#av .da{margin-top:20px}
+.kp{display:flex!important;align-items:center;gap:10px!important;font-weight:500!important}.kp input{width:22px;height:22px;margin:0;accent-color:#121212}
 #toast{inset:auto auto 24px 50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:6px;font-weight:700;width:max-content;max-width:calc(100% - 32px);margin:0;border:0}
 @media(max-width:1000px){.stages{grid-template-columns:repeat(4,minmax(0,1fr))}.stages button:nth-child(5){border-left:0}.stages button:nth-child(n+5){border-top:1px solid var(--line)}}
 @media(max-width:860px){thead{display:none}table,tbody{display:block}table{border-top:1.5px solid var(--ink)}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:18px 0;border-bottom:1px solid var(--line)}td,td:last-child{display:block;padding:0;border:0;text-align:left}td.c1{order:1}td.c4{order:2;text-align:right}td.c2{order:3;grid-column:1/-1}td.c3{order:4;grid-column:1/-1;color:var(--mute)}td.c5{order:5}td.c6{order:6}}
 @media(max-width:700px){#login{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.lt{flex-direction:row;align-items:flex-end;gap:16px;padding:28px 24px 0}.lt strong{font-size:42px;padding-bottom:28px;flex:1}.lt svg{width:104px;flex:none}.lf{place-items:start center}}
-@media(max-width:560px){.user span{display:none}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stages button{min-height:60px;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:center;gap:8px;padding:8px 12px}.stages b{order:2;font-size:24px}.stages button:nth-child(odd){border-left:0}.stages button:nth-child(n+3){border-top:1px solid var(--line)}.act{width:100%}.act .btn{flex:1}.tools select{flex:1 1 40%;min-width:0}.tools input{flex-basis:100%}.dh,.db{padding-left:18px;padding-right:18px}}
+@media(max-width:560px){.user span{display:none}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stages button{min-height:60px;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:center;gap:8px;padding:8px 12px}.stages b{order:2;font-size:24px}.stages button:nth-child(odd){border-left:0}.stages button:nth-child(n+3){border-top:1px solid var(--line)}.act{width:100%}.act .btn{flex:1 1 40%}#avb{flex-basis:100%}.tools select{flex:1 1 40%;min-width:0}.tools input{flex-basis:100%}.dh,.db{padding-left:18px;padding-right:18px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="3 2 22 24"><path d="M3 6h10v20H3zM15 2h10v24H15z" fill="currentColor"/><path d="M18 6h4v4h-4zM6 10h4v4H6z" fill="#ffe600"/></symbol></svg>
 
@@ -49,18 +51,20 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr
 <div class="lf"><form id="lf"><h1>Entra a tu panel</h1>
 <label for="le">Correo<input class="in" id="le" type="email" autocomplete="username" required></label>
 <label for="lp">Contraseña<input class="in" id="lp" type="password" autocomplete="current-password" required></label>
+<label class="kp" for="lk"><input id="lk" type="checkbox">Mantener la sesión en este dispositivo</label>
 <p class="err" id="lerr" role="alert" hidden></p><button class="btn" id="lb">Entrar</button></form></div>
 </section>
 
 <div id="app" hidden>
 <header><div class="wrap"><div class="logo"><svg aria-hidden="true"><use href="#lg"/></svg>Activa tu Edificio</div><div class="user"><span id="who"></span><button class="btn" id="out">Salir</button></div></div></header>
 <main class="wrap">
-<div class="top"><div><h1 id="ttl">Cargando solicitudes</h1><p id="sub"></p></div><div class="act"><button class="btn" id="csv" disabled>Descargar lista</button><button class="btn y" id="ref">Actualizar</button></div></div>
+<div class="top"><div><h1 id="ttl">Cargando solicitudes</h1><p id="sub"></p></div><div class="act"><button class="btn" id="avb">Avisos</button><button class="btn" id="csv" disabled>Descargar lista</button><button class="btn y" id="ref">Actualizar</button></div></div>
 <div class="stages" id="stages" role="group" aria-label="Filtrar por estatus"></div>
 <div class="tools"><input class="in" id="q" type="search" placeholder="Busca nombre, teléfono o ciudad" aria-label="Buscar"><select class="in" id="fc" aria-label="Canal"><option value="">Todos los canales</option><option>Venta y renta</option><option value="IWG">Programa IWG</option><option>Brokers</option></select><select class="in" id="fs" aria-label="Fuente"><option value="">Todas las fuentes</option></select></div>
 <table id="tb" hidden><thead><tr><th>Prospecto</th><th>Inmueble</th><th>Ubicación</th><th>Canal</th><th>Estatus</th><th><span class="sr">Contacto</span></th></tr></thead><tbody id="rows"></tbody></table>
 <div class="empty" id="empty" hidden><h2>Nada con estos filtros</h2><p>Prueba otra búsqueda o mira todas las solicitudes.</p><button class="btn" id="clr">Quitar filtros</button></div>
 </main></div>
+<dialog id="av" aria-labelledby="avt"></dialog>
 <dialog id="dr" aria-labelledby="dn"></dialog>
 <div id="toast" role="status" popover="manual"></div>
 
@@ -68,7 +72,9 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr
 "use strict";
 const URL_B="https://rnujcgdffpkhfyvbpzeh.supabase.co",KEY="sb_publishable_jb_EhYLWxVYGAZ-tsGOrew_nbSRh2re";
 const ST=["Nuevo","En evaluación","Falta información","Calificado","Cita agendada","En negociación","Descartado"];
-const $=i=>document.getElementById(i),SS=sessionStorage;
+const $=i=>document.getElementById(i),KEYS=["ATE_ACCESS_TOKEN","ATE_REFRESH","ATE_USER_EMAIL"];
+let SS=localStorage.ATE_REFRESH?localStorage:sessionStorage;
+const appMode=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 let leads=[],shown=[],stage="",cur=null,dirty=false,loaded=false;
 const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -85,7 +91,7 @@ const what=x=>isBk(x)?"Quiere ser broker":[x.operation!=="Programa IWG"&&x.opera
 
 /* Sesión */
 function keep(d){SS.ATE_ACCESS_TOKEN=d.access_token;if(d.refresh_token)SS.ATE_REFRESH=d.refresh_token;if(d.user?.email)SS.ATE_USER_EMAIL=d.user.email}
-function drop(){["ATE_ACCESS_TOKEN","ATE_REFRESH","ATE_USER_EMAIL"].forEach(k=>SS.removeItem(k))}
+function drop(){KEYS.forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k)})}
 async function token(type,body){
   const r=await fetch(`${URL_B}/auth/v1/token?grant_type=${type}`,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
   const d=await r.json().catch(()=>({}));
@@ -107,16 +113,17 @@ async function api(path,opt={},again=true){
 }
 function showLogin(msg){
   drop();leads=[];shown=[];loaded=false;dirty=false;if($("dr").open)$("dr").close();$("dr").innerHTML="";$("rows").innerHTML="";document.title="Panel | Activa tu Edificio";
-  $("app").hidden=true;$("login").hidden=false;$("lerr").hidden=!msg;$("lerr").textContent=msg||"";$("le").focus();
+  $("app").hidden=true;$("login").hidden=false;$("lerr").hidden=!msg;$("lerr").textContent=msg||"";$("lk").checked=appMode;if($("av").open)$("av").close();navigator.clearAppBadge?.().catch(()=>{});$("le").focus();
 }
-function showApp(){$("login").hidden=true;$("app").hidden=false;$("who").textContent=SS.ATE_USER_EMAIL||"";$("ttl").textContent="Cargando solicitudes";$("sub").textContent="";load()}
+function showApp(){$("login").hidden=true;$("app").hidden=false;$("who").textContent=SS.ATE_USER_EMAIL||"";$("ttl").textContent="Cargando solicitudes";$("sub").textContent="";load();paintAv()}
 $("lf").onsubmit=async e=>{
   e.preventDefault();$("lerr").hidden=true;$("lb").disabled=true;$("lb").textContent="Entrando...";
+  SS=$("lk").checked?localStorage:sessionStorage;
   try{await token("password",{email:$("le").value.trim(),password:$("lp").value});$("lp").value="";showApp()}
   catch(x){$("lerr").hidden=false;$("lerr").textContent=x.auth?"Correo o contraseña incorrectos.":"No se pudo entrar. Revisa tu conexión e intenta de nuevo."}
   finally{$("lb").disabled=false;$("lb").textContent="Entrar"}
 };
-$("out").onclick=()=>{fetch(URL_B+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+SS.ATE_ACCESS_TOKEN}}).catch(()=>{});showLogin()};
+$("out").onclick=async()=>{$("out").disabled=true;await avOff().catch(()=>{});$("out").disabled=false;if($("app").hidden)return;fetch(URL_B+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+SS.ATE_ACCESS_TOKEN}}).catch(()=>{});showLogin()};
 
 /* Datos */
 let busy=false;
@@ -127,7 +134,7 @@ async function load(quiet){
     const all=[];
     for(let o=0;;o+=1000){const p=await(await api(`/rest/v1/leads?select=*&order=created_at.desc,id.desc&limit=1000&offset=${o}`)).json();all.push(...p);if(p.length<1000)break}
     const old=new Set(leads.map(x=>x.id)),n=loaded?all.filter(x=>!old.has(x.id)).length:0;
-    leads=all;loaded=true;draw();
+    leads=all;loaded=true;draw();openWanted();
     if(n)toast(plural(n,"solicitud nueva","solicitudes nuevas"));else if(!quiet&&old.size)toast("Lista actualizada");
   }catch(e){
     if(!e.out&&!quiet){console.error(e);if(loaded)toast("No se pudo actualizar. Revisa tu conexión.");else{$("ttl").textContent="No se pudieron cargar las solicitudes";$("sub").textContent="Revisa tu conexión y presiona Actualizar."}}
@@ -152,6 +159,7 @@ function draw(){
   document.title=(nu?`(${nu}) `:"")+"Panel | Activa tu Edificio";
   const cs=$("fs").value,ss=[...new Set([...leads.map(src),...(cs?[cs]:[])])].sort();
   $("fs").innerHTML='<option value="">Todas las fuentes</option>'+ss.map(s=>`<option${s===cs?" selected":""}>${esc(s)}</option>`).join("");
+  if(nu)navigator.setAppBadge?.(nu).catch(()=>{});else navigator.clearAppBadge?.().catch(()=>{});
   list();
 }
 function list(){
@@ -228,8 +236,55 @@ $("csv").onclick=()=>{
 
 let tt;
 function toast(m){const t=$("toast");if(t.matches(":popover-open"))t.hidePopover();t.textContent=m;t.showPopover();clearTimeout(tt);tt=setTimeout(()=>{if(t.matches(":popover-open"))t.hidePopover()},3500)}
-const idle=()=>!document.hidden&&!$("app").hidden&&!$("dr").open&&!document.activeElement?.matches?.("select");
+const idle=()=>!document.hidden&&!$("app").hidden&&!$("dr").open&&!$("av").open&&!document.activeElement?.matches?.("select");
 setInterval(()=>{if(idle())load(true)},12e4);
 document.addEventListener("visibilitychange",()=>{if(idle())load(true)});
+
+/* Avisos en el celular */
+let want=new URLSearchParams(location.hash.slice(1)).get("lead"),reg=null,ask=null;
+if(want)history.replaceState(null,"",location.pathname);
+function openWanted(){if(!want)return;const x=get(want);want=null;if(!x)return toast("Esa solicitud ya no está en la lista");if(dirty)return toast("Guarda tus notas para abrir la solicitud nueva");if($("av").open)$("av").close();if($("dr").open)$("dr").close();openLead(x)}
+const canPush="serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const ready="serviceWorker"in navigator?navigator.serviceWorker.register("/panel-sw.js",{scope:"/dashboard.html"}).then(r=>reg=r).catch(e=>{console.error(e);return null}):Promise.resolve(null);
+navigator.serviceWorker?.addEventListener("message",e=>{if($("app").hidden){if(e.data.abrir)want=e.data.abrir;return}if(e.data.abrir){want=e.data.abrir;get(want)?openWanted():load(true)}else if(e.data.nueva&&!$("dr").open)load(true)});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;if($("av").open)showAv()});
+const sub=async()=>{await ready;return canPush&&reg?reg.pushManager.getSubscription():null};
+async function saveSub(s){const k=s.toJSON().keys;await api("/rest/v1/avisos_dispositivos?on_conflict=endpoint",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({endpoint:s.endpoint,p256dh:k.p256dh,auth:k.auth})})}
+async function avOn(){
+  if(await Notification.requestPermission()!=="granted")return;
+  const r=await fetch(URL_B+"/functions/v1/avisos");if(!r.ok)throw Object.assign(new Error("función "+r.status),{setup:true});
+  const key=Uint8Array.from(atob((await r.json()).clave.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+  await ready;if(!reg)throw new Error("sin service worker");
+  const go=()=>reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+  let s;try{s=await go()}catch(e){if(e.name!=="InvalidStateError")throw e;await(await sub())?.unsubscribe();s=await go()}
+  try{await saveSub(s)}catch(e){await s.unsubscribe();throw e}
+}
+async function avOff(){const s=await sub();if(!s)return;try{await api("/rest/v1/avisos_dispositivos?endpoint=eq."+encodeURIComponent(s.endpoint),{method:"DELETE"})}finally{await s.unsubscribe()}}
+async function paintAv(){const s=await sub(),on=!!s&&Notification.permission==="granted";$("avb").textContent=on?"Avisos activados":"Activar avisos";if(on&&!$("app").hidden)saveSub(s).catch(e=>{if(!e.out)console.error(e)})}
+async function showAv(msg=""){
+  const s=await sub(),perm=canPush?Notification.permission:"";let t,b,a="";
+  if(isIOS&&!appMode){t="Instala el panel en tu iPhone";b="<p>En iPhone los avisos solo llegan a la app instalada:</p><ol><li>Abre esta página en Safari y toca Compartir.</li><li>Elige Agregar a inicio.</li><li>Abre el panel desde el ícono nuevo, entra y toca Activar avisos.</li></ol>"}
+  else if(!canPush){t="Este navegador no recibe avisos";b="<p>Abre el panel en Chrome si usas Android o computadora. En iPhone necesitas iOS 16.4 o más nuevo.</p>"}
+  else if(perm==="denied"){t="Los avisos están bloqueados";b="<p>Busca los permisos de esta página o de la app Activa en los ajustes de tu celular o navegador, permite las notificaciones y vuelve aquí.</p>"}
+  else if(s&&perm==="granted"){t="Avisos activados";b="<p>Cuando entre una solicitud, te avisamos en este dispositivo. El aviso no muestra nombres ni teléfonos.</p>";a='<button class="btn y" data-a="test">Enviar prueba</button><button class="btn" data-a="off">Desactivar</button>'}
+  else{t="Recibe un aviso por cada solicitud";b="<p>Te llega a este dispositivo aunque el panel esté cerrado. El aviso no muestra nombres ni teléfonos.</p>";a='<button class="btn y" data-a="on">Activar avisos</button>'}
+  if(ask)a+='<button class="btn" data-a="app">Instalar app</button>';
+  $("av").innerHTML=`<h2 id="avt">${t}</h2>${b}<p class="err" role="status">${esc(msg)}</p><div class="da">${a}<button class="btn" data-a="x">Cerrar</button></div>`;
+  if(!$("av").open&&!$("app").hidden)$("av").showModal();
+}
+$("avb").onclick=()=>showAv();
+$("av").onclick=async e=>{
+  if(e.target===$("av"))return $("av").close();
+  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;if(a==="x")return $("av").close();
+  b.disabled=true;if(a==="on")b.textContent="Activando...";if(a==="test")b.textContent="Enviando...";let m="";
+  try{
+    if(a==="on")await avOn();
+    if(a==="off")await avOff();
+    if(a==="app"){const p=ask;ask=null;await p.prompt()}
+    if(a==="test"){const r=await(await api("/functions/v1/avisos",{method:"POST"})).json();if(!r.enviados)m="No se pudo entregar la prueba. Desactiva los avisos y actívalos otra vez.";else toast("Prueba enviada")}
+  }catch(x){if(x.out)return;console.error(x);m=x.setup?"Falta terminar la conexión de avisos en Supabase.":"No se pudo completar. Revisa tu conexión e intenta de nuevo."}
+  if(!$("app").hidden&&$("av").open){await showAv(m);paintAv()}
+};
 SS.ATE_ACCESS_TOKEN?showApp():showLogin();
 </script></body></html>
