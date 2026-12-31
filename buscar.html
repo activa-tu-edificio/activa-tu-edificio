@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metros Vivos | Encuentra tu espacio para comprar o rentar</title>
+<meta name="description" content="Dinos qué casa, departamento, oficina, local, bodega o terreno buscas y te escribimos por WhatsApp cuando tengamos uno para ti."><link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* VOICE occasion: a confident real-estate website, calm and architectural
+   IDEA an architect's monograph: concrete planes, black ink, one safety-yellow signal = "activated"
+   PICTURE a full-width city skyline at dusk whose windows switch on, one by one
+   COLOUR white ground, black ink, concrete greys, safety yellow #ffe600 for lit windows and the main action
+   TYPE Hanken Grotesk 800 for titles, Hanken Grotesk 400/500 for text
+   LAYOUT title across the top with two doors, skyline full-bleed beneath; phone: title, skyline, doors stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141413);--ink:light-dark(#121212,#f1f0ec);--mute:light-dark(#55544f,#b4b2a9);--con:light-dark(#d8d8d4,#2a2a28);--con2:light-dark(#efefec,#1e1e1c);--line:light-dark(#d3d1c7,#3a3a37);--y:#ffe600;--yink:#1a1700;--card:light-dark(#ffffff,#1b1b1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,58px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.mute{color:var(--mute)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;margin-right:auto}
+.logo svg{width:28px;height:28px}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font:600 16px/1 "Hanken Grotesk",sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--con2)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--yink)}
+.btn.y:hover{background:#f2d900}
+.btn.k{background:var(--ink);color:var(--bg)}
+.hero{padding-top:clamp(36px,6vw,80px);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);margin-top:18px;max-width:34em}
+.vid{position:relative;margin-top:24px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#efefec;border:1px solid var(--line)}.vid video{display:block;width:100%;height:100%;object-fit:cover}.vid button{position:absolute;right:6px;bottom:6px;width:44px;height:44px;padding:8px;border:0;background:none;color:#fff;cursor:pointer}.vid button svg{display:block;width:28px;height:28px;padding:5px;border-radius:50%;background:rgba(18,18,18,.72)}.vid button:focus-visible{outline:3px solid #ffe600;outline-offset:-3px;border-radius:8px}.vidt{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:760px){.vid{aspect-ratio:1;margin-top:18px}}
+.doors{display:grid;gap:12px}
+.door{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1.5px solid var(--ink);border-radius:8px;text-decoration:none;background:var(--card)}
+.door:hover{background:var(--con2)}
+.door.main{background:var(--y);border-color:var(--y);color:var(--yink)}
+.door b{display:block;font-size:18px}
+.door span{font-size:14px;opacity:.85}
+.door .ar{margin-left:auto;font-size:22px}
+.fig{position:relative;height:clamp(260px,38vw,440px);margin-top:clamp(28px,4vw,48px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig{border-radius:10px 10px 0 0;overflow:hidden}
+.cy{animation-duration:16s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.sunset{animation-name:k-sunset}
+.night{animation-name:k-night}
+.shade{animation-name:k-shade}
+.win{animation-name:k-win}
+.ltr{animation-name:k-ltr;animation-timing-function:linear}
+.ltrg{animation-name:k-ltrg}
+.dayw{animation-name:k-dayw}
+@keyframes k-dayw{0%,40%{opacity:1}45%,84%{opacity:0}90%,100%{opacity:1}}
+@keyframes k-ltr{0%,45.9%{opacity:0}46%{opacity:1}46.6%{opacity:.15}47.2%{opacity:1}47.8%{opacity:.4}48.4%,99%{opacity:1}100%{opacity:0}}
+@keyframes k-ltrg{0%,44%{opacity:0}45%,82%{opacity:1}88%,100%{opacity:0}}
+.sign{animation-name:k-sign}
+.beam{animation-name:k-beam}
+.sun{animation-name:k-sun}
+.car{animation-name:k-car;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes k-sunset{0%,26%{opacity:0}38%{opacity:1}50%{opacity:0}86%{opacity:0}92%{opacity:.55}100%{opacity:0}}
+@keyframes k-night{0%,36%{opacity:0}50%,82%{opacity:1}94%,100%{opacity:0}}
+@keyframes k-shade{0%,34%{opacity:0}50%,82%{opacity:.72}94%,100%{opacity:0}}
+@keyframes k-win{0%,40%{opacity:0}46%,84%{opacity:1}90%,100%{opacity:0}}
+@keyframes k-sign{0%,70%{opacity:0}73%,84%{opacity:1}88%,100%{opacity:0}}
+@keyframes k-beam{0%,42%{opacity:0}50%,82%{opacity:.45}90%,100%{opacity:0}}
+@keyframes k-sun{0%{transform:translateY(0);opacity:1}46%{transform:translateY(var(--sy));opacity:1}47%,88%{transform:translateY(var(--sy));opacity:0}92%{transform:translateY(calc(var(--sy) * .5));opacity:1}100%{transform:translateY(0);opacity:1}}
+@keyframes k-car{from{transform:translateX(-80px)}to{transform:translateX(var(--w))}}
+.tile .im svg,.op .pic svg,.phone .im svg{transform-origin:50% 85%;animation:kb 14s ease-in-out infinite alternate}
+.tile:nth-child(2n) .im svg,.op:nth-child(2n) .pic svg{animation-delay:-7s}
+.tw{animation:tw 4s ease-in-out infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 5s ease-in-out infinite}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1)}}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.post{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);transition:transform .25s ease,box-shadow .25s ease}
+.post:hover{transform:translateY(-6px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.pim{position:relative;aspect-ratio:16/9}
+.pim svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pbd{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}.pbd .tag{align-self:flex-start}.post details{margin-top:auto}
+.post details summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.post details p{margin-top:8px;font-size:15px;color:var(--mute)}
+.plane{offset-path:path("M90 50 Q190 10 236 128");animation:fly 4s ease-in-out infinite}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+.node{transform-box:fill-box;transform-origin:center;animation:node 2.4s ease-in-out infinite}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow 3.5s ease-in-out infinite alternate}
+.lens{animation:lens 6s ease-in-out infinite alternate}
+@keyframes fly{0%{offset-distance:0%;opacity:0}10%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes ping{0%{transform:scale(1);opacity:1}100%{transform:scale(3.4);opacity:0}}
+@keyframes node{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+@keyframes grow{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+@keyframes lens{from{transform:translate(-130px,30px)}to{transform:translate(0,0)}}
+@media(max-width:900px){.posts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.plane,.ping,.node,.grow,.lens{animation:none}.plane{offset-distance:100%}}
+.tile,.op{transition:transform .25s ease,box-shadow .25s ease}
+.tile:hover,.op:hover{transform:translateY(-6px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.stamp{transform-box:fill-box;transform-origin:center;opacity:0;animation:stamp 7s ease-out infinite}
+.smoke{transform-box:fill-box;transform-origin:center;opacity:0;animation:smoke 4s ease-out infinite}
+.walk{animation:walk 10s linear infinite}
+.trolley{animation:trolley 5s ease-in-out infinite alternate}
+.truck{animation:truck 7s ease-in-out infinite alternate}
+.lift{animation:lift 4s ease-in-out infinite alternate}
+.sweep{animation:sweep 5s ease-in-out infinite}
+.cloud{animation:cloud 9s ease-in-out infinite alternate}
+.glow{animation:glow 3s ease-in-out infinite}
+@keyframes stamp{0%,50%{opacity:0;transform:scale(2.4) rotate(-9deg)}56%{opacity:1;transform:scale(1) rotate(-9deg)}60%{transform:scale(1.08) rotate(-9deg)}64%,88%{opacity:1;transform:scale(1) rotate(-9deg)}95%,100%{opacity:0;transform:scale(1) rotate(-9deg)}}
+@keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.8}100%{opacity:0;transform:translate(16px,-56px) scale(1.8)}}
+@keyframes walk{from{transform:translateX(-30px)}to{transform:translateX(350px)}}
+@keyframes trolley{from{transform:translateX(0)}to{transform:translateX(74px)}}
+@keyframes truck{0%,12%{transform:translateX(150px)}88%,100%{transform:translateX(0)}}
+@keyframes lift{from{transform:translateY(0)}to{transform:translateY(-136px)}}
+@keyframes sweep{0%{transform:translateX(-70px);opacity:0}35%,65%{opacity:.4}100%{transform:translateX(90px);opacity:0}}
+@keyframes cloud{from{transform:translateX(0)}to{transform:translateX(112px)}}
+@keyframes glow{0%,100%{opacity:.2}50%{opacity:.55}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.cy,.car,.tw,.pulse,.tile .im svg,.op .pic svg,.phone .im svg,.stamp,.smoke,.walk,.trolley,.truck,.lift,.sweep,.cloud,.glow,.ants{animation:none}.gal{scroll-behavior:auto}.win,.ltr,.ltrg{opacity:1}.dayw{display:none}.stamp{opacity:1;transform:rotate(-9deg)}.walk{display:none}html{scroll-behavior:auto}.tile:hover,.op:hover{transform:none}}
+.strip{background:var(--ink);color:var(--bg)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.strip b{display:block;font-size:19px;margin-bottom:4px}
+.strip p{opacity:.78;font-size:15px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head p{max-width:36em}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 16px;border-radius:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Hanken Grotesk",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.op{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.op .pic{height:130px;background:var(--con);position:relative}
+.op .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.op .bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:30px;background:var(--con2);border:1px solid var(--line)}
+.tag.busca{background:var(--y);border-color:var(--y);color:var(--yink)}
+.op .meta{font-size:14px;color:var(--mute)}
+.op .go{margin-top:auto;padding-top:10px;font-weight:600;text-decoration:none}
+.op .go:hover{text-decoration:underline}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.con{background:var(--con2)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px}
+.plan.feat{border:2px solid var(--ink)}
+.price{font-size:clamp(32px,4vw,44px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.price small{font-size:16px;font-weight:500;color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:3px;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.5l3 3 7-7' fill='none' stroke='%231a1700' stroke-width='2.2'/%3E%3C/svg%3E")}
+.plan .btn{margin-top:auto}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brokers .card{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card);display:grid;gap:14px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.row:last-child{border:0;padding:0}
+.row{align-items:baseline}
+.row span{flex:1 1 45%}
+.row b{flex:1 1 55%;text-align:right;text-wrap:balance}
+.brands{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.brands span{border:1px solid color-mix(in srgb,var(--bg) 35%,var(--ink));border-radius:6px;padding:8px 14px;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{border-top:3px solid var(--ink);padding-top:16px}
+.step .ic{width:44px;height:44px;margin-bottom:10px}
+.step p{font-size:15px;color:var(--mute);margin-top:6px}
+.formwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.prog{display:flex;gap:8px}
+.prog i{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.prog i.on{background:var(--ink)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;min-height:46px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;align-items:center;gap:8px;font-weight:500;border:1.5px solid var(--line);border-radius:6px;padding:0 14px;min-height:44px;cursor:pointer}
+.seg input{width:18px;min-height:0;height:18px;accent-color:#121212}
+.seg label:has(input:checked){border-color:var(--ink);background:var(--con2)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.chk input{width:20px;min-height:0;height:20px;flex:none;margin-top:2px}
+.err{color:#c4291c;font-size:14px;font-weight:500;min-height:1em}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.done{text-align:center;padding:24px 8px;display:grid;gap:12px;justify-items:center}
+.wtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mute);font-weight:600}
+.wpath{background:var(--y);color:var(--yink);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}
+.wbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.wbar i{display:block;height:100%;width:4%;background:var(--ink);transition:width .35s ease}
+.wq{min-height:260px}.wq h3{font-size:clamp(20px,2.4vw,26px);line-height:1.2}
+.wq .hint,.hint{color:var(--mute);font-size:15px;margin-top:6px}
+.wq>div>input,.inu{margin-top:16px}
+.inu{display:flex;align-items:center;gap:10px}.inu span{font-weight:700;white-space:nowrap}.money input{font-size:20px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.opt{text-align:left;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:12px 14px;min-height:52px;font:600 16px "Hanken Grotesk",sans-serif;cursor:pointer;display:grid;gap:2px;align-content:center;transition:border-color .15s,background .15s,transform .15s}
+.opt small{font-weight:400;color:var(--mute);font-size:13px}
+.opt:hover{border-color:var(--ink);transform:translateY(-1px)}
+.opt[aria-pressed=true]{border-color:#121212;background:var(--y);color:var(--yink)}.opt[aria-pressed=true] small{color:var(--yink)}
+.anim{animation:wIn .3s ease}@keyframes wIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.sumry{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:2px 14px}.sumry div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.sumry div:last-child{border:0}.sumry b{text-align:right}
+.btn.wa{display:inline-flex;align-items:center;gap:8px}
+
+@media(prefers-reduced-motion:reduce){.anim{animation:none}.wbar i{transition:none}}
+.chk a{color:var(--ink);font-weight:700;text-decoration:underline}
+.legal{max-width:560px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:12px;padding:28px;background:var(--card);color:var(--ink)}.legal::backdrop{background:rgba(0,0,0,.55)}.legal{max-height:86vh;overflow:auto;max-width:680px}.legal h2{font-size:24px;margin-bottom:4px;outline:none}.legal .upd{color:var(--mute);font-size:13px;margin-bottom:8px}.legal h3{font-size:17px;margin:18px 0 6px}.legal p,.legal li{font-size:15px;line-height:1.55;color:var(--ink)}.legal p+p{margin-top:8px}.legal ul{padding-left:20px;display:grid;gap:4px;margin-top:6px}.legal a{color:var(--ink);font-weight:700}.legal form{margin-top:20px;background:none;border:0;padding:0;display:block}
+.story .sov{position:absolute;inset:0 0 auto 0;z-index:2;pointer-events:none;background:linear-gradient(var(--con2) 70%,transparent)}.story .sov .bar{background:none}.story .stitle{padding:6px 16px 18px;display:grid;gap:4px}.story .stitle b{font-size:22px;line-height:1.15;font-weight:800;letter-spacing:-.01em}.story .sbars{display:flex;gap:4px;padding:10px 12px 0}.story .sbars i{flex:1;display:block;width:auto;min-width:0;height:3px!important;padding:0;margin:0;border:0;border-radius:3px;background:var(--line);overflow:hidden;position:relative}.story .sbars i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}.story .sbars i.done::after{transform:scaleX(1)}.story .sbars i.on::after{animation:sbar 4.2s linear forwards}@keyframes sbar{to{transform:scaleX(1)}}
+.story .stage{position:relative;aspect-ratio:300/533;overflow:hidden;cursor:pointer;background:var(--con2)}.story .sc{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s}.story .sc.on{opacity:1}.story .stamp{display:none}
+.story .scap{min-height:168px;align-content:start}.story .snum{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}.story .scap b{font-size:17px;line-height:1.25}.story .scap .wa{text-decoration:none;margin-top:4px}
+.s1-sig{stroke-dasharray:260;stroke-dashoffset:260}.on .s1-sig{animation:sdraw 1.6s .4s ease forwards}@keyframes sdraw{to{stroke-dashoffset:0}}
+.s1-pen{offset-path:path('M94 190 C104 168 112 200 122 182 S138 170 142 188 S162 176 168 186 S188 180 204 184');offset-rotate:0deg;offset-distance:0%}.on .s1-pen{animation:spen 1.6s .4s ease forwards}@keyframes spen{to{offset-distance:100%}}
+.s1-ok,.s3-badge{transform-box:fill-box;transform-origin:center;transform:scale(0)}.on .s1-ok{animation:spop .5s 2.1s cubic-bezier(.3,1.6,.5,1) forwards}.on .s3-badge{animation:spop .5s .3s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes spop{to{transform:scale(1)}}
+.s2-flash{opacity:0}.on .s2-flash{animation:sflash 4.2s ease-out}@keyframes sflash{0%,30%{opacity:0}32%{opacity:.95}44%{opacity:0}62%{opacity:0}64%{opacity:.9}76%,100%{opacity:0}}
+.on .s2-dot{animation:sblink 1s steps(1) infinite}@keyframes sblink{50%{opacity:0}}
+.s2-frame{transform-origin:150px 315px}.on .s2-frame{animation:sframe 4.2s ease}@keyframes sframe{0%{transform:scale(1.12)}40%,100%{transform:scale(1)}}
+.on .s3-feed{animation:sfeed 4.2s ease-in-out forwards}@keyframes sfeed{0%,28%{transform:translateY(0)}62%,100%{transform:translateY(-132px)}}
+.s3-hearts .h{opacity:0;transform-box:fill-box;transform-origin:center}.on .h1{animation:sfloat 1.6s .6s ease-out infinite}.on .h2{animation:sfloat 1.8s 1.2s ease-out infinite}.on .h3{animation:sfloat 1.5s 1.8s ease-out infinite}@keyframes sfloat{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1.25)}}
+.b{opacity:0;transform:translateY(12px)}.on .b1{animation:sbub .4s .3s forwards}.on .b2{animation:sbub .4s 1.1s forwards}.on .b3{animation:sbub .4s 1.9s forwards}.on .b4{animation:sbub .45s 2.7s forwards}@keyframes sbub{to{opacity:1;transform:none}}
+.s5-stamp{transform-box:fill-box;transform-origin:center;opacity:0}.on .s5-stamp{animation:sslam .5s .5s cubic-bezier(.2,1.4,.4,1) forwards}@keyframes sslam{0%{opacity:0;transform:scale(2.6) rotate(-14deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+.s5-keys{transform:translate(340px,206px)}.on .s5-keys{animation:skeys 1.1s 1.3s ease forwards}@keyframes skeys{to{transform:translate(214px,206px) rotate(-18deg)}}
+.s5-conf rect{opacity:0;transform-box:fill-box;transform-origin:center}.on .s5-conf rect{animation:sconf 1.9s .8s ease-in forwards}.on .s5-conf rect:nth-child(2n){animation-delay:1.05s}.on .s5-conf rect:nth-child(3n){animation-delay:1.3s}@keyframes sconf{0%{opacity:1;transform:translateY(-20px) rotate(0)}100%{opacity:0;transform:translateY(210px) rotate(260deg)}}
+@media(prefers-reduced-motion:reduce){.story .sc *{animation:none!important}.s1-sig{stroke-dashoffset:0}.s1-pen{offset-distance:100%}.s1-ok,.s3-badge{transform:none}.s5-stamp{opacity:1;transform:rotate(-8deg)}.b{opacity:1;transform:none}.s2-flash,.s5-conf,.s3-hearts{display:none}.s5-keys{transform:translate(214px,206px)}.story .sbars i.on::after{animation:none;transform:scaleX(1)}}
+.buyers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.buyer{display:flex;flex-direction:column;gap:8px;padding:22px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}.buyer:hover{transform:translateY(-5px);border-color:var(--ink);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}.buyer:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}.bic{width:52px;height:52px;border-radius:50%;background:var(--y);color:#1a1700;display:grid;place-items:center;margin-bottom:6px}.bic svg{width:28px;height:28px}.bfor{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.buyer b{font-size:22px;line-height:1.15}.buyer .mute{font-size:15px}.buyer em{margin-top:auto;padding-top:10px;font-style:normal;font-weight:700}.buyer:hover em{text-decoration:underline}@media(max-width:1000px){.buyers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.buyers{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.buyer:hover{transform:none}}
+@media(max-width:600px){.nav{padding:10px 16px}.nav .wrap{flex-wrap:nowrap;gap:10px}.logo{font-size:16px;gap:8px}.logo svg{width:24px;height:24px}.nav .btn{min-height:40px;padding:0 14px;font-size:14px;white-space:nowrap}
+.hero p.lead{font-size:16px}
+.posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none}.posts::-webkit-scrollbar{display:none}.posts .post{flex:0 0 84%;scroll-snap-align:center}
+.faq summary{min-height:48px;align-items:center}
+footer a{display:inline-block;padding:10px 0}
+.formwrap>div:first-child p:nth-of-type(2){display:none}
+.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{padding:10px 12px;font-size:15px}
+.fwa{display:grid!important}.logo{white-space:nowrap}.lang{font-size:0!important;padding:8px 2px!important}.lang::after{content:attr(data-s);font-size:13px}.fig{margin-inline:calc(-1 * max(5vw,16px));border-radius:0;height:300px;margin-top:24px}.door span{font-size:13px}}
+@media(max-width:340px){.opts{grid-template-columns:minmax(0,1fr)}}
+.fwa{display:none;position:fixed;right:16px;bottom:16px;z-index:20;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;place-items:center;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);text-decoration:none}.fwa svg{width:30px;height:30px}
+.wnote{margin:0;padding:10px 12px;border-radius:8px;background:var(--y);color:var(--yink);font-size:14px;line-height:1.4}
+.lang{font-size:14px;font-weight:700;text-decoration:none;color:var(--mute);padding:8px 4px}.lang:hover{color:var(--ink)}
+.hide{display:none!important}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px;color:var(--mute);max-width:60em}
+.contact{background:var(--y);color:var(--yink)}
+.contact .split{align-items:center}
+.contact .btn{border-color:var(--yink);color:var(--yink)}
+.contact .btn.k{background:var(--yink);color:var(--y)}
+.contact p{font-size:18px;margin-top:10px}
+footer{padding:32px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+footer a{margin-right:16px}
+:root{--glass:light-dark(#c9d3d6,#2f383b);--tree:light-dark(#4f8a3a,#3c6b2c)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 14px;margin:-6px -2px 0;scrollbar-width:thin}.gal .tile{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start}.garr{display:flex;gap:8px;align-self:end}.gbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:700 18px "Hanken Grotesk",sans-serif;cursor:pointer}.gbtn:hover{background:var(--y);color:var(--yink)}.gbtn:disabled{opacity:.3;cursor:default;background:var(--bg);color:var(--ink)}.ants{animation:ants 1.2s linear infinite}@keyframes ants{to{stroke-dashoffset:-14}}
+.tile{display:flex;flex-direction:column;color:inherit;text-decoration:none;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line)}.tile .tgo{display:block;margin-top:auto;padding:0 14px 14px;font-style:normal;font-weight:700;font-size:14px;color:var(--ink)}.tile:hover .tgo{text-decoration:underline}.tile:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tile .im{aspect-ratio:16/11;position:relative;background:var(--con2)}
+.tile .im svg,.op .pic svg,.phone .im svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tile b{display:block;padding:12px 14px 2px;font-size:17px}
+.tile span{display:block;padding:0 14px 14px;font-size:14px;color:var(--mute)}
+.mkt{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.phone{position:relative;width:min(100%,310px);margin:0 auto;border:10px solid var(--ink);border-radius:34px;background:var(--card);overflow:hidden}
+.phone .bar{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:14px}
+.phone .av{width:30px;height:30px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.phone .im{position:relative;aspect-ratio:320/220;background:var(--con2);overflow:hidden}
+.phone .im svg{animation:none!important}
+.phone .cap{padding:12px 14px;font-size:14px;display:grid;gap:6px}
+.phone .wa{display:flex;justify-content:center;align-items:center;min-height:42px;border-radius:6px;background:var(--y);color:var(--yink);font-weight:700}
+.rep{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.rep .r{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.rep .t{height:12px;border-radius:3px;background:var(--con)}
+.rep .t i{display:block;height:100%;border-radius:3px;background:var(--ink)}
+.rep .t i.y{background:var(--y)}
+.rep .r b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.gal .tile{flex-basis:calc((100% - 16px)/2.2)}}@media(max-width:560px){.gal .tile{flex-basis:78%}}
+@media(max-width:760px){.mkt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.rep .r{grid-template-columns:minmax(0,1fr) auto}.rep .t{grid-column:1/-1;order:3}}
+.draft{background:var(--con2);border-bottom:1px solid var(--line);text-align:center;font-size:13px;padding:7px 16px;color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}}
+@media(max-width:760px){.hero .top,.split,.formwrap,.plans{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero .top{display:flex;flex-direction:column;align-items:stretch}.fig{order:2;margin-top:8px}.steps{grid-template-columns:minmax(0,1fr)}.nav .btn{min-height:40px;padding:0 12px;font-size:14px}}
+.door.dk{background:var(--ink);color:var(--bg)}.door.dk:hover{background:color-mix(in srgb,var(--ink) 86%,var(--bg))}.door.main:hover{background:#f2d900}
+.more{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}.more a{padding:10px 0;font-weight:600}
+.bqs{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px;counter-reset:q}.bqs li{counter-increment:q;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center}.bqs li::before{content:counter(q);width:32px;height:32px;border-radius:5px;background:var(--y);color:var(--yink);font-weight:800;display:grid;place-items:center}
+.fs{border:0;margin:0;padding:0}.fs legend{padding:0 0 6px;font-weight:600;font-size:15px}#bq label{align-content:start}#promover .vid{margin-top:0}
+.stamp,.sign{display:none!important}.hero .top.bt{display:block;max-width:760px}.hero{padding-bottom:0}#bq{border:0;border-radius:0;padding:18px clamp(18px,4vw,28px) 26px;box-shadow:none}
+.vac{background:var(--y);color:var(--yink);border-radius:12px;padding:clamp(24px,5vw,44px);display:grid;gap:16px;justify-items:start}.vac h2{max-width:18ch}.vac p{margin:0;font-size:18px;max-width:46ch}.vac[hidden],.pie[hidden]{display:none}.pie{display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap;margin-top:28px}.pie p{margin:0;font-weight:700;font-size:18px}
+.ped{width:min(620px,calc(100vw - 24px))}.ped[open]{display:block}.pcab{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(18px,4vw,28px);background:var(--bg);border-bottom:1px solid var(--line)}.pcab h2{font-size:24px}
+.ej.bo{left:auto;right:12px;background:var(--y);color:var(--yink)}.pr small{display:block;font-size:14px;font-weight:700;margin-top:2px}.fbo{background:var(--y);color:var(--yink);border-radius:8px;padding:14px 16px;display:grid;gap:4px}.fbs{font-size:14px}.fil button[hidden]{display:none}.tile.pz{font:inherit;text-align:left;padding:0;cursor:pointer;position:relative}.pz .im{padding:0!important}.pz .im img{width:100%;height:100%;object-fit:cover;display:block}.fil{margin-top:18px}.fil[hidden]{display:none}.fil button{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:6px;background:none;color:inherit;font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer}.fil button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.int{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--y);color:var(--yink);border-radius:6px;padding:10px 14px}.int[hidden]{display:none}.int span{display:block;font-size:13px}.int .btn{min-height:40px;padding:0 12px;font-size:14px;border-color:var(--yink);color:var(--yink)}
+.fic{border:0;border-radius:12px;padding:0;width:min(980px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);color:var(--ink)}.fic::backdrop{background:#000a}.fic[open]{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.fgr>img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.fmi{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;padding:10px}.fmi button{padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:none;cursor:pointer}.fmi button[aria-pressed=true]{border-color:var(--ink)}.fmi img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.fda{padding:clamp(20px,3vw,32px);display:grid;gap:12px;align-content:start}.fda h2{font-size:clamp(24px,3vw,30px)}.fpr{font-size:26px;font-weight:800}.ftx{white-space:pre-line}.fda dl{margin:0}.fda dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--line)}.fda dt{color:var(--mute)}.fda dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+@media(max-width:760px){.fic[open]{grid-template-columns:minmax(0,1fr)}}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}.tri .tile{position:relative}.tri .tile span{padding-bottom:6px}.ej{position:absolute;top:12px;left:12px;background:#121212;color:#fff;font-style:normal;font-weight:700;font-size:13px;padding:4px 10px;border-radius:5px}.pr{padding:0 14px 12px;font-size:20px;font-weight:800}
+.b3{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.b3 li{align-items:start}.b3 p{margin-top:6px}
+@media(max-width:760px){.tri,.b3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+<a class="logo" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="10" height="20" fill="currentColor"/><rect x="15" y="2" width="10" height="24" fill="currentColor"/><rect x="18" y="6" width="4" height="4" fill="#ffe600"/><rect x="6" y="10" width="4" height="4" fill="#ffe600"/></svg>Metros Vivos</a>
+<div class="links"><a href="#disponibles">Inmuebles</a><a href="#visita">Cómo funciona</a><a href="#faq">Preguntas</a></div>
+
+<a class="lang" id="langsw" href="?lang=en" hreflang="en">English</a><button type="button" class="btn y" data-pide>Dinos qué buscas</button>
+</div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+<div class="top bt">
+<div>
+<h1>Encuentra los metros que buscas.</h1>
+<p class="lead mute">Casa, departamento, oficina, local, bodega o terreno. Para comprar o rentar.</p>
+</div>
+</div>
+</div></header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+.bk{background:#121212;color:#f4f3ef}.bk .mute{color:#bdbbb2}.bk ol{margin:26px 0;padding:0;list-style:none;display:grid;gap:16px;counter-reset:b}.bk li{counter-increment:b;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start}.bk li::before{content:counter(b);width:36px;height:36px;border-radius:6px;background:#ffe600;color:#1a1700;font-weight:800;display:grid;place-items:center}.bk li b{display:block;font-size:18px}
+.bkp{background:#fff;color:#121212;border-radius:12px;padding:clamp(18px,2.6vw,26px);display:grid;gap:16px}.bkt{display:flex;justify-content:space-between;align-items:center;gap:10px}.bkt h3{font-size:22px;margin:0}.bkt small{color:#55544f;font-size:14px}
+.bkh{border:1.5px solid #d3d1c7;border-radius:10px;padding:14px 16px;display:grid;gap:8px}.bkh p{margin:0;color:#55544f;font-size:15px}.bkh strong{font-size:17px}.bkh div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.bkh i{font-style:normal;font-weight:700;font-size:14px;padding:4px 10px;border-radius:4px;background:#efefec}.bkh i.y{background:#ffe600;color:#1a1700}
+.bkp[hidden],.bkf [hidden]{display:none}.bkf{color-scheme:light;scroll-margin-top:90px}.bkf h3{font-size:24px;margin:0}.bkf p{margin:0;color:#55544f}.bkf form#bkf:not([hidden]){display:grid;gap:14px;border:0;padding:0;background:none;border-radius:0;box-shadow:none}.bkf label.l{display:grid;gap:5px;font-weight:700;font-size:15px}.bkf input:not([type=checkbox]):not([type=radio]){width:100%;min-height:48px;margin:0;padding:0 14px;border:1.5px solid #b9b7ad;border-radius:6px;background:#fff;color:#121212;font:400 16px "Hanken Grotesk",sans-serif}
+.bkf fieldset{border:0;margin:0;padding:0;min-width:0}.bkf legend{padding:0 0 6px;font-weight:700;font-size:15px}.bkr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bkr label{position:relative}.bkr input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.bkr span{display:grid;place-items:center;min-height:48px;border:1.5px solid #b9b7ad;border-radius:6px;font-weight:600}.bkr input:checked+span{background:#ffe600;border-color:#ffe600;color:#1a1700}.bkr input:focus-visible+span{outline:3px solid #2b6cff;outline-offset:2px}
+.bkf .c{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15px;color:#55544f;cursor:pointer}.bkf .c input{width:20px;height:20px;margin:2px 0 0;accent-color:#121212}.bkf .c a{color:#121212}.bkf .e{color:#b3261e;font-weight:600}.bkf .e:empty{display:none}.bkf .btn{border-color:#ffe600}.bkf .btn:disabled{opacity:.6}
+</style>
+
+
+
+
+<section class="band" id="disponibles"><div class="wrap">
+<h2 id="hdis" hidden>Inmuebles disponibles</h2>
+<div class="vac" id="vac" hidden><h2>Estamos por publicar los primeros inmuebles.</h2><p>Dinos qué buscas y te escribimos por WhatsApp cuando tengamos uno para ti.</p><button type="button" class="btn k" data-pide>Dinos qué buscas</button></div>
+<div class="seg fil" id="fil" hidden role="group" aria-label="Filtrar inmuebles"><button type="button" data-o="" aria-pressed="true">Todos</button><button type="button" data-o="v" aria-pressed="false">En venta</button><button type="button" data-o="r" aria-pressed="false">En renta</button><button type="button" data-o="b" id="fbon" aria-pressed="false" hidden>Con bono</button></div>
+<div class="tri" id="lis"></div><p class="mute" id="nada" hidden style="margin-top:20px">Por ahora no hay inmuebles con ese filtro. Dinos qué buscas y te escribimos.</p>
+<div class="pie" id="pie" hidden><p>¿No ves lo que buscas?</p><button type="button" class="btn y" data-pide>Dinos qué buscas</button></div>
+</div></section>
+<dialog class="fic ped" id="ped" aria-labelledby="pedt"><div class="pcab"><h2 id="pedt">Dinos qué buscas</h2><button type="button" class="btn" id="pedx">Cerrar</button></div>
+<form id="bq" novalidate>
+<div class="int" id="int" hidden><div><span>Te interesa</span><b id="intt"></b></div><button type="button" class="btn" id="intx">Quitar</button></div>
+<fieldset class="fs"><legend>¿Qué quieres hacer?</legend><div class="seg"><label><input type="radio" name="bqo" value="Comprar"> <span>Comprar</span></label><label><input type="radio" name="bqo" value="Rentar"> <span>Rentar</span></label></div></fieldset>
+<div class="two"><label for="bqt"><span>Tipo de espacio</span><select id="bqt"><option value="">Elige uno</option><option>Casa</option><option>Departamento</option><option>Oficina</option><option>Local comercial</option><option>Nave o bodega</option><option>Terreno</option><option>Otro</option></select></label>
+<label for="bqz"><span>Ciudad y zona</span><input id="bqz" autocomplete="off" placeholder="Ej. León, zona norte"></label></div>
+<label for="bqp"><span>Presupuesto en pesos (opcional)</span><input id="bqp" inputmode="numeric" autocomplete="off" placeholder="Ej. 3,000,000"></label>
+<div class="two"><label for="bqn"><span>Nombre</span><input id="bqn" autocomplete="name" placeholder="Ana López"></label>
+<label for="bqw"><span>WhatsApp</span><input id="bqw" type="tel" autocomplete="tel" placeholder="10 dígitos"></label></div>
+<label class="chk" for="bqk"><input type="checkbox" id="bqk"><span id="bqktx">Acepto el <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a> y que usen mis datos para buscarme un inmueble.</span></label>
+<p class="err" id="bqe" role="alert"></p>
+<div class="actions"><button type="submit" class="btn y">Enviar por WhatsApp</button></div>
+</form>
+</dialog>
+<dialog class="fic" id="fic" aria-labelledby="fict"></dialog>
+
+<section class="band con" id="inmuebles"><div class="wrap">
+<div class="head"><div><h2>¿Qué tipo de espacio buscas?</h2><p class="mute" style="margin-top:10px">Elige uno y te preguntamos los detalles.</p></div><div class="garr"><button type="button" class="gbtn" id="gprev" aria-label="Anteriores">←</button><button type="button" class="gbtn" id="gnext" aria-label="Siguientes">→</button></div></div>
+<div class="gal" id="gal">
+<button type="button" class="tile pz" data-b="Casa"><div class="im" data-ill="casa"></div><b>Casas</b><span>Para vivir o invertir</span><em class="tgo">Busco esto →</em></button>
+<button type="button" class="tile pz" data-b="Departamento"><div class="im" data-ill="depto"></div><b>Departamentos</b><span>Para comprar o rentar</span><em class="tgo">Busco esto →</em></button>
+<button type="button" class="tile pz" data-b="Oficina"><div class="im" data-ill="oficina"></div><b>Oficinas</b><span>Pisos, privados y edificios completos</span><em class="tgo">Busco esto →</em></button>
+<button type="button" class="tile pz" data-b="Local comercial"><div class="im" data-ill="local"></div><b>Locales comerciales</b><span>A pie de calle y en plazas</span><em class="tgo">Busco esto →</em></button>
+<button type="button" class="tile pz" data-b="Nave o bodega"><div class="im" data-ill="nave"></div><b>Naves y bodegas</b><span>Industrial y logística</span><em class="tgo">Busco esto →</em></button>
+<button type="button" class="tile pz" data-b="Terreno"><div class="im" data-ill="terreno"></div><b>Terrenos</b><span>Habitacional, comercial e industrial</span><em class="tgo">Busco esto →</em></button>
+</div>
+</div></section>
+
+<section class="band" id="visita"><div class="wrap">
+<h2>De tu mensaje a la visita</h2>
+<ol class="bqs b3"><li><div><h3>Nos dices qué buscas</h3><p class="mute">Zona, tipo de espacio y presupuesto.</p></div></li><li><div><h3>Te escribimos por WhatsApp</h3><p class="mute">Te mandamos fotos, precio y ubicación de los que te queden.</p></div></li><li><div><h3>Lo visitas y negocias</h3><p class="mute">Te lo muestra el dueño o un broker de la red. Con ellos acuerdas el precio.</p></div></li></ol>
+</div></section>
+
+<section class="band faq" id="faq"><div class="wrap split" style="align-items:start">
+<h2>Preguntas frecuentes</h2>
+<div>
+<details id="qbon" hidden><summary>¿Qué es el Bono Metros Vivos?</summary><p>Un descuento que da el dueño a quien llega por nosotros. Se resta del precio, o del primer mes de renta, cuando firmas. Solo aplica en los inmuebles que lo dicen y si te registras aquí antes de visitarlos. Vale 12 meses desde tu registro y no aplica si el dueño ya te conocía.</p></details>
+<details><summary>¿Quiénes son ustedes?</summary><p>Somos una agencia de marketing inmobiliario. Anunciamos inmuebles, atendemos a quien se interesa y lo conectamos con el dueño o con un broker de la red.</p></details>
+<details><summary>¿Quién me muestra el inmueble?</summary><p>El dueño o un broker de la red. Antes de la visita te decimos el nombre de la persona que te recibe.</p></details>
+<details><summary>¿Con quién negocio el precio?</summary><p>Con el dueño, o con el broker que lleva el inmueble. La compra o la renta la firmas con el dueño.</p></details>
+<details><summary>¿Y si no tienen lo que busco?</summary><p>Guardamos tu solicitud y te escribimos cuando llegue algo que te quede.</p></details>
+<details><summary>¿Quién ve mis datos?</summary><p>El dueño y el broker ven tu nombre y lo que buscas, para organizar la visita. Los detalles están en el aviso de privacidad.</p></details>
+</div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="wrap split">
+<div><h2>¿Prefieres hablarlo?</h2><p>Escríbenos por WhatsApp y te respondemos el mismo día hábil.</p></div>
+<div class="actions" style="justify-content:flex-start">
+<a class="btn k" href="https://wa.me/528138643612?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Metros%20Vivos">WhatsApp 81 3864 3612</a>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<div><b style="color:var(--ink)">Metros Vivos</b><br>Operado por Cuponation, S.A. de C.V.<br>Blvd. Manuel J. Clouthier 304, Piso 4, Suite 400, Jardines del Campestre, C.P. 37128, León de los Aldama, Guanajuato, México<br><a href="mailto:cuponationmex@gmail.com">cuponationmex@gmail.com</a></div>
+<div><a href="/aviso-privacidad.html" data-legal="d-aviso">Aviso de privacidad</a><a href="/terminos-condiciones.html" data-legal="d-terminos">Términos y condiciones</a><a href="promover.html">¿Tienes un inmueble? Promuévelo</a></div>
+</div></footer>
+<dialog class="legal" id="d-aviso" aria-labelledby="d-aviso-t"><div data-l="es" lang="es"><h2 id="d-aviso-t" tabindex="-1" autofocus>Aviso de privacidad integral</h2>
+<p class="upd">Última actualización: 30 de diciembre de 2026</p>
+<p>Este aviso aplica a dueños de inmuebles, personas interesadas en comprar o rentar, brokers que colaboran con Metros Vivos y visitantes del sitio.</p>
+<h3>1. Responsable</h3>
+<p>Cuponation, S.A. de C.V., que opera el sitio y la marca Metros Vivos, con domicilio en Blvd. Manuel J. Clouthier 304, Piso 4, Suite 400, Jardines del Campestre, C.P. 37128, León de los Aldama, Guanajuato, México, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y demás normativa aplicable.</p>
+<h3>2. Datos que recabamos</h3>
+<p>Recabamos datos por el sitio, los formularios de nuestros anuncios en Meta, WhatsApp, el correo, la plataforma y los documentos que firmes.</p>
+<ul><li><b>Dueño o desarrollador:</b> nombre, WhatsApp, correo, dirección, fotos y características del inmueble, precio o renta, bono que ofrezcas y tu relación con el inmueble. Si firmas el contrato: RFC, si eres único dueño y si tu matrimonio es por sociedad conyugal, y la empresa y tu cargo si firmas por una. Si hace falta para la operación: domicilio, identificación oficial, estado civil y documentos del inmueble.</li><li><b>Persona que quiere comprar o rentar:</b> nombre, WhatsApp, inmueble que buscas o que te interesó y el bono que mostraba, presupuesto, forma de pago, visitas, comentarios y ofertas. Si la operación avanza: identificación oficial, RFC, domicilio y ocupación.</li><li><b>Broker:</b> nombre, WhatsApp, ciudad o zona de trabajo y si tienes un inmueble para proponer. Si firmas un contrato: correo, domicilio, RFC, identificación oficial, acreditación cuando la ley la pida, datos para facturar y pagarte, y tu actividad en la plataforma.</li><li><b>Quien firma en la plataforma:</b> nombre, correo que recibió el código, fecha y hora, dirección IP y equipo usado, para comprobar la firma.</li><li><b>Visitante del sitio:</b> dirección IP, tipo de navegador, idioma elegido y páginas visitadas, mediante cookies y tecnologías similares.</li></ul>
+<p>El precio, el presupuesto, la forma de pago, los documentos del inmueble y los datos para pagarte son financieros o patrimoniales. Los usamos con tu consentimiento expreso o cuando son necesarios para cumplir un contrato contigo. <b>No recabamos datos personales sensibles.</b></p>
+<p>Si un broker nos da tus datos, debe tener tu permiso. Te enviamos este aviso en nuestro primer mensaje, y puedes pedirnos que los eliminemos.</p>
+<h3>3. Para qué los usamos</h3>
+<p><b>Finalidades necesarias</b> (sin ellas no podemos atender tu solicitud):</p>
+<ul><li><b>Dueños:</b> evaluar tu inmueble y decidir si lo promovemos; publicarlo en nuestra página, redes y anuncios si firmas el contrato; presentarte interesados, coordinar visitas y pasarte ofertas; registrar el bono que ofrezcas; cobrar el honorario.</li><li><b>Personas que quieren comprar o rentar:</b> atender tu solicitud, avisarte de inmuebles que te sirvan, registrarte con el dueño, coordinar visitas, pasarle tus ofertas y comprobar que te toca el bono.</li><li><b>Brokers:</b> revisar tu solicitud, celebrar y cumplir el contrato, registrar los inmuebles que propongas, asignarte visitas y pagarte tu parte del honorario.</li><li><b>Todos:</b> contactarte para dar seguimiento; comprobar firmas; llevar el registro de presentaciones, visitas y ofertas como base del honorario y del bono; identificarte y presentar los avisos que exige la ley antilavado; cumplir otras obligaciones legales y atender requerimientos de autoridades.</li></ul>
+<p><b>Finalidades adicionales</b> (no son necesarias para el servicio):</p>
+<ul><li>Enviarte por WhatsApp información sobre oportunidades y novedades inmobiliarias.</li><li>Medir y mejorar nuestro sitio y nuestras campañas de publicidad.</li></ul>
+<p>Las finalidades adicionales requieren tu consentimiento. Si no las quieres, dínoslo en cualquier momento por WhatsApp al 81 3864 3612. Tu negativa no afectará la atención de tu solicitud. Por ese mismo medio puedes pedir que limitemos el uso o la divulgación de tus datos.</p>
+<h3>4. Con quién compartimos tus datos</h3>
+<p>Compartimos solo lo necesario para cada operación:</p>
+<ul><li><b>Público del sitio, redes y anuncios:</b> fotos, zona, características, precio y bono del inmueble, si el dueño firmó el contrato. No publicamos la calle, el número ni el nombre del dueño.</li><li><b>Dueño del inmueble</b>, para saber quién preguntó por su inmueble por medio de Metros Vivos, confirmar visitas, mostrarlo y decidir sobre ofertas. Del interesado, desde que pregunta: nombre de pila, dos últimos números de su teléfono, fecha y medio por el que llegó. Si agenda visita u oferta: nombre completo, horario, forma de pago, comentarios y ofertas. Del broker: nombre.</li><li><b>Broker de nuestra red asignado</b>, para mostrar el inmueble, negociar y dar seguimiento. Del interesado: nombre, qué busca, presupuesto y forma de pago, sin su teléfono. Del dueño: nombre, dirección del inmueble y horario.</li><li><b>Persona interesada</b>, para visitar el inmueble y ofertar. Del inmueble: lo que el dueño autorizó publicar y la dirección para la visita. De quien lo muestra, sea el dueño o un broker: nombre.</li><li><b>Notarías</b>, para formalizar la operación: datos de las partes y del inmueble, si la operación avanza.</li><li><b>Autoridades competentes:</b> lo que la ley exija.</li></ul>
+<p><b>Tu aceptación:</b> al marcar la casilla del formulario o firmar un documento con nosotros, aceptas que compartamos tus datos como se indica en este punto. Si no aceptas, no marques la casilla y escríbenos por WhatsApp; puede que no logremos coordinar visitas o promover tu inmueble. Los datos necesarios para cumplir un contrato contigo o exigidos por la ley pueden compartirse sin ese permiso.</p>
+<p>Los brokers tratan los datos de los interesados por cuenta nuestra y se obligan por contrato a usarlos solo para la operación asignada. El dueño se obliga a usarlos solo para la operación de su inmueble. Quien recibe tus datos debe respetar este aviso.</p>
+<p>No vendemos tus datos ni los compartimos con otros terceros para sus propios fines.</p>
+<h3>5. Proveedores de servicios</h3>
+<p>Usamos proveedores que pueden tratar datos por cuenta nuestra: WhatsApp (Meta) para la comunicación; Meta y Google para formularios, publicidad y medición; Supabase para guardar solicitudes, fotos y contratos; Brevo para enviar correos; y GitHub para alojar el sitio. Si aceptas recibir avisos automáticos por WhatsApp, usamos tu nombre, tu número y cuántos pendientes tienes; puedes apagarlos en tu panel. Algunos pueden guardar los datos fuera de México. Tratan los datos conforme a nuestras instrucciones y a sus propias políticas de privacidad.</p>
+<h3>6. Derechos ARCO y revocación del consentimiento</h3>
+<p>Tienes derecho a Acceder a tus datos, Rectificarlos, Cancelarlos u Oponerte a su uso (derechos ARCO), así como a revocar tu consentimiento y limitar el uso o divulgación de tus datos.</p>
+<p>Cuponation, S.A. de C.V., a través de su área de privacidad, atiende estas solicitudes. Envía la tuya al correo <a href="mailto:cuponationmex@gmail.com">cuponationmex@gmail.com</a> o por WhatsApp al <b>81 3864 3612</b> con:</p>
+<ul><li>tu nombre y un medio para responderte;</li><li>el derecho que deseas ejercer;</li><li>una descripción clara de los datos involucrados y, si pides una corrección, el documento que la respalde;</li><li>una copia de tu identificación oficial, o la de tu representante con el documento que acredite la representación.</li></ul>
+<p>El trámite es gratuito. Te responderemos en un plazo máximo de 20 días hábiles desde que recibamos tu solicitud y, si procede, la haremos efectiva en los 15 días hábiles siguientes. Estos plazos pueden ampliarse una sola vez por un periodo igual si el caso lo justifica.</p>
+<p>Puedes revocar tu consentimiento por el mismo medio. La revocación no tiene efectos retroactivos ni cancela obligaciones ya contraídas, como el registro de interesados presentados o un bono ya ofrecido.</p>
+<h3>7. Cookies y tecnologías similares</h3>
+<p>El sitio puede usar cookies propias y de terceros (como Meta y Google) para que funcione correctamente, recordar tu idioma, medir visitas y mostrar anuncios relacionados. Puedes desactivarlas o borrarlas desde la configuración de tu navegador; algunas funciones del sitio podrían verse afectadas.</p>
+<h3>8. Conservación</h3>
+<p>Conservamos tus datos solo mientras sean necesarios para las finalidades descritas:</p>
+<ul><li><b>Registro de presentaciones, visitas y bonos:</b> al menos los 12 meses de protección del honorario y del bono.</li><li><b>Documentos de operaciones sujetas a la ley antilavado:</b> 10 años desde la operación.</li><li><b>Otros contratos, constancias de firma y facturas:</b> el plazo que exija la ley.</li></ul>
+<p>Después bloqueamos los datos durante el plazo en que pueda haber reclamaciones y los eliminamos de forma segura. Si una falla de seguridad te afecta de forma importante, te avisaremos de inmediato.</p>
+<h3>9. Cambios a este aviso</h3>
+<p>La versión vigente siempre estará publicada en metrosvivos.com con su fecha de actualización. Si cambiamos para qué usamos tus datos o con quién los compartimos, te avisaremos por WhatsApp y te pediremos un nuevo consentimiento cuando la ley lo exija.</p>
+<h3>10. Autoridad</h3>
+<p>Si consideras que tu derecho a la protección de datos ha sido vulnerado, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno del Gobierno de México.</p></div><div data-l="en" lang="en" hidden><h2 id="d-aviso-t-en" tabindex="-1" autofocus>Privacy notice</h2>
+<p class="upd">Last updated: December 30, 2026</p>
+<p class="upd"><b>This is a translation provided for your convenience. If there is any difference, the Spanish version applies.</b></p>
+<p>This notice applies to property owners, people interested in buying or renting, brokers who work with Metros Vivos and site visitors.</p>
+<h3>1. Data controller</h3>
+<p>Cuponation, S.A. de C.V., which operates the site and the Metros Vivos brand, located at Blvd. Manuel J. Clouthier 304, Piso 4, Suite 400, Jardines del Campestre, C.P. 37128, León de los Aldama, Guanajuato, México, is responsible for processing your personal data under Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties and other applicable rules.</p>
+<h3>2. Data we collect</h3>
+<p>We collect data through the site, the forms in our Meta ads, WhatsApp, email, the platform and the documents you sign.</p>
+<ul><li><b>Owner or developer:</b> name, WhatsApp, email, address, photos and features of the property, price or rent, any bonus you offer and your relationship to the property. If you sign the agreement: tax ID (RFC), whether you are the sole owner and whether you are married under community property, and the company and your position if you sign for one. If needed for the transaction: home address, official ID, marital status and property documents.</li><li><b>Person looking to buy or rent:</b> name, WhatsApp, the property you are looking for or were interested in and the bonus it showed, budget, payment method, visits, comments and offers. If the transaction moves forward: official ID, tax ID, address and occupation.</li><li><b>Broker:</b> name, WhatsApp, city or area where you work and whether you have a property to propose. If you sign an agreement: email, address, tax ID, official ID, accreditation when required by law, details to invoice and pay you, and your activity on the platform.</li><li><b>Anyone who signs on the platform:</b> name, email that received the code, date and time, IP address and device used, to prove the signature.</li><li><b>Site visitor:</b> IP address, browser type, chosen language and pages visited, through cookies and similar technologies.</li></ul>
+<p>The price, budget, payment method, property documents and payment details are financial or asset data. We use them with your express consent or when they are necessary to perform a contract with you. <b>We do not collect sensitive personal data.</b></p>
+<p>If a broker gives us your data, they must have your permission. We send you this notice in our first message, and you can ask us to delete the data.</p>
+<h3>3. What we use it for</h3>
+<p><b>Necessary purposes</b> (without them we cannot handle your request):</p>
+<ul><li><b>Owners:</b> evaluate your property and decide whether to promote it; publish it on our site, social media and ads if you sign the agreement; introduce interested people, arrange visits and pass on offers; record any bonus you offer; collect the fee.</li><li><b>People looking to buy or rent:</b> handle your request, tell you about suitable properties, register you with the owner, arrange visits, pass on your offers and confirm that you are entitled to the bonus.</li><li><b>Brokers:</b> review your request, enter into and perform the agreement, register the properties you propose, assign you visits and pay your share of the fee.</li><li><b>Everyone:</b> contact you to follow up; prove signatures; keep the record of introductions, visits and offers that supports the fee and the bonus; identify you and file the notices required by anti-money-laundering law; meet other legal obligations and respond to requests from authorities.</li></ul>
+<p><b>Additional purposes</b> (not necessary for the service):</p>
+<ul><li>Send you information on real estate opportunities and news by WhatsApp.</li><li>Measure and improve our site and our advertising campaigns.</li></ul>
+<p>Additional purposes require your consent. If you do not want them, tell us at any time on WhatsApp at 81 3864 3612. Saying no will not affect how we handle your request. You can use the same channel to ask us to limit the use or disclosure of your data.</p>
+<h3>4. Who we share your data with</h3>
+<p>We share only what each transaction needs:</p>
+<ul><li><b>The public on the site, social media and ads:</b> photos, area, features, price and bonus of the property, if the owner signed the agreement. We do not publish the street, number or owner’s name.</li><li><b>Property owner</b>, to know who asked about their property through Metros Vivos, confirm visits, show it and decide on offers. About the interested person, from the moment they ask: first name, last two digits of their phone, date and how they arrived. If they schedule a visit or make an offer: full name, time, payment method, comments and offers. About the broker: name.</li><li><b>Assigned broker in our network</b>, to show the property, negotiate and follow up. About the interested person: name, what they are looking for, budget and payment method, without their phone. About the owner: name, property address and time.</li><li><b>Interested person</b>, to visit the property and make an offer. About the property: what the owner authorized us to publish and the address for the visit. About whoever shows it, the owner or a broker: name.</li><li><b>Notaries</b>, to formalize the transaction: details of the parties and the property, if the transaction moves forward.</li><li><b>Competent authorities:</b> whatever the law requires.</li></ul>
+<p><b>Your acceptance:</b> by checking the box on the form or signing a document with us, you agree to our sharing your data as described in this section. If you do not agree, do not check the box and message us on WhatsApp; we may be unable to arrange visits or promote your property. Data needed to perform a contract with you or required by law may be shared without that permission.</p>
+<p>Brokers process interested people’s data on our behalf and are bound by contract to use it only for the assigned transaction. The owner is bound to use it only for the transaction on their property. Whoever receives your data must respect this notice.</p>
+<p>We do not sell your data or share it with other third parties for their own purposes.</p>
+<h3>5. Service providers</h3>
+<p>We use providers that may process data on our behalf: WhatsApp (Meta) for communication; Meta and Google for forms, advertising and measurement; Supabase to store requests, photos and agreements; Brevo to send email; and GitHub to host the site. If you agree to receive automatic WhatsApp notices, we use your name, your number and how many pending items you have; you can turn them off in your dashboard. Some may store data outside Mexico. They process data under our instructions and their own privacy policies.</p>
+<h3>6. Your rights (ARCO) and withdrawing consent</h3>
+<p>You have the right to access, correct or delete your data or object to its use (known in Mexico as ARCO rights), as well as to withdraw your consent and limit the use or disclosure of your data.</p>
+<p>Cuponation, S.A. de C.V., through its privacy department, handles these requests. Send yours by email to <a href="mailto:cuponationmex@gmail.com">cuponationmex@gmail.com</a> or on WhatsApp at <b>81 3864 3612</b> with:</p>
+<ul><li>your name and a way to reply to you;</li><li>the right you want to exercise;</li><li>a clear description of the data involved and, if you ask for a correction, the document that supports it;</li><li>a copy of your official ID, or your representative’s ID with the document proving their authority.</li></ul>
+<p>The process is free. We will reply within 20 business days of receiving your request and, if it applies, carry it out within the following 15 business days. These periods may be extended once for an equal period if the case justifies it.</p>
+<p>You can withdraw your consent through the same channel. Withdrawal is not retroactive and does not cancel obligations already made, such as the record of people introduced or a bonus already offered.</p>
+<h3>7. Cookies and similar technologies</h3>
+<p>The site may use its own and third-party cookies (such as Meta and Google) to work properly, remember your language, measure visits and show related ads. You can disable or delete them in your browser settings; some site features may be affected.</p>
+<h3>8. How long we keep it</h3>
+<p>We keep your data only as long as needed for the purposes described:</p>
+<ul><li><b>Record of introductions, visits and bonuses:</b> at least the 12-month protection period for the fee and the bonus.</li><li><b>Documents for transactions subject to anti-money-laundering law:</b> 10 years from the transaction.</li><li><b>Other agreements, signature records and invoices:</b> the period required by law.</li></ul>
+<p>Afterwards we block the data for the period in which claims may arise and then delete it securely. If a security failure significantly affects you, we will notify you immediately.</p>
+<h3>9. Changes to this notice</h3>
+<p>The current version will always be published at metrosvivos.com with its update date. If we change what we use your data for or who we share it with, we will notify you on WhatsApp and ask for new consent when the law requires it.</p>
+<h3>10. Authority</h3>
+<p>If you believe your right to data protection has been violated, you can go to Mexico’s Secretaría Anticorrupción y Buen Gobierno (Anti-Corruption and Good Government Ministry).</p></div>
+<form method="dialog"><button class="btn k">Cerrar</button></form></dialog>
+<dialog class="legal" id="d-terminos" aria-labelledby="d-terminos-t"><div data-l="es" lang="es"><h2 id="d-terminos-t" tabindex="-1" autofocus>Términos y condiciones</h2>
+<p class="upd">Última actualización: 30 de diciembre de 2026</p>
+<h3>1. Quiénes somos</h3>
+<p>Este sitio y la marca Metros Vivos son operados por Cuponation, S.A. de C.V., con domicilio en Blvd. Manuel J. Clouthier 304, Piso 4, Suite 400, Jardines del Campestre, C.P. 37128, León de los Aldama, Guanajuato, México. Contacto: WhatsApp 81 3864 3612 y correo cuponationmex@gmail.com. Al usar el sitio aceptas estos términos.</p>
+<h3>2. Qué hacemos</h3>
+<p>Somos una agencia de marketing inmobiliario por resultados. Promovemos los inmuebles que aceptamos, pagamos su publicidad, recibimos a las personas interesadas y coordinamos las visitas.</p>
+<p>No representamos al dueño ni al comprador o inquilino, no negociamos y no firmamos por ellos. El inmueble lo muestra y lo negocia su dueño o un broker independiente. La compraventa o la renta se acuerda y se firma directamente entre el dueño y el comprador o inquilino.</p>
+<h3>3. Enviar una solicitud no obliga a nadie</h3>
+<p>Enviar una solicitud no genera ninguna obligación para ti ni para nosotros. Revisamos cada inmueble y decidimos libremente si lo promovemos. No garantizamos que un inmueble se venda o se rente, ni en qué plazo o precio.</p>
+<h3>4. Si eres dueño</h3>
+<ul><li>Publicar y promover tu inmueble no tiene costo para ti.</li><li>Solo promovemos un inmueble después de que firmes el contrato de marketing. Ese documento fija el honorario por resultado, cuándo se paga y cuánto tiempo se protege a los interesados que te presentamos.</li><li>Pagas el honorario solo si cierras con una persona que llegó por nosotros o por un broker de nuestra red, como lo dice tu contrato.</li><li>No pedimos exclusividad: puedes seguir ofreciendo tu inmueble por tu cuenta o con otros.</li><li>Si estos términos y tu contrato firmado dicen algo distinto, vale el contrato firmado.</li></ul>
+<h3>5. Si buscas un inmueble</h3>
+<ul><li>Los datos, fotos, precio y características de cada inmueble los da su dueño. Publicamos solo lo que el dueño autorizó.</li><li>El precio y la disponibilidad pueden cambiar. La publicación es una invitación a conocer el inmueble: la operación se acuerda con el dueño.</li><li>La dirección exacta se da al agendar la visita, cuando el dueño te acepta como interesado.</li><li>Antes de pagar o firmar, revisa los documentos del inmueble con un notario o la persona de tu confianza.</li></ul>
+<h3>6. Bono Metros Vivos</h3>
+<p>Algunos dueños ofrecen un bono: un descuento para quien llega por nosotros. Solo aplica en los inmuebles que lo muestran, con estas reglas:</p>
+<ul><li>Lo da el dueño. Nosotros no lo pagamos ni entregamos dinero.</li><li>En venta, se resta del precio que acuerdes con el dueño, al firmar. En renta, se resta del primer mes.</li><li>Para recibirlo, regístrate con nosotros para ese inmueble antes de visitarlo, mientras el bono está publicado.</li><li>Vale 12 meses desde tu registro, aunque después el dueño lo baje o lo quite, o deje de anunciarse con nosotros.</li><li>No aplica si el dueño no te acepta como interesado, por ejemplo porque ya te conocía.</li><li>Si tu oferta ya incluye el bono, dilo por escrito al hacerla.</li><li>El dueño se compromete por contrato a respetarlo. Si no lo hace, escríbenos al WhatsApp 81 3864 3612 y te damos la información de tu registro.</li></ul>
+<h3>7. Si eres broker</h3>
+<p>Enviar tu solicitud no te hace parte de la red. Para colaborar hace falta que la aceptemos y que ambos firmemos un contrato, donde se fijan las reglas y tu parte del honorario. Trabajas por tu cuenta y respondes por tener la acreditación que te exija la ley.</p>
+<h3>8. Tus responsabilidades</h3>
+<p>Al enviar una solicitud declaras que la información es verdadera. Si ofreces un inmueble, declaras también que puedes hacerlo o que tienes autorización de quien puede. Si nos das datos de otra persona, debes tener su permiso.</p>
+<h3>9. Contenido del sitio</h3>
+<p>Las ilustraciones y los ejemplos marcados como tales no son ofertas. Los textos informativos no son asesoría legal, fiscal ni financiera.</p>
+<h3>10. Marcas y propiedad intelectual</h3>
+<p>El diseño, los textos y las ilustraciones del sitio pertenecen a Metros Vivos y no pueden copiarse sin permiso.</p>
+<h3>11. Servicios de terceros</h3>
+<p>El sitio enlaza a servicios de terceros, como WhatsApp. Su uso se rige por los términos de esos servicios y no somos responsables de su funcionamiento.</p>
+<h3>12. Responsabilidad</h3>
+<p>El sitio se ofrece “tal cual”. No somos responsables por interrupciones del sitio ni por decisiones que tomes solo con base en su contenido. Nada de esto limita los derechos que te otorga la ley.</p>
+<h3>13. Privacidad</h3>
+<p>El tratamiento de tus datos se rige por nuestro <a href="#aviso" data-legal="d-aviso">aviso de privacidad</a>.</p>
+<h3>14. Cambios, ley aplicable y tribunales</h3>
+<p>Podemos modificar estos términos. La versión vigente estará publicada en este sitio. Los cambios no afectan un bono o un contrato que ya tengas. Aplican las leyes de México. Para cualquier controversia son competentes los tribunales de León, Guanajuato, salvo que la ley te dé derecho a acudir a otros.</p></div><div data-l="en" lang="en" hidden><h2 id="d-terminos-t-en" tabindex="-1" autofocus>Terms and conditions</h2>
+<p class="upd">Last updated: December 30, 2026</p>
+<p class="upd"><b>This is a translation provided for your convenience. If there is any difference, the Spanish version applies.</b></p>
+<h3>1. Who we are</h3>
+<p>This site and the Metros Vivos brand are operated by Cuponation, S.A. de C.V., located at Blvd. Manuel J. Clouthier 304, Piso 4, Suite 400, Jardines del Campestre, C.P. 37128, León de los Aldama, Guanajuato, México. Contact: WhatsApp 81 3864 3612 and email cuponationmex@gmail.com. By using the site you accept these terms.</p>
+<h3>2. What we do</h3>
+<p>We are a results-based real estate marketing agency. We promote the properties we accept, pay for their advertising, receive interested people and arrange visits.</p>
+<p>We do not represent the owner, the buyer or the tenant, and we do not negotiate or sign for them. The property is shown and negotiated by its owner or an independent broker. The sale or lease is agreed and signed directly between the owner and the buyer or tenant.</p>
+<h3>3. Sending a request does not bind anyone</h3>
+<p>Sending a request creates no obligation for you or for us. We review each property and freely decide whether to promote it. We do not guarantee that a property will be sold or rented, or in what time frame or at what price.</p>
+<h3>4. If you are an owner</h3>
+<ul><li>Listing and promoting your property has no cost for you.</li><li>We only promote a property after you sign the marketing agreement. That document sets the success fee, when it is paid and how long the people we introduce to you are protected.</li><li>You pay the fee only if you close with someone who came through us or through a broker in our network, as stated in your agreement.</li><li>We do not ask for exclusivity: you can keep offering your property on your own or with others.</li><li>If these terms and your signed agreement differ, the signed agreement prevails.</li></ul>
+<h3>5. If you are looking for a property</h3>
+<ul><li>The details, photos, price and features of each property are provided by its owner. We publish only what the owner authorized.</li><li>Price and availability may change. A listing is an invitation to see the property: the deal is agreed with the owner.</li><li>The exact address is given when the visit is scheduled, once the owner accepts you as an interested person.</li><li>Before paying or signing, review the property documents with a notary or someone you trust.</li></ul>
+<h3>6. Metros Vivos bonus</h3>
+<p>Some owners offer a bonus: a discount for people who come through us. It only applies to properties that show it, under these rules:</p>
+<ul><li>It is given by the owner. We do not pay it or hand out money.</li><li>For a sale, it is taken off the price you agree on with the owner, at signing. For a rental, it is taken off the first month.</li><li>To receive it, register with us for that property before visiting it, while the bonus is published.</li><li>It is valid for 12 months from your registration, even if the owner later lowers or removes it, or stops advertising with us.</li><li>It does not apply if the owner does not accept you as an interested person, for example because they already knew you.</li><li>If your offer already includes the bonus, say so in writing when you make it.</li><li>The owner commits by contract to honor it. If they do not, write to us on WhatsApp at 81 3864 3612 and we will give you the information on your registration.</li></ul>
+<h3>7. If you are a broker</h3>
+<p>Sending your request does not make you part of the network. To work with us, we need to accept it and we both need to sign an agreement that sets the rules and your share of the fee. You work independently and are responsible for holding the accreditation required by law.</p>
+<h3>8. Your responsibilities</h3>
+<p>By sending a request you state that the information is true. If you offer a property, you also state that you may do so or that you are authorized by someone who may. If you give us another person’s details, you must have their permission.</p>
+<h3>9. Site content</h3>
+<p>Illustrations and examples marked as such are not offers. Informational texts are not legal, tax or financial advice.</p>
+<h3>10. Trademarks and intellectual property</h3>
+<p>The design, texts and illustrations on the site belong to Metros Vivos and may not be copied without permission.</p>
+<h3>11. Third-party services</h3>
+<p>The site links to third-party services, such as WhatsApp. Their use is governed by their own terms and we are not responsible for how they work.</p>
+<h3>12. Liability</h3>
+<p>The site is offered “as is”. We are not responsible for site interruptions or for decisions you make based only on its content. None of this limits the rights the law gives you.</p>
+<h3>13. Privacy</h3>
+<p>The processing of your data is governed by our <a href="#aviso" data-legal="d-aviso">privacy notice</a>.</p>
+<h3>14. Changes, governing law and courts</h3>
+<p>We may change these terms. The current version will be published on this site. Changes do not affect a bonus or agreement you already have. The laws of Mexico apply. Any dispute falls under the courts of León, Guanajuato, unless the law entitles you to go to others.</p></div>
+<form method="dialog"><button class="btn k">Cerrar</button></form></dialog>
+
+<script>
+/* Idioma: inglés si el navegador está en inglés, o con ?lang=en / ?lang=es (se recuerda). */
+const LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');let l=q;try{if(q)localStorage.setItem('ate_lang',q);else l=localStorage.getItem('ate_lang')}catch(e){}l=l||navigator.language||'es';return /^en/i.test(l)?'en':'es'})();
+const L=LANG==='en';
+document.documentElement.lang=LANG;
+const EN={
+"ciudad y zona":"city and area",
+"tipo de espacio":"type of space",
+"comprar o rentar":"buy or rent",
+"Ej. 3,000,000":"E.g. 3,000,000",
+"Presupuesto en pesos (opcional)":"Budget in Mexican pesos (optional)",
+"Ej. León, zona norte":"E.g. León, north side",
+"Ciudad y zona":"City and area",
+"Elige uno":"Choose one",
+"Tipo de espacio":"Type of space",
+"Rentar":"Rent",
+"Comprar":"Buy",
+"¿Qué quieres hacer?":"What do you want to do?",
+"Para comprar o rentar":"To buy or rent",
+"Preguntas":"FAQ",
+"Operado por Cuponation, S.A. de C.V.":"Operated by Cuponation, S.A. de C.V.",
+"Anteriores":"Previous",
+"Siguientes":"Next",
+"Vendido":"Sold",
+"Vendida":"Sold",
+"Rentado":"Rented",
+"Rentada":"Rented",
+"Departamentos":"Apartments",
+"Casas":"Houses",
+"Local disponible":"Space available",
+"Se renta":"For rent",
+"Se vende":"For sale",
+"Locales comerciales":"Retail spaces",
+"A pie de calle y en plazas":"Street-level and in shopping centers",
+"Café":"Café",
+"Farmacia":"Pharmacy",
+"Tu marca":"Your brand",
+"Naves y bodegas":"Warehouses & industrial",
+"Industrial y logística":"Industrial and logistics",
+"Terrenos":"Land",
+"Habitacional, comercial e industrial":"Residential, commercial and industrial",
+"Oficinas":"Offices",
+"Renta":"Rent",
+"Tipo":"Type",
+"Cómo funciona":"How it works",
+"aviso de privacidad":"privacy notice",
+"Siguiente":"Next",
+"Preguntas frecuentes":"Frequently asked questions",
+"¿Prefieres hablarlo?":"Prefer to talk?",
+"Escríbenos por WhatsApp y te respondemos el mismo día hábil.":"Message us on WhatsApp and we'll reply the same business day.",
+"Aviso de privacidad":"Privacy notice",
+"Términos y condiciones":"Terms and conditions",
+"Escríbenos por WhatsApp":"Message us on WhatsApp",
+"Departamento":"Apartment",
+"Casa":"House",
+"Local comercial":"Retail space",
+"Nave o bodega":"Warehouse",
+"Terreno":"Land",
+"Venta":"Sale",
+"calle":"street",
+"ciudad":"city",
+"No":"No",
+"A pie de calle":"Street level",
+"Sí":"Yes",
+"Habitacional":"Residential",
+"Industrial":"Industrial",
+"Otro":"Other",
+"Niveles":"Floors",
+"Estacionamiento":"Parking",
+"Recámaras":"Bedrooms",
+"Baños":"Bathrooms",
+"Altura libre":"Clear height",
+"Andenes":"Loading docks",
+"Uso de suelo":"Zoning",
+"Servicios":"Utilities",
+"Nombre":"Name",
+"Ana López":"Ana López",
+"10 dígitos":"10 digits",
+"Enviar por WhatsApp":"Send via WhatsApp",
+"nombre":"name",
+"WhatsApp de 10 dígitos":"10-digit WhatsApp number",
+"aceptar el aviso":"accept the notice",
+"Oficina":"Office",
+"Pisos, privados y edificios completos":"Floors, private offices and whole buildings",
+"¿Quiénes son ustedes?":"Who are you?",
+"Somos una agencia de marketing inmobiliario. Anunciamos inmuebles, atendemos a quien se interesa y lo conectamos con el dueño o con un broker de la red.":"We are a real estate marketing agency. We advertise properties, answer inquiries and connect you with the owner or a broker from the network.",
+"¿Quién me muestra el inmueble?":"Who shows me the property?",
+"El dueño o un broker de la red. Antes de la visita te decimos el nombre de la persona que te recibe.":"The owner or a broker from the network. Before the visit we tell you the name of the person who will meet you.",
+"¿Con quién negocio el precio?":"Who do I negotiate the price with?",
+"Con el dueño, o con el broker que lleva el inmueble. La compra o la renta la firmas con el dueño.":"With the owner, or with the broker handling the property. You sign the purchase or lease with the owner.",
+"¿Y si no tienen lo que busco?":"What if you don’t have what I’m looking for?",
+"Guardamos tu solicitud y te escribimos cuando llegue algo que te quede.":"We keep your request and write to you when something suitable comes in.",
+"¿Quién ve mis datos?":"Who sees my information?",
+"El dueño y el broker ven tu nombre y lo que buscas, para organizar la visita. Los detalles están en el aviso de privacidad.":"The owner and the broker see your name and what you are looking for, to arrange the visit. Details are in the privacy notice.",
+"Metros Vivos | Encuentra tu espacio para comprar o rentar":"Metros Vivos | Find your space to buy or rent",
+"¿Tienes un inmueble?":"Own a property?",
+"¿Tienes un inmueble? Promuévelo":"Own a property? Promote it",
+"Encuentra los metros que buscas.":"Find the space you’re looking for.",
+"Casa, departamento, oficina, local, bodega o terreno. Para comprar o rentar.":"House, apartment, office, retail space, warehouse or land. To buy or rent.",
+"Inmuebles":"Properties",
+"Dinos qué buscas":"Tell us what you want",
+"Estamos por publicar los primeros inmuebles.":"Our first properties are coming soon.",
+"Dinos qué buscas y te escribimos por WhatsApp cuando tengamos uno para ti.":"Tell us what you want and we’ll write to you on WhatsApp when we have one for you.",
+"¿No ves lo que buscas?":"Don’t see what you want?",
+"Cerrar":"Close",
+"Inmuebles disponibles":"Available properties",
+"Todos":"All",
+"En venta":"For sale",
+"En renta":"For rent",
+"Con bono":"With bonus",
+"¿Qué es el Bono Metros Vivos?":"What is the Metros Vivos bonus?",
+"Un descuento que da el dueño a quien llega por nosotros. Se resta del precio, o del primer mes de renta, cuando firmas. Solo aplica en los inmuebles que lo dicen y si te registras aquí antes de visitarlos. Vale 12 meses desde tu registro y no aplica si el dueño ya te conocía.":"A discount the owner gives to people who come through us. It is taken off the price, or the first month of rent, when you sign. It only applies to properties that show it, and only if you register here before visiting them. It is valid for 12 months from your registration and does not apply if the owner already knew you.",
+"Te interesa":"You’re interested in",
+"Quitar":"Remove",
+"Por ahora no hay inmuebles con ese filtro. Dinos qué buscas y te escribimos.":"No properties match that filter right now. Tell us what you want and we’ll write to you.",
+"León, zona norte":"León, north side",
+"¿Qué tipo de espacio buscas?":"What type of space do you want?",
+"Elige uno y te preguntamos los detalles.":"Pick one and we’ll ask you for the details.",
+"Busco esto →":"I want this →",
+"Para vivir o invertir":"To live in or invest",
+"De tu mensaje a la visita":"From your message to the visit",
+"Nos dices qué buscas":"You tell us what you want",
+"Zona, tipo de espacio y presupuesto.":"Area, type of space and budget.",
+"Te escribimos por WhatsApp":"We write to you on WhatsApp",
+"Te mandamos fotos, precio y ubicación de los que te queden.":"We send photos, price and location of the ones that fit.",
+"Lo visitas y negocias":"You visit and negotiate",
+"Te lo muestra el dueño o un broker de la red. Con ellos acuerdas el precio.":"The owner or a broker from the network shows it to you. You agree on the price with them."
+};
+const tr=s=>{if(!L||s==null)return s;const k=String(s).trim().replace(/\s+/g,' ');if(EN[k]!=null)return EN[k];
+let m;if(m=k.match(/^¿Qué quieres hacer con tu (.+)\?$/))return `What do you want to do with your ${(EN[m[1].charAt(0).toUpperCase()+m[1].slice(1)]||m[1]).toLowerCase()}?`;
+if(m=k.match(/^(\$[\d,]+) MXN al mes$/))return m[1]+' MXN per month';
+return s};
+const trDom=root=>{if(!L)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return !p||p.closest('script,style,dialog,#wq')||!n.nodeValue.trim()?2:1}});const ns=[];let n;while(n=w.nextNode())ns.push(n);
+ns.forEach(n=>{const v=n.nodeValue,k=v.trim().replace(/\s+/g,' '),t=EN[k];if(t!=null)n.nodeValue=v.replace(v.trim(),t)});
+root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e=>['placeholder','aria-label','title'].forEach(a=>{const v=e.getAttribute(a);if(v&&EN[v.trim()]!=null)e.setAttribute(a,EN[v.trim()])}))};
+</script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SK='var(--con2)',B='var(--con)',K='var(--ink)',G='var(--glass)',Y='#ffe600',T='var(--tree)';
+const R=(x,y,w,h,f,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${ex}/>`;
+const sh=(x,y,w,h,o=.14)=>R(x,y,w,h,'#000',`opacity="${o}"`);
+const tree=(x,y,s=1)=>R(x-2*s,y-16*s,4*s,16*s,K)+`<circle cx="${x}" cy="${y-24*s}" r="${13*s}" fill="${T}"/><circle cx="${x+5*s}" cy="${y-29*s}" r="${5*s}" fill="#fff" opacity=".15"/>`;
+const ground=R(0,190,320,30,B)+R(0,190,320,3,K);
+const sun=`<circle class="pulse" cx="266" cy="44" r="20" fill="${Y}" opacity=".8"/>`;
+const win=(x0,x1,y0,y1,dx,dy,w,h,seed)=>{let r='';for(let y=y0;y<y1;y+=dy)for(let x=x0;x<x1;x+=dx){const on=((x*7+y*3+seed)%11)<3;r+=on?R(x,y,w,h,Y,`class="tw" style="animation-delay:-${((x*13+y*7)%40)/10}s"`):R(x,y,w,h,G)}return r};
+const TX=(x,y,t,s=15,f='#1a1700')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="${s}" font-weight="800" fill="${f}">${t}</text>`;
+const stamp=(t,x,y,d)=>`<g class="stamp" style="animation-delay:${d}s"><rect x="${x}" y="${y}" width="112" height="36" rx="4" fill="${Y}" stroke="#1a1700" stroke-width="3"/>${TX(x+56,y+25,t,19)}</g>`;
+const person=(c,d,yy=190)=>`<g class="walk" style="animation-delay:-${d}s"><circle cx="0" cy="${yy-31}" r="5" fill="${K}"/><rect x="-5" y="${yy-25}" width="10" height="17" rx="3" fill="${c}"/><rect x="-4" y="${yy-8}" width="3" height="8" fill="${K}"/><rect x="1" y="${yy-8}" width="3" height="8" fill="${K}"/></g>`;
+const ills={
+terreno:()=>R(0,0,320,220,SK)+sun+`<path d="M0 150 L60 138 L140 146 L220 134 L320 144 L320 190 L0 190Z" fill="#d9cfae"/>`+`<rect class="ants" x="56" y="146" width="170" height="36" fill="${Y}" fill-opacity=".18" stroke="#1a1700" stroke-width="2" stroke-dasharray="8 6"/>`+TX(141,170,'1,200 m²',14)+[56,226].map(x=>R(x-2,140,4,12,K)+`<polygon points="${x+2},140 ${x+16},144 ${x+2},148" fill="${Y}"/>`).join('')+R(250,118,4,72,K)+R(234,104,70,30,Y,'rx="3" stroke="#1a1700" stroke-width="2"')+TX(269,124,'Se vende',13)+tree(30,190,1)+tree(296,190,.8)+ground+person(K,3)+stamp('Vendido',8,20,4),
+franq:()=>{const shop=(x,c,txt,f,lit)=>R(x,70,92,120,B)+sh(x+74,70,18,120)+R(x+6,84,80,20,K)+TX(x+46,99,txt,12,f)+`<path d="M${x+2} 108 h88 l-6 14 h-76z" fill="${c}"/>`+R(x+10,126,72,64,lit?Y:G,lit?'class="glow"':'')+R(x+44,126,2,64,K);return R(0,0,320,220,SK)+shop(8,K,'Café','#ffe600')+shop(112,'#9a978e','Farmacia','#fff')+shop(216,Y,'Tu marca','#ffe600',1)+ground+person(Y,1)+person(K,4.5)+person('#e9e7e0',7)+stamp('Rentado',8,20,2)},torre:()=>R(0,0,320,220,SK)+sun+R(24,96,70,94,B,'opacity=".6"')+R(118,42,88,148,B)+sh(186,42,20,148)+Array.from({length:11},(_,i)=>R(112,63+i*13,100,3,K)).join('')+win(126,184,54,185,14,13,10,8,1)+R(198,8,6,34,K)+R(128,8,118,4,K)+R(232,3,16,10,K)+`<g class="trolley">${R(146,12,1.5,26,K)}${R(138,38,18,10,Y)}</g>`+R(222,118,72,72,B)+sh(276,118,18,72)+win(230,272,128,185,14,14,9,8,4)+tree(100,190,.9)+tree(212,190,.8)+ground+person(Y,2)+stamp('Vendido',8,20,0),
+casa:()=>R(0,0,320,220,SK)+sun+R(82,110,156,80,B)+sh(204,110,34,80)+`<polygon points="70,114 160,58 250,114" fill="${K}"/>`+R(206,70,14,30,K)+R(149,146,24,44,K)+R(100,128,36,26,G)+R(186,128,36,26,Y)+R(117,128,2,26,K)+R(203,128,2,26,K)+tree(46,190,1.1)+tree(282,190,.9)+ground+Array.from({length:9},(_,i)=>R(8+i*36,176,3,14,K)).join('')+R(8,180,300,2,K)+[0,1.3,2.6].map(d=>`<circle class="smoke" style="animation-delay:${d}s" cx="213" cy="64" r="7" fill="#8f8d85"/>`).join('')+person(K,5)+stamp('Vendida',8,20,1.8),
+local:()=>R(0,0,320,220,SK)+R(40,48,240,142,B)+sh(250,48,30,142)+R(60,62,200,28,K)+`<text x="160" y="81" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="15" font-weight="700" fill="${Y}">Local disponible</text>`+Array.from({length:10},(_,i)=>R(60+i*20,98,20,16,i%2?K:Y)).join('')+R(64,118,192,72,G)+R(112,118,3,72,K)+R(160,118,3,72,K)+R(208,118,3,72,K)+`<polygon points="70,118 104,118 70,170" fill="#fff" opacity=".28"/>`+R(214,140,58,22,Y)+`<text x="243" y="156" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="700" fill="#1a1700">Se renta</text>`+ground+person(Y,1)+person('#e9e7e0',5.5)+person(K,3.5)+stamp('Rentado',8,6,3.5),
+nave:()=>{let p='M14 100';for(let x=14;x<300;x+=40)p+=` L${x} 82 L${x+40} 100`;return R(0,0,320,220,SK)+sun+R(14,100,286,90,B)+sh(266,100,34,90)+`<path d="${p} Z" fill="${K}"/>`+Array.from({length:6},(_,i)=>R(30+i*38,146,26,44,K)+R(30+i*38,142,26,4,Y)).join('')+ground+`<g class="truck">${R(150,158,96,28,'var(--card)',`stroke="${K}" stroke-width="2"`)}${R(246,164,26,22,Y)}${R(250,168,10,8,G)}<circle cx="166" cy="190" r="7" fill="${K}"/><circle cx="226" cy="190" r="7" fill="${K}"/><circle cx="262" cy="190" r="7" fill="${K}"/></g>`+stamp('Rentada',8,20,5)},
+oficina:()=>{let r=R(0,0,320,220,SK)+R(64,28,96,162,G)+sh(140,28,20,162,.18);for(let y=40;y<190;y+=12)r+=R(64,y,96,1.5,K,'opacity=".45"');for(let x=82;x<160;x+=18)r+=R(x,28,1.5,162,K,'opacity=".45"');return r+`<polygon points="64,28 104,28 64,112" fill="#fff" opacity=".3"/><polygon class="sweep" points="64,190 90,28 116,28 90,190" fill="#fff" opacity="0"/>`+R(117,176,10,12,Y,'class="lift"')+R(172,74,84,116,B)+sh(236,74,20,116)+win(180,232,84,184,14,14,9,8,2)+tree(40,190,1)+tree(282,190,1.1)+ground+person(Y,0)+person(K,4)+stamp('Rentado',196,22,6)},
+depto:()=>R(0,0,320,220,SK)+R(30,22,176,124,G)+`<g class="cloud"><ellipse cx="62" cy="44" rx="18" ry="7" fill="#fff" opacity=".9"/><ellipse cx="72" cy="39" rx="11" ry="8" fill="#fff" opacity=".9"/></g>`+`<circle class="glow" cx="238" cy="62" r="46" fill="${Y}" opacity=".3"/>`+R(44,82,30,64,B)+R(80,62,26,84,B)+R(112,92,34,54,B)+R(152,54,24,92,B)+R(182,96,20,50,B)+win(86,104,70,140,10,12,5,6,3)+win(156,174,62,140,10,12,5,6,5)+R(30,22,176,124,'none',`stroke="${K}" stroke-width="6"`)+R(116,22,4,124,K)+R(0,174,320,46,B)+R(0,174,320,3,K)+`<ellipse cx="118" cy="200" rx="96" ry="12" fill="${K}" opacity=".12"/>`+R(38,124,156,28,K,'rx="8"')+R(32,146,168,32,K,'rx="10"')+R(56,130,30,20,Y,'rx="4"')+R(236,60,4,114,K)+`<polygon points="222,62 254,62 246,38 230,38" fill="${Y}"/>`+R(262,150,32,26,K)+`<circle cx="270" cy="140" r="12" fill="${T}"/><circle cx="286" cy="132" r="14" fill="${T}"/><circle cx="278" cy="120" r="10" fill="${T}"/>`+stamp('Vendido',196,178,2.5)
+};
+const ill=t=>`<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${(ills[t]||ills.torre)()}</svg>`;
+document.querySelectorAll('[data-ill]').forEach(e=>{e.innerHTML=ill(e.dataset.ill)});
+
+
+
+const $=id=>document.getElementById(id);
+
+const gal=$('gal'),gup=()=>{$('gprev').disabled=gal.scrollLeft<4;$('gnext').disabled=gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-4};const gstep=()=>gal.querySelector('.tile').offsetWidth+16;$('gprev').onclick=()=>gal.scrollBy({left:-gstep()});$('gnext').onclick=()=>gal.scrollBy({left:gstep()});gal.addEventListener('scroll',gup,{passive:true});addEventListener('resize',gup);gup();
+const WA='528138643612';
+const LIVE=/(^|\.)metrosvivos\.com$/.test(location.hostname);
+const SUPABASE_URL='https://rnujcgdffpkhfyvbpzeh.supabase.co',SUPABASE_KEY='sb_publishable_jb_EhYLWxVYGAZ-tsGOrew_nbSRh2re';
+const utm=n=>new URLSearchParams(location.search).get(n)||null;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]');if(!a)return;e.preventDefault();const d=$(a.dataset.legal);d.showModal();d.scrollTop=0});
+let INT=null;(()=>{// Inmuebles que Metros Vivos publicó desde su panel
+const PZ=[],TN={dep:['Departamento','Apartment'],loc:['Local comercial','Retail space'],ofi:['Oficina','Office'],bod:['Bodega','Storage unit'],casa:['Casa','House'],nave:['Nave industrial','Warehouse'],ter:['Terreno','Land'],edi:['Edificio','Building']};
+const TF={dep:'Departamento',loc:'Local comercial',casa:'Casa',nave:'Nave o bodega',bod:'Nave o bodega',ter:'Terreno',ofi:'Oficina',edi:'Oficina'};
+const CA={m2:['Superficie','Floor area','m²'],terr:['Terreno','Land area','m²'],con:['Construcción','Built area','m²'],bal:['Terraza','Terrace','m²'],rec:['Recámaras','Bedrooms',''],ban:['Baños','Bathrooms',''],est:['Estacionamientos','Parking spaces',''],niv:['Niveles','Floors',''],fre:['Frente','Frontage','m'],fon:['Fondo','Depth','m'],alt:['Altura libre','Clear height','m'],uso:['Uso de suelo','Land use',''],giro:['Giros permitidos','Allowed businesses',''],and:['Andenes','Loading docks',''],kva:['Energía','Power','kVA'],pri:['Privados','Private offices',''],aco:['Acondicionada','Fitted out',''],ser:['Servicios','Utilities',''],man:['Mantenimiento al mes','Monthly maintenance','$'],amu:['Amueblado','Furnished',''],mas:['Acepta mascotas','Pets allowed','']};
+const G=(a,b)=>L?b:a,din=n=>'$'+Math.round(n).toLocaleString('es-MX'),fot=x=>esc(SUPABASE_URL+'/storage/v1/object/public/mv-portal/'+x);
+const pre=x=>[x.pv?din(x.pv):'',x.pr?din(x.pr)+G(' al mes',' per month'):''].filter(Boolean).join(G(' o ',' or '));
+const cav=(k,v)=>k==='man'?(Number(v)?din(v):G('No paga','None')):v==='si'?G('Sí','Yes'):v==='no'?'No':(isNaN(v)?String(v):Number(v).toLocaleString('es-MX'))+(CA[k][2]?' '+CA[k][2]:'');
+const res=x=>{const f=x.f,a=f.m2||f.con||f.terr;return[a?Number(a).toLocaleString('es-MX')+' m²':'',f.rec?f.rec+(f.rec==1?G(' recámara',' bedroom'):G(' recámaras',' bedrooms')):'',f.ban?f.ban+(f.ban==1?G(' baño',' bath'):G(' baños',' baths')):''].filter(Boolean).join(', ')};
+const opn=x=>x.op==='v'?G('En venta','For sale'):x.op==='r'?G('En renta','For rent'):G('Venta o renta','Sale or rent');
+const hb=x=>!!(x.bv||x.br),bt=()=>G('Bono disponible','Bonus available');
+const lista=(o='')=>{const a=PZ.filter(x=>o==='b'?hb(x):x.op.includes(o));$('lis').innerHTML=a.map(x=>`<button type="button" class="tile pz" data-ref="${esc(x.ref)}"><span class="im"><img src="${fot(x.fo[0])}" alt="" loading="lazy"></span><em class="ej">${opn(x)}</em>${hb(x)?`<em class="ej bo">${bt(x)}</em>`:''}<b>${esc(x.t)}</b><span>${esc(x.col)}, ${esc(x.cd)}<br>${esc(res(x))}</span><strong class="pr">${pre(x)}</strong><em class="tgo">${G('Ver inmueble','View property')} →</em></button>`).join('');$('nada').hidden=!!a.length};
+const ficha=r=>{const x=PZ.find(p=>p.ref===r);if(!x)return;const d=$('fic');d.innerHTML=`<div class="fgr"><img id="fgi" src="${fot(x.fo[0])}" alt="${esc(x.t)}">${x.fo.length>1?`<div class="fmi">${x.fo.map((f,i)=>`<button type="button" data-f="${fot(f)}" aria-pressed="${!i}" aria-label="${G('Foto','Photo')} ${i+1}"><img src="${fot(f)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div><div class="fda"><h2 id="fict">${esc(x.t)}</h2><p class="mute">${esc(x.col)}, ${esc(x.cd)}, ${esc(x.e)}. ${x.ref}</p><p class="fpr">${pre(x)}</p>${hb(x)?`<div class="fbo"><b>${bt()}</b><p class="fbs">${G('Es un descuento que da el dueño y se aplica al firmar. Pregúntanos de cuánto es por WhatsApp y regístrate aquí antes de visitarlo. Vale 12 meses y no aplica si el dueño ya te conocía.','A discount offered by the owner, taken off at signing. Ask us how much it is on WhatsApp and register here before your visit. It is valid for 12 months and does not apply if the owner already knew you.')}</p></div>`:''}${x.x?`<p class="ftx">${esc(x.x)}</p>`:''}<dl>${Object.keys(CA).filter(k=>x.f[k]!==undefined&&x.f[k]!=='').map(k=>`<div><dt>${G(...CA[k])}</dt><dd>${esc(cav(k,x.f[k]))}</dd></div>`).join('')}</dl><p class="mute" style="font-size:14px">${G('La dirección exacta se da al agendar la visita.','The exact address is given when you schedule a visit.')}</p><div class="actions"><button type="button" class="btn y" id="fsi">${G('Me interesa','I’m interested')}</button><button type="button" class="btn" id="fno">${G('Cerrar','Close')}</button></div></div>`;
+d.showModal();d.scrollTop=0;$('fno').onclick=()=>d.close();$('fsi').onclick=()=>{d.close();interes(x)};d.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{$('fgi').src=b.dataset.f;d.querySelectorAll('[data-f]').forEach(c=>c.setAttribute('aria-pressed',c===b))})};
+const interes=x=>{INT=x;$('int').hidden=!x;if(!x)return;$('intt').textContent=x.t+' ('+x.ref+')'+(hb(x)?'. '+bt(x):'');$('bqt').value=TF[x.k]||'Otro';$('bqz').value=x.cd+', '+x.col;if(x.op!=='vr')document.querySelector('input[name=bqo][value='+(x.op==='v'?'Comprar':'Rentar')+']').checked=true;pide()},pide=()=>{if(!$('ped').open)$('ped').showModal();$('ped').scrollTop=0};window.mvPide=[interes,pide];
+$('intx').onclick=()=>interes(null);
+$('lis').addEventListener('click',e=>{const b=e.target.closest('[data-ref]');if(b)ficha(b.dataset.ref)});
+$('fic').addEventListener('click',e=>{if(e.target===$('fic'))$('fic').close()});
+$('fil').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;$('fil').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));lista(b.dataset.o)});
+fetch(SUPABASE_URL+'/rest/v1/rpc/pb_portal_ver',{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():[]).then(a=>{PZ.push(...a);$('vac').hidden=!!a.length;$('hdis').hidden=$('pie').hidden=!a.length;if(!a.length)return;const nb=PZ.filter(hb).length;$('fbon').hidden=$('qbon').hidden=!nb;if(nb>=3){document.querySelector('h1').textContent=G('Encuentra los metros que buscas. Y paga menos por ellos.','Find the space you’re looking for. And pay less for it.');document.querySelector('.lead').textContent=G('Los inmuebles con Bono Metros Vivos tienen un descuento que solo recibes si llegas por nosotros.','Properties with a Metros Vivos bonus have a discount you only get by coming through us.')}$('fil').hidden=a.length<4;lista();if(/^#MV-\d+$/.test(location.hash))ficha(location.hash.slice(1))}).catch(()=>{if(!PZ.length)$('vac').hidden=false});
+})();
+const[interes,pide]=window.mvPide;
+document.querySelectorAll('[data-b]').forEach(a=>a.addEventListener('click',()=>{interes(null);$('bqt').value=a.dataset.b;pide()}));
+document.querySelectorAll('[data-pide]').forEach(a=>a.addEventListener('click',()=>{interes(null);pide()}));$('pedx').onclick=()=>$('ped').close();$('ped').addEventListener('click',e=>{if(e.target===$('ped'))$('ped').close()});if(location.hash==='#pedir')pide();
+if(L)$('bqktx').innerHTML='I accept the <a href="#aviso" data-legal="d-aviso">privacy notice</a> and agree that my information is used to find me a property.';
+$('bqp').addEventListener('input',e=>{const n=e.target.value.replace(/\D/g,'').slice(0,12);e.target.value=n?Number(n).toLocaleString('es-MX'):''});
+$('bq').addEventListener('submit',e=>{e.preventDefault();const g=i=>$(i).value.trim(),o=document.querySelector('input[name=bqo]:checked'),ti=g('bqt'),z=g('bqz'),p=g('bqp'),n=g('bqn'),w=g('bqw'),m=[];
+if(!o)m.push(['','comprar o rentar']);if(!ti)m.push(['bqt','tipo de espacio']);if(!z)m.push(['bqz','ciudad y zona']);if(!n)m.push(['bqn','nombre']);if(w.replace(/\D/g,'').length<10)m.push(['bqw','WhatsApp de 10 dígitos']);if(!$('bqk').checked)m.push(['bqk','aceptar el aviso']);
+$('bqe').textContent=m.length?(L?'Missing: ':'Falta: ')+m.map(x=>tr(x[1])).join(', ')+'.':'';if(m.length){const i=m[0][0];(i?$(i):document.querySelector('input[name=bqo]')).focus();return}
+const det={'Qué busca':o.value,...(INT?{'Inmueble':INT.ref+' '+INT.t,...(INT.bv?{'Bono en venta':'$'+INT.bv}:{}),...(INT.br?{'Bono en primer mes':'$'+INT.br}:{})}:{}),'Presupuesto':p?'$'+p+' MXN':'Sin dato','Aviso aceptado':'2026-12-30 - Cuponation, S.A. de C.V.','Consentimiento expreso':true,'Fecha de consentimiento':new Date().toISOString()};
+if(LIVE)fetch(SUPABASE_URL+'/rest/v1/leads',{method:'POST',keepalive:true,headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status:'Nuevo',channel:'Compradores',operation:'Busca '+o.value.toLowerCase(),property_type:ti,relationship:'Comprador',contact_name:n,phone:w,city:z,details:det,utm_source:utm('utm_source'),utm_medium:utm('utm_medium'),utm_campaign:utm('utm_campaign'),utm_content:utm('utm_content'),utm_term:utm('utm_term'),referrer:document.referrer||null,landing_url:location.href})}).then(r=>{if(r.ok)window.ateTrackLead?.('Compradores')}).catch(()=>{});
+const s=(L?[INT?'Hi, I’m interested in '+INT.t+' ('+INT.ref+').'+(INT.bv||INT.br?' I saw it has a bonus. How much is it?':''):'Hi, I’m looking for a space.','',tr(o.value)+': '+tr(ti),'Area: '+z,...(p?['Budget: $'+p+' MXN']:[]),'Name: '+n]:[INT?'Hola, me interesa '+INT.t+' ('+INT.ref+').'+(INT.bv||INT.br?' Vi que tiene bono disponible. ¿De cuánto es?':''):'Hola, busco un espacio.','',o.value+': '+ti,'Zona: '+z,...(p?['Presupuesto: $'+p+' MXN']:[]),'Nombre: '+n]).join('\n');
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(s),'_blank','noopener')});
+}
+(()=>{const sw=document.getElementById('langsw');if(sw){sw.textContent=L?'Español':'English';sw.dataset.s=L?'ES':'EN';sw.href=L?'?lang=es':'?lang=en';sw.hreflang=L?'es':'en'}
+if(!L)return;trDom(document.body);document.title=tr(document.title);const md=document.querySelector('meta[name=description]');if(md)md.content="Tell us what house, apartment, office, retail space, warehouse or land you want and we’ll write to you on WhatsApp when we have one for you.";
+document.querySelectorAll('dialog.legal').forEach(d=>{d.querySelectorAll('[data-l]').forEach(e=>e.hidden=e.dataset.l!=='en');d.setAttribute('aria-labelledby',d.id+'-t-en')});
+document.querySelectorAll('dialog.legal form button').forEach(b=>b.textContent='Close')})();
+</script>
+<a class="fwa" href="https://wa.me/528138643612?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Metros%20Vivos" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<script>
+// Identificadores de las cuentas de Metros Vivos. Sin ID no se carga ningún rastreador.
+window.ATE_METRICS={metaPixelId:"",googleAnalyticsId:""};
+(()=>{
+const c=window.ATE_METRICS,key='ate_medicion_v1';
+const meta=/^[0-9]{5,25}$/.test(c.metaPixelId),ga=/^G-[A-Z0-9]+$/.test(c.googleAnalyticsId);
+let consent=null,started=false;try{consent=localStorage.getItem(key)}catch{}
+window.ateTrackLead=channel=>{if(consent!=='yes')return;if(meta&&typeof fbq==='function')fbq('track','Lead',{content_category:channel});if(ga&&typeof gtag==='function')gtag('event','generate_lead',{lead_channel:channel});};
+if(!meta&&!ga)return;
+const en=new URLSearchParams(location.search).get('lang')==='en';
+const load=()=>{if(started||consent!=='yes')return;started=true;
+if(meta){window.fbq=window.fbq||function(){window.fbq.callMethod?window.fbq.callMethod.apply(window.fbq,arguments):window.fbq.queue.push(arguments)};fbq.queue=fbq.queue||[];fbq.loaded=true;fbq.version='2.0';const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(s);fbq('consent','grant');fbq('init',c.metaPixelId);fbq('track','PageView');}
+if(ga){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config',c.googleAnalyticsId,{page_location:location.origin+location.pathname});const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(c.googleAnalyticsId);document.head.appendChild(s);}}
+const panel=document.createElement('aside');panel.setAttribute('aria-label',en?'Optional measurement':'Medición opcional');panel.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;z-index:20;max-width:650px;margin:auto;background:var(--card);color:var(--ink);padding:20px;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 30px #0003';
+panel.innerHTML='<p style="margin-bottom:12px">'+(en?'May we measure visits and requests to improve our advertising? Optional. You can use the site without accepting.':'¿Nos permites medir visitas y solicitudes para mejorar nuestra publicidad? Es opcional y puedes usar el sitio sin aceptar.')+'</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" data-choice="no">'+(en?'Reject':'Rechazar')+'</button><button class="btn y" data-choice="yes">'+(en?'Accept':'Aceptar')+'</button></div>';
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-choice]');if(!b)return;consent=b.dataset.choice;try{localStorage.setItem(key,consent)}catch{}panel.hidden=true;if(consent==='yes')load();else if(started){if(typeof fbq==='function')fbq('consent','revoke');if(typeof gtag==='function')gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied'});location.reload();}});
+panel.hidden=consent!==null;document.body.appendChild(panel);
+const footer=document.querySelector('footer .wrap');if(footer){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=en?'Measurement preferences':'Preferencias de medición';b.onclick=()=>{panel.hidden=false;panel.querySelector('button').focus()};footer.appendChild(b);}
+load();
+})();
+</script>
+</body>
+</html>
