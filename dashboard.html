@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>Panel | Activa tu Edificio</title><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/panel-192.png"><link rel="manifest" href="/panel.webmanifest"><meta name="theme-color" content="#ffe600"><meta name="apple-mobile-web-app-title" content="Activa">
+<title>Panel | Metros Vivos</title><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/panel-192.png"><link rel="manifest" href="/panel.webmanifest"><meta name="theme-color" content="#ffe600"><meta name="apple-mobile-web-app-title" content="Metros Vivos">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141413);--ink:light-dark(#121212,#f1f0ec);--mute:light-dark(#55544f,#b4b2a9);--con:light-dark(#efefec,#222220);--line:light-dark(#d3d1c7,#3a3a37);--field:light-dark(#8b897f,#77756d);--y:#ffe600;--yink:#1a1700;--bad:light-dark(#b3261e,#ff9d94)}
@@ -23,7 +23,7 @@ header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items
 table{width:100%;border-collapse:collapse}th{text-align:left;font-size:14px;font-weight:700;color:var(--mute);padding:10px 14px 10px 0;border-bottom:1.5px solid var(--ink)}td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}td small{display:block;color:var(--mute);font-size:14px;margin-top:2px}td:last-child,th:last-child{padding-right:0;text-align:right}
 tbody tr{cursor:pointer}tbody tr:hover{background:light-dark(#fafaf8,#1a1a19)}
 .nm{border:0;background:none;padding:0;font-weight:700;font-size:17px;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;overflow-wrap:anywhere}.nm:hover{text-decoration-color:currentColor}
-.ch{display:inline-block;font-size:14px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--con);white-space:nowrap}.ch.iwg{background:var(--y);color:var(--yink)}.ch.bk{background:var(--ink);color:var(--bg)}
+.ch{display:inline-block;font-size:14px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--con);white-space:nowrap}.ch.bk{background:var(--ink);color:var(--bg)}
 .st{min-height:44px;font-weight:700;font-size:15px;padding:0 8px;width:100%;min-width:165px}.st.n{background:var(--y);color:var(--yink);border-color:var(--y)}.st option{background:var(--bg);color:var(--ink)}
 .empty{padding:56px 0;max-width:46ch}.empty h2{margin:0 0 6px;font-size:22px}.empty p{margin:0 0 16px;color:var(--mute)}
 main{padding-bottom:72px}
@@ -47,7 +47,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="3 2 22 24"><path d="M3 6h10v20H3zM15 2h10v24H15z" fill="currentColor"/><path d="M18 6h4v4h-4zM6 10h4v4H6z" fill="#ffe600"/></symbol></svg>
 
 <section id="login" hidden>
-<div class="lt"><strong>Activa<br>tu Edificio</strong><svg viewBox="0 0 22 24" aria-hidden="true"><use href="#lg" width="22" height="24"/></svg></div>
+<div class="lt"><strong>Metros<br>Vivos</strong><svg viewBox="0 0 22 24" aria-hidden="true"><use href="#lg" width="22" height="24"/></svg></div>
 <div class="lf"><form id="lf"><h1>Entra a tu panel</h1>
 <label for="le">Correo<input class="in" id="le" type="email" autocomplete="username" required></label>
 <label for="lp">Contraseña<input class="in" id="lp" type="password" autocomplete="current-password" required></label>
@@ -56,11 +56,11 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr
 </section>
 
 <div id="app" hidden>
-<header><div class="wrap"><div class="logo"><svg aria-hidden="true"><use href="#lg"/></svg>Activa tu Edificio</div><div class="user"><span id="who"></span><button class="btn" id="out">Salir</button></div></div></header>
+<header><div class="wrap"><div class="logo"><svg aria-hidden="true"><use href="#lg"/></svg>Metros Vivos</div><div class="user"><span id="who"></span><button class="btn" id="out">Salir</button></div></div></header>
 <main class="wrap">
 <div class="top"><div><h1 id="ttl">Cargando solicitudes</h1><p id="sub"></p></div><div class="act"><button class="btn" id="avb">Avisos</button><button class="btn" id="csv" disabled>Descargar lista</button><button class="btn y" id="ref">Actualizar</button></div></div>
 <div class="stages" id="stages" role="group" aria-label="Filtrar por estatus"></div>
-<div class="tools"><input class="in" id="q" type="search" placeholder="Busca nombre, teléfono o ciudad" aria-label="Buscar"><select class="in" id="fc" aria-label="Canal"><option value="">Todos los canales</option><option>Venta y renta</option><option value="IWG">Programa IWG</option><option>Brokers</option></select><select class="in" id="fs" aria-label="Fuente"><option value="">Todas las fuentes</option></select></div>
+<div class="tools"><input class="in" id="q" type="search" placeholder="Busca nombre, teléfono o ciudad" aria-label="Buscar"><select class="in" id="fc" aria-label="Canal"><option value="">Todos los canales</option><option>Venta y renta</option><option>Compradores</option><option>Brokers</option></select><select class="in" id="fs" aria-label="Fuente"><option value="">Todas las fuentes</option></select></div>
 <table id="tb" hidden><thead><tr><th>Prospecto</th><th>Inmueble</th><th>Ubicación</th><th>Canal</th><th>Estatus</th><th><span class="sr">Contacto</span></th></tr></thead><tbody id="rows"></tbody></table>
 <div class="empty" id="empty" hidden><h2>Nada con estos filtros</h2><p>Prueba otra búsqueda o mira todas las solicitudes.</p><button class="btn" id="clr">Quitar filtros</button></div>
 </main></div>
@@ -78,7 +78,7 @@ const appMode=matchMedia("(display-mode: standalone)").matches||navigator.standa
 let leads=[],shown=[],stage="",cur=null,dirty=false,loaded=false;
 const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const chan=x=>x.channel||"IWG",src=x=>x.utm_source||"Directo",num=n=>Number(n).toLocaleString("es-MX");
+const chan=x=>!x.channel||x.channel==="IWG"?"Venta y renta":x.channel,src=x=>x.utm_source||"Directo",num=n=>Number(n).toLocaleString("es-MX");
 const plural=(n,a,b)=>`${num(n)} ${n===1?a:b}`;
 const hrs=x=>(Date.now()-new Date(x.created_at))/36e5;
 const isLate=x=>x.status==="Nuevo"&&hrs(x)>=24;
@@ -87,7 +87,7 @@ const full=s=>new Intl.DateTimeFormat("es-MX",{dateStyle:"long",timeStyle:"short
 const val=v=>Array.isArray(v)?v.join(", "):v&&typeof v==="object"?Object.entries(v).map(e=>e.join(": ")).join("\n"):v===true?"Sí":v;
 const place=x=>[x.city,x.state].filter(Boolean).join(", ");
 const isBk=x=>chan(x)==="Brokers";
-const what=x=>isBk(x)?"Quiere ser broker":[x.operation!=="Programa IWG"&&x.operation,x.property_name||x.property_type].filter(Boolean).join(" · ")||"Sin datos del inmueble";
+const what=x=>isBk(x)?"Quiere ser broker":[!/IWG/.test(x.operation||"")&&x.operation,x.property_name||x.property_type].filter(Boolean).join(" · ")||"Sin datos del inmueble";
 
 /* Sesión */
 function keep(d){SS.ATE_ACCESS_TOKEN=d.access_token;if(d.refresh_token)SS.ATE_REFRESH=d.refresh_token;if(d.user?.email)SS.ATE_USER_EMAIL=d.user.email}
@@ -112,7 +112,7 @@ async function api(path,opt={},again=true){
   return r;
 }
 function showLogin(msg){
-  drop();leads=[];shown=[];loaded=false;dirty=false;if($("dr").open)$("dr").close();$("dr").innerHTML="";$("rows").innerHTML="";document.title="Panel | Activa tu Edificio";
+  drop();leads=[];shown=[];loaded=false;dirty=false;if($("dr").open)$("dr").close();$("dr").innerHTML="";$("rows").innerHTML="";document.title="Panel | Metros Vivos";
   $("app").hidden=true;$("login").hidden=false;$("lerr").hidden=!msg;$("lerr").textContent=msg||"";$("lk").checked=appMode;if($("av").open)$("av").close();navigator.clearAppBadge?.().catch(()=>{});$("le").focus();
 }
 function showApp(){$("login").hidden=true;$("app").hidden=false;$("who").textContent=SS.ATE_USER_EMAIL||"";$("ttl").textContent="Cargando solicitudes";$("sub").textContent="";load();paintAv()}
@@ -156,7 +156,7 @@ function draw(){
   const nu=leads.filter(x=>x.status==="Nuevo").length,la=leads.filter(isLate).length;
   $("ttl").textContent=nu?plural(nu,"solicitud por atender","solicitudes por atender"):leads.length?"Estás al día":"Aún no hay solicitudes";
   $("sub").innerHTML=(la?`<span class="late">${la===1?"1 lleva":num(la)+" llevan"} más de 24 horas como Nuevo.</span> `:"")+(leads.length?plural(leads.length,"solicitud en total.","solicitudes en total."):"Cuando alguien llene un formulario del sitio, aparecerá aquí.");
-  document.title=(nu?`(${nu}) `:"")+"Panel | Activa tu Edificio";
+  document.title=(nu?`(${nu}) `:"")+"Panel | Metros Vivos";
   const cs=$("fs").value,ss=[...new Set([...leads.map(src),...(cs?[cs]:[])])].sort();
   $("fs").innerHTML='<option value="">Todas las fuentes</option>'+ss.map(s=>`<option${s===cs?" selected":""}>${esc(s)}</option>`).join("");
   if(nu)navigator.setAppBadge?.(nu).catch(()=>{});else navigator.clearAppBadge?.().catch(()=>{});
@@ -167,14 +167,14 @@ function list(){
   $("stages").innerHTML=["",...ST].map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===stage}"><b>${num(s?b.filter(x=>x.status===s).length:b.length)}</b>${s||"Todas"}</button>`).join("");
   if(foc!=null)[...$("stages").children].find(e=>e.dataset.s===foc)?.focus();
   shown=b.filter(x=>!stage||x.status===stage);
-  $("rows").innerHTML=shown.map(x=>`<tr data-id="${esc(x.id)}"><td class="c1"><button type="button" class="nm">${esc(x.contact_name||"Sin nombre")}</button><small${isLate(x)?' class="late"':""}>${ago(x)}</small></td><td class="c2">${esc(what(x))}${Number(x.sqm)?`<small>${num(x.sqm)} m²</small>`:""}</td><td class="c3">${esc(place(x)||x.exact_address||"Sin ubicación")}</td><td class="c4"><span class="ch ${chan(x)==="IWG"?"iwg":isBk(x)?"bk":""}">${esc(chan(x))}</span><small>${esc(src(x))}</small></td><td class="c5"><select class="in st ${x.status==="Nuevo"?"n":""}" aria-label="Estatus de ${esc(x.contact_name)}">${opts(x)}</select></td><td class="c6">${wa(x)?`<a class="btn" href="${esc(wa(x))}" target="_blank" rel="noopener">WhatsApp</a>`:""}</td></tr>`).join("");
+  $("rows").innerHTML=shown.map(x=>`<tr data-id="${esc(x.id)}"><td class="c1"><button type="button" class="nm">${esc(x.contact_name||"Sin nombre")}</button><small${isLate(x)?' class="late"':""}>${ago(x)}</small></td><td class="c2">${esc(what(x))}${Number(x.sqm)?`<small>${num(x.sqm)} m²</small>`:""}</td><td class="c3">${esc(place(x)||x.exact_address||"Sin ubicación")}</td><td class="c4"><span class="ch ${isBk(x)?"bk":""}">${esc(chan(x))}</span><small>${esc(src(x))}</small></td><td class="c5"><select class="in st ${x.status==="Nuevo"?"n":""}" aria-label="Estatus de ${esc(x.contact_name)}">${opts(x)}</select></td><td class="c6">${wa(x)?`<a class="btn" href="${esc(wa(x))}" target="_blank" rel="noopener">WhatsApp</a>`:""}</td></tr>`).join("");
   $("tb").hidden=!shown.length;$("empty").hidden=!!shown.length||!leads.length;$("csv").disabled=!shown.length;
 }
 function phone(x){const n=String(x.phone||"").replace(/\D/g,"");if(n.length===10)return"52"+n;if(n.length===13&&n.startsWith("521"))return"52"+n.slice(3);return n.length>10?n:""}
 function wa(x){
   const n=phone(x);if(!n)return"";
   const a=String(x.contact_name||"").trim().split(/\s+/)[0];
-  const m=`Hola${a?", "+a:""}. Soy Bassam, de Activa tu Edificio. `+(isBk(x)?"Recibí tu solicitud para ser broker de la red. ¿Tienes unos minutos para que te explique cómo funciona?":chan(x)==="IWG"?"Recibí los datos de tu inmueble para el programa IWG. ¿Tienes unos minutos para platicar?":"Recibí los datos de tu inmueble. ¿Tienes unos minutos para platicar?");
+  const m=`Hola${a?", "+a:""}. Soy Bassam, de Metros Vivos. `+(isBk(x)?"Recibí tu solicitud para ser broker de la red. ¿Tienes unos minutos para que te explique cómo funciona?":chan(x)==="Compradores"?"Recibí tu solicitud y ya sé qué buscas. ¿Tienes unos minutos para platicar?":"Recibí los datos de tu inmueble. ¿Tienes unos minutos para platicar?");
   return`https://wa.me/${n}?text=${encodeURIComponent(m)}`;
 }
 async function setStatus(id,s,el){
@@ -230,7 +230,7 @@ $("csv").onclick=()=>{
   const q=v=>{let s=String(v??"");if(/^[=@\t\r]/.test(s)||(/^[+-]/.test(s)&&!/^[+-][\d\s().-]+$/.test(s)))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\ufeff"+[C.map(c=>q(c[0])).join(","),...shown.map(x=>C.map(c=>q(c[1](x))).join(","))].join("\r\n")],{type:"text/csv;charset=utf-8"}));
-  a.download=`solicitudes-activa-${new Date().toLocaleDateString("sv-SE")}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);
+  a.download=`solicitudes-metros-vivos-${new Date().toLocaleDateString("sv-SE")}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);
   toast(plural(shown.length,"solicitud descargada","solicitudes descargadas"));
 };
 
@@ -266,7 +266,7 @@ async function showAv(msg=""){
   const s=await sub(),perm=canPush?Notification.permission:"";let t,b,a="";
   if(isIOS&&!appMode){t="Instala el panel en tu iPhone";b="<p>En iPhone los avisos solo llegan a la app instalada:</p><ol><li>Abre esta página en Safari y toca Compartir.</li><li>Elige Agregar a inicio.</li><li>Abre el panel desde el ícono nuevo, entra y toca Activar avisos.</li></ol>"}
   else if(!canPush){t="Este navegador no recibe avisos";b="<p>Abre el panel en Chrome si usas Android o computadora. En iPhone necesitas iOS 16.4 o más nuevo.</p>"}
-  else if(perm==="denied"){t="Los avisos están bloqueados";b="<p>Busca los permisos de esta página o de la app Activa en los ajustes de tu celular o navegador, permite las notificaciones y vuelve aquí.</p>"}
+  else if(perm==="denied"){t="Los avisos están bloqueados";b="<p>Busca los permisos de esta página o de la app Metros Vivos en los ajustes de tu celular o navegador, permite las notificaciones y vuelve aquí.</p>"}
   else if(s&&perm==="granted"){t="Avisos activados";b="<p>Cuando entre una solicitud, te avisamos en este dispositivo. El aviso no muestra nombres ni teléfonos.</p>";a='<button class="btn y" data-a="test">Enviar prueba</button><button class="btn" data-a="off">Desactivar</button>'}
   else{t="Recibe un aviso por cada solicitud";b="<p>Te llega a este dispositivo aunque el panel esté cerrado. El aviso no muestra nombres ni teléfonos.</p>";a='<button class="btn y" data-a="on">Activar avisos</button>'}
   if(ask)a+='<button class="btn" data-a="app">Instalar app</button>';
